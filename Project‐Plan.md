@@ -55,8 +55,7 @@
 `https://github.com/marziehhhh/Genom-Analysis`.
     - Clone to UPPMAX:
       ```bash
-      git clone 
-https://github.com/marziehhhh/Genom-Analysis.git
+      git clone https://github.com/marziehhhh/Genom-Analysis.git
       cd Genom-Analysis
       ```
     - Initialize with README.md and folder structure.
