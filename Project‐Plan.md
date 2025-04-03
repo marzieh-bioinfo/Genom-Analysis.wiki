@@ -54,12 +54,6 @@
   - **Paper Review**: Study Beganovic et al. (2023) to understand methods and hypotheses related to oxytetracycline hyperproduction.
   - **Define Aims**: Identify mutations and expression changes in HP126 vs. R7 that enhance oxytetracycline production.
   - **Data Prep**:
-    - **Explore SRA**: Visit http://www.ncbi.nlm.nih.gov/sra and search for BioProjects PRJNA756560 (R7) and PRJNA853543 (HP126). Review each entry for sequencing details (e.g., Nanopore, Illumina paired-end).
-    - **Check All Runs**: Navigate to “Study” > “All Runs” to list all related datasets (e.g., SRR accessions for DNA and RNA-Seq).
-    - **Download Metadata**: From the “Select” table, download `SraRunTable.txt` under “Download” > “Metadata.” Transfer to UPPMAX:
-      ```bash
-      scp your_local_machine:SraRunTable.txt marziehhhh@rackham.uppmax.uu.se:/home/marziehhhh/Genom-Analysis/data/metadata/
-      ```
     - **Link Raw Data**: Create soft links to raw files on UPPMAX:
       ```bash
       mkdir -p /home/marziehhhh/Genom-Analysis/data/raw_data
@@ -90,18 +84,16 @@
   - **Link Data**: Already linked in Days 1–4.
   - **Quality Check**: Use FastQC (Appendix I):
     ```bash
-    module load FastQC
-    fastqc data/raw_data/SRR*.fastq.gz -o results/fastqc
+    module load FastQC ...
     ```
   - **Assembly with Flye** (Appendix I, ~2h per strain, 2 cores):
     ```bash
     module load Flye
-    flye --nano-raw data/raw_data/SRR_HP126.fastq.gz --genome-size 9m --out-dir analyses/01_assembly/flye_HP126 --threads 2
-    flye --nano-raw data/raw_data/SRR_R7.fastq.gz --genome-size 9m --out-dir analyses/01_assembly/flye_R7 --threads 2
+ ...
     ```
   - **Submit as Batch Job** (April 3rd reservation):
     ```bash
-    sbatch -A uppmax2025-3-3 -M snowy -p core -n 2 -t 04:00:00 --reservation=uppmax2025-3-3_1 code/01_assembly.sh
+    sbatch -A uppmax2025-3-3 -M snowy -p ...
     ```
 - **Outcome**:
   - Draft assemblies (`flye_HP126/assembly.fasta`, `flye_R7/assembly.fasta`) by April 7th (checkpoint).
@@ -114,7 +106,7 @@
     - Trimmomatic (~15 min/sample, 2 cores):
       ```bash
       module load Trimmomatic
-      java -jar $TRIMMOMATIC_HOME/trimmomatic-0.39.jar PE -threads 2 data/raw_data/SRR_HP126_R1.fq.gz data/raw_data/SRR_HP126_R2.fq.gz data/trimmed_data/HP126_R1_paired.fq.gz data/trimmed_data/HP126_R1_unpaired.fq.gz data/trimmed_data/HP126_R2_paired.fq.gz data/trimmed_data/HP126_R2_unpaired.fq.gz ILLUMINACLIP:adapters.fa:2:30:10
+      ...
       ```
     - Post-QC with FastQC:
       ```bash
@@ -123,9 +115,7 @@
   - **Polish with Pilon** (~5 min, 2 cores):
     ```bash
     module load bwa samtools Pilon
-    bwa index analyses/01_assembly/flye_HP126/assembly.fasta
-    bwa mem -t 2 analyses/01_assembly/flye_HP126/assembly.fasta data/trimmed_data/HP126_R1_paired.fq.gz data/trimmed_data/HP126_R2_paired.fq.gz | samtools sort -o analyses/02_polishing/HP126.sorted.bam
-    java -Xmx16G -jar $PILON_HOME/pilon-1.23.jar --genome analyses/01_assembly/flye_HP126/assembly.fasta --frags analyses/02_polishing/HP126.sorted.bam --output analyses/02_polishing/polished_HP126
+    ...
     ```
   - **Repeat for R7**.
 - **Outcome**:
@@ -137,12 +127,12 @@
   - **QUAST** (<1 min, 2 cores):
     ```bash
     module load quast
-    quast.py analyses/02_polishing/polished_HP126.fasta analyses/02_polishing/polished_R7.fasta -o results/quast
+    ...
     ```
   - **BUSCO** (time varies, 2 cores):
     ```bash
     module load BUSCO
-    run_busco -i analyses/02_polishing/polished_HP126.fasta -o results/busco_HP126 -m genome -l actinobacteria_odb10 -c 2
+    ...
     ```
 - **Outcome**:
   - Quality metrics (e.g., N50, completeness) in Wiki.
@@ -152,7 +142,7 @@
   - **Prokka** (<10 min, 2 cores):
     ```bash
     module load prokka
-    prokka analyses/02_polishing/polished_HP126.fasta --outdir analyses/03_annotation/prokka_HP126 --prefix HP126 --genus Streptomyces --species rimosus --cpus 2
+    ...
     ```
   - **Repeat for R7**.
 - **Outcome**:
@@ -167,7 +157,7 @@
     ```
   - **Trimmomatic** (~15 min/sample, 2 cores):
     ```bash
-    java -jar $TRIMMOMATIC_HOME/trimmomatic-0.39.jar PE -threads 2 data/raw_data/SRR_RNA_HP126_R1.fq.gz data/raw_data/SRR_RNA_HP126_R2.fq.gz data/trimmed_data/RNA_HP126_R1_paired.fq.gz data/trimmed_data/RNA_HP126_R1_unpaired.fq.gz data/trimmed_data/RNA_HP126_R2_paired.fq.gz data/trimmed_data/RNA_HP126_R2_unpaired.fq.gz ILLUMINACLIP:adapters.fa:2:30:10
+    java ...
     ```
   - **Post-QC**: Re-run FastQC on trimmed files.
 - **Outcome**:
@@ -179,10 +169,7 @@
   - **HISAT2** (~15 min/sample, 2 cores):
     ```bash
     module load HISAT2 samtools
-    hisat2-build analyses/02_polishing/polished_HP126.fasta analyses/04_mapping/HP126_index
-    hisat2 -x analyses/04_mapping/HP126_index -1 data/trimmed_data/RNA_HP126_R1_paired.fq.gz -2 data/trimmed_data/RNA_HP126_R2_paired.fq.gz -S analyses/04_mapping/HP126.sam -p 2
-    samtools sort analyses/04_mapping/HP126.sam -o analyses/04_mapping/HP126.sorted.bam
-    samtools index analyses/04_mapping/HP126.sorted.bam
+    ...
     ```
  - **Repeat for R7**.
 - **Outcome**:
@@ -193,22 +180,14 @@
   - **HTSeq** (~30 min/sample, 2 cores):
     ```bash
     module load HTSeq
-    htseq-count -f bam -r pos -s no -t CDS -i gene_id analyses/04_mapping/HP126.sorted.bam analyses/03_annotation/prokka_HP126/HP126.gff > analyses/05_expression/HP126_counts.txt
-    htseq-count -f bam -r pos -s no -t CDS -i gene_id analyses/04_mapping/R7.sorted.bam analyses/03_annotation/prokka_HP126/HP126.gff > analyses/05_expression/R7_counts.txt
+   ...
     ```
     - Note: BAM files must be position-sorted (done in previous step), and `.gff` must exclude nucleotide sequences (Prokka output is compatible).
   - **DESeq2** (few minutes, run locally or on UPPMAX):
     ```R
     library(DESeq2)
-    counts_HP126 <- read.table("analyses/05_expression/HP126_counts.txt", header=FALSE, row.names=1)
-    counts_R7 <- read.table("analyses/05_expression/R7_counts.txt", header=FALSE, row.names=1)
-    counts <- cbind(counts_HP126, counts_R7)
-    colnames(counts) <- c("HP126", "R7")
-    coldata <- data.frame(condition=c("HP126", "R7"), row.names=c("HP126", "R7"))
-    dds <- DESeqDataSetFromMatrix(countData=counts, colData=coldata, design=~condition)
-    dds <- DESeq(dds)
-    res <- results(dds, contrast=c("condition", "HP126", "R7"))
-    write.csv(res, "results/deseq2_results.csv")
+   ...
+    write.csv()
     ```
 - **Outcome**:
   - DE results (`deseq2_results.csv`) by May 20th (checkpoint).
@@ -219,18 +198,17 @@
   - **MUMmer** (<1 min, 2 cores):
     ```bash
     module load MUMmer
-    nucmer --prefix=analyses/06_synteny/HP126_vs_R7 analyses/02_polishing/polished_HP126.fasta analyses/02_polishing/polished_R7.fasta
-    mummerplot --png analyses/06_synteny/HP126_vs_R7.delta -o results/synteny_plot
+    ...
     ```
   - **ACT** (visualization, <5 min locally or on UPPMAX):
     - Generate BLAST comparison:
       ```bash
       module load blast
-      blastn -query analyses/02_polishing/polished_HP126.fasta -subject analyses/02_polishing/polished_R7.fasta -out analyses/06_synteny/HP126_vs_R7.blast -outfmt 6
+      ...
       ```
-    - Transfer `.fasta` and `.blast` files to local machine (if visualizing locally):
+    - Transfer `.fasta` and `.blast` files to local machine:
       ```bash
-      scp marziehhhh@rackham.uppmax.uu.se:/home/marziehhhh/Genom-Analysis/analyses/06_synteny/* .
+      scp ...
       ```
     - Load into ACT locally or run on UPPMAX with X-forwarding (`ssh -X`) for interactive visualization.
 - **Outcome**:
@@ -241,12 +219,12 @@
   - **eggNOG-mapper** (~13h, 2 cores):
     ```bash
     module load eggnog-mapper
-    emapper.py -i analyses/03_annotation/prokka_HP126/HP126.faa --output results/eggnog_HP126 -m diamond --cpu 2
+    ...
     ```
   - **BCFtools** (SNPs, ~90 min, 1 core):
     ```bash
     module load bcftools
-    bcftools mpileup -f analyses/02_polishing/polished_R7.fasta analyses/04_mapping/HP126.sorted.bam | bcftools call -mv -o results/HP126_snps.vcf
+    ...
     ```
 - **Outcome**:
   - Functional insights (`eggnog_HP126.emapper.annotations`) and SNPs (`HP126_snps.vcf`) for grade 5 potential.
