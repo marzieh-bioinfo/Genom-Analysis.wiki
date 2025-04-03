@@ -88,8 +88,7 @@
     ```
   - **Assembly with Flye** (Appendix I, ~2h per strain, 2 cores):
     ```bash
-    module load Flye
- ...
+    module load Flye ...
     ```
   - **Submit as Batch Job** (April 3rd reservation):
     ```bash
@@ -105,8 +104,7 @@
   - **Preprocess Illumina Reads**:
     - Trimmomatic (~15 min/sample, 2 cores):
       ```bash
-      module load Trimmomatic
-      ...
+      module load Trimmomatic ...
       ```
     - Post-QC with FastQC:
       ```bash
@@ -114,8 +112,7 @@
       ```
   - **Polish with Pilon** (~5 min, 2 cores):
     ```bash
-    module load bwa samtools Pilon
-    ...
+    module load bwa samtools Pilon ...
     ```
   - **Repeat for R7**.
 - **Outcome**:
@@ -126,13 +123,11 @@
 - **Tasks**:
   - **QUAST** (<1 min, 2 cores):
     ```bash
-    module load quast
-    ...
+    module load quast ...
     ```
   - **BUSCO** (time varies, 2 cores):
     ```bash
-    module load BUSCO
-    ...
+    module load BUSCO ...
     ```
 - **Outcome**:
   - Quality metrics (e.g., N50, completeness) in Wiki.
@@ -141,8 +136,7 @@
 - **Tasks**:
   - **Prokka** (<10 min, 2 cores):
     ```bash
-    module load prokka
-    ...
+    module load prokka ...
     ```
   - **Repeat for R7**.
 - **Outcome**:
@@ -157,7 +151,7 @@
     ```
   - **Trimmomatic** (~15 min/sample, 2 cores):
     ```bash
-    java ...
+     ...
     ```
   - **Post-QC**: Re-run FastQC on trimmed files.
 - **Outcome**:
@@ -168,8 +162,7 @@
 - **Tasks**:
   - **HISAT2** (~15 min/sample, 2 cores):
     ```bash
-    module load HISAT2 samtools
-    ...
+    module load HISAT2 samtools ...
     ```
  - **Repeat for R7**.
 - **Outcome**:
@@ -179,14 +172,12 @@
 - **Tasks**:
   - **HTSeq** (~30 min/sample, 2 cores):
     ```bash
-    module load HTSeq
-   ...
+    module load HTSeq ...
     ```
     - Note: BAM files must be position-sorted (done in previous step), and `.gff` must exclude nucleotide sequences (Prokka output is compatible).
   - **DESeq2** (few minutes, run locally or on UPPMAX):
     ```R
-    library(DESeq2)
-   ...
+    library(DESeq2) ...
     write.csv()
     ```
 - **Outcome**:
@@ -197,14 +188,12 @@
 - **Tasks**:
   - **MUMmer** (<1 min, 2 cores):
     ```bash
-    module load MUMmer
-    ...
+    module load MUMmer ...
     ```
   - **ACT** (visualization, <5 min locally or on UPPMAX):
     - Generate BLAST comparison:
       ```bash
-      module load blast
-      ...
+      module load blast ...
       ```
     - Transfer `.fasta` and `.blast` files to local machine:
       ```bash
@@ -218,13 +207,11 @@
 - **Tasks**:
   - **eggNOG-mapper** (~13h, 2 cores):
     ```bash
-    module load eggnog-mapper
-    ...
+    module load eggnog-mapper ...
     ```
   - **BCFtools** (SNPs, ~90 min, 1 core):
     ```bash
-    module load bcftools
-    ...
+    module load bcftools ...
     ```
 - **Outcome**:
   - Functional insights (`eggnog_HP126.emapper.annotations`) and SNPs (`HP126_snps.vcf`) for grade 5 potential.
