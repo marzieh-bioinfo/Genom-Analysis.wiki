@@ -12,10 +12,11 @@
 
 
 #### Project Structure
-- **GitHub Repository**: `Genom-Analysis` 
-***
-
-  - `code/` – Scripts 
+- **GitHub Repository**: `Genome_Analysis` (public, created by April 1st)
+  - `analyses/` – Subdirectories for each step (e.g., `01_assembly/`, `02_polishing/`).
+  - `code/` – Scripts (e.g., `01_assembly.sh`).
+  - `data/` – Metadata (`sample_information.csv`) and symbolic links to raw/trimmed files.
+  - `results/` – Outputs (e.g., `assembly.fasta`, `counts.txt`).
   - Wiki – Project plan, methods, results.
 
 #### Tools and Algorithms (Based on Appendix I)
@@ -68,7 +69,7 @@ https://github.com/marziehhhh/Genom-Analysis.git
 #### **Days 5–9 (April 1st – April 5th): Genome Assembly**
 - **Tasks**:
   - **Link Data**
-  - **Quality Check**: Use FastQC (Appendix I)
+  - **Quality Check**: Use FastQC  (Appendix I, ~2h per strain, 2 cores)
   - **Assembly with Flye** (Appendix I)
   - **Submit as Batch Job** (April 3rd reservation)
 - **Outcome**:
@@ -78,9 +79,9 @@ https://github.com/marziehhhh/Genom-Analysis.git
 #### **Days 10–14: Polishing**
 - **Tasks**:
   - **Preprocess Illumina Reads**:
-    - Trimmomatic:
+    - Trimmomatic(~15 min/sample, 2 cores):
     - Post-QC with FastQC.
-  - **Polish with Pilon**:
+  - **Polish with Pilon**(~5 min, 2 cores):
   - **Repeat for R7**.
 - **Outcome**:
   - Polished genomes by April 10th (checkpoint).
@@ -89,15 +90,15 @@ https://github.com/marziehhhh/Genom-Analysis.git
 
 #### **Days 15–18: Assembly Evaluation**
 - **Tasks**:
-  - **QUAST**:
-  - **BUSCO**:
+  - **QUAST**(<1 min, 2 cores):
+  - **BUSCO**(time varies, 2 cores):
 - **Outcome**:
   - Quality metrics (e.g., N50, completeness) in Wiki.
 
 
 #### **Days 19–22: Annotation**
 - **Tasks**:
-  - **Prokka**:
+  - **Prokka**(<10 min, 2 cores):
   - **Repeat for R7**.
 - **Outcome**:
   - Annotated genomes by April 25th.
@@ -106,38 +107,38 @@ https://github.com/marziehhhh/Genom-Analysis.git
 
 #### **Days 23–27: RNA-Seq Preprocessing**
 - **Tasks**:
-  - **FastQC**:
-  - **Trimmomatic**:
+  - **FastQC**(~15 min, 2 cores):
+  - **Trimmomatic** (~15 min/sample):
 - **Outcome**:
   - Trimmed RNA-Seq data by May 2nd (checkpoint).
 
 
 #### **Days 28–32: RNA-Seq Mapping**
 - **Tasks**:
-  - **HISAT2**:
+  - **HISAT2**(~15 min/sample, 2 cores):
 - **Outcome**:
   - BAM files by May 9th.
 
 
 #### **Days 33–37: Differential Expression**
 - **Tasks**:
-  - **featureCounts**:
-  - **DESeq2**:
+  - **featureCounts** (<5 min/sample):
+  - **DESeq2**(few minutes):
 - **Outcome**:
   - DE results by May 20th (checkpoint).
 
 
 #### **Days 38–41: Synteny**
 - **Tasks**:
-  - **MUMmer**:
+  - **MUMmer**(<1 min):
 - **Outcome**:
   - Synteny plot in Wiki.
 
 
 #### **Days 42–45: Extra Analyses**
 - **Tasks**:
-  - **eggNOG-mapper**:
-  - **BCFtools** (SNPs):
+  - **eggNOG-mapper** (~13h, 2 cores):
+  - **BCFtools** (SNPs, ~90 min):
 - **Outcome**:
   - Functional insights and SNPs for grade 5.
 
