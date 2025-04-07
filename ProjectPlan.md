@@ -8,7 +8,7 @@
 - **Data Types**:
   - **Nanopore long reads**: De novo assembly of HP126 and R7 genomes.
   - **Illumina short reads**: Polishing assemblies and SNP detection.
-  - **RNA-Seq reads**: Differential expression between HP126 and R7 under specific conditions (mannitol vs. starch media).
+  - **RNA-Seq reads**: Differential expression between HP126 and R7 under mannitol-based conditions, with three biological replicates each.
 - **Source**: Sequence Read Archive (SRA) via BioProjects PRJNA756560 (R7) and PRJNA853543 (HP126). The raw data is stored on UPPMAX at `/proj/uppmax2025-3-3/Genome_Analysis/Paper_II/DNAorRNA_folder/`. These files are large, so soft links will be created to individual files (e.g., `SRR123456.fastq.gz`) rather than copying them to `/home/`, which has a 32GB limit.
 - **Duration**: 50 days (March 28th – May 28th, 2025), aligned with course checkpoints (Appendix III).
 
