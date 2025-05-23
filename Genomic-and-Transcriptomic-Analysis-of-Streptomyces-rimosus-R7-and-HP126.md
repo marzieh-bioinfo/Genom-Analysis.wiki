@@ -22,7 +22,19 @@ The FastQC analysis (summarized in Table 1) indicated that while forward reads w
 **[Figure 1: Example FastQC Per Base Sequence Quality Plots for Raw Reverse Reads]**
     *   **Panel A:** HP126 Reverse (SRR24413065_2) - Illustrating 3'-end quality drop.
 
-<img width="1010" alt="Screenshot 2025-05-23 at 04 44 11" src="https://github.com/user-attachments/assets/9414aa22-75d5-48c2-a87d-2551487fd247" /><img width="1024" alt="Screenshot 2025-05-23 at 04 44 42" src="https://github.com/user-attachments/assets/d11dca4f-0bc5-4e22-afba-716974a0c9b4" />
+<div style="display: flex; gap: 10px; border: 2px solid #ccc; padding: 10px; justify-content: center;">
+
+  <img src="https://github.com/user-attachments/assets/9414aa22-75d5-48c2-a87d-2551487fd247"
+       alt="Screenshot 1"
+       width="500"
+       style="border: 1px solid #999; padding: 5px;" />
+
+  <img src="https://github.com/user-attachments/assets/d11dca4f-0bc5-4e22-afba-716974a0c9b4"
+       alt="Screenshot 2"
+       width="500"
+       style="border: 1px solid #999; padding: 5px;" />
+
+</div>
 
 *Interpretation: The initial quality check confirmed good forward reads but highlighted the need for trimming the reverse reads due to poor 3'-end quality, ensuring higher fidelity data for subsequent genome polishing.*
 
