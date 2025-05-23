@@ -5,3 +5,5 @@ This project re-analyzes genomic and transcriptomic data from *Streptomyces rimo
 
 **A. Quality Control and Preprocessing of Sequencing Reads**
 
+
+![Per Base Quality Score at 3' End (Reverse Reads)](https://github.com/user-attachments/assets/78234438-4ad5-44c5-ad8c-0ada8e03cd66)
