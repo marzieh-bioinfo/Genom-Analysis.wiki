@@ -215,7 +215,6 @@ These good assemblies are ready for further analysis.
 ## E. Genome Annotation and FunctionalInsights
 
 Genome annotation turns raw DNA sequences into meaningful information by identifying genes and predicting their functions. It helps compare strains like the wild-type R7 and mutant HP126 by showing differences in gene content and function. Annotation reveals which genes are shared or unique, helping explain traits like increased antibiotic production in HP126. This provides a foundation to study the special abilities of each strain, especially genes involved in making oxytetracycline.
----
 
 After assembling and polishing the genomes of strains HP126 and R7, I annotated them to find genes and predict their functions. I used Prokka to identify structural parts of the genome and eggNOG-mapper to predict what the genes do and group them into COG categories.
 
