@@ -283,7 +283,7 @@ The ACT plot (Figure F) reveals significant structural rearrangements in HP126 c
 
 The BLASTN and ACT comparison confirms extensive structural rearrangements in the HP126 genome relative to R7. These include large-scale inversions, translocations of chromosomal termini, internal deletions, and significant plasmid restructuring. These observations visually map the genomic alterations consistent with those detailed by Beganovic et al. (2023), providing insight into the genomic evolution of the HP126 hyper-producer.
 
-## G. Simple Summary of Genome Analysis and Its Meaning
+## G. Summary of Genome Analysis and Its Meaning
 
 This project looked closely at the genomes of *S. rimosus* R7 (wild-type) and HP126 (oxytetracycline hyper-producer) to understand what makes HP126 better at making antibiotics. The results support what Beganovic et al. (2023) found, showing that **big changes in the genome structure**, not just small mutations, are behind HP126’s performance.
 
