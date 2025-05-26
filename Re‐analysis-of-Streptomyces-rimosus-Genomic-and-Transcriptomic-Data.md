@@ -409,7 +409,7 @@ We used **Principal Component Analysis (PCA)** to check how similar or different
 
 **Figures 4**
 
-<img src="https://github.com/user-attachments/assets/b8a53e14-49c7-46ca-92bb-1adc9e7282ba"
+<img src="https://github.com/user-attachments/assets/57385802-83ff-461d-841d-616898190b07"
      alt="Per Base Quality Score at 3' End (Reverse Reads)"
      width="480"
      style="border:1px solid #ccc;"/>
