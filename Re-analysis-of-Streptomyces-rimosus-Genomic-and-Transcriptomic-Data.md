@@ -339,49 +339,39 @@ These findings are consistent with Beganovic et al. (2023), who also reported la
 
 ## II. Transcriptome Analysis
 
-To understand why HP126 makes more oxytetracycline than R7, we analyzed their gene expression using RNA-Seq data (three biological replicates per strain).
-
 ### A. RNA-Seq Preprocessing, Alignment, and Counting
 
+To understand why HP126 produces more oxytetracycline than R7, I analyzed how active the genes are in both strains using RNA-Seq data. The RNA-Seq workflow included several steps: checking the quality of the raw reads, cleaning them, aligning them to the reference genome, and counting how many reads map to each gene.
+
 1. **Quality Control:**  
-   We checked the quality of raw RNA-Seq reads using **FastQC** and removed adapter sequences and low-quality bases using **Trimmomatic**.
+   First, I used FastQC to check the quality of the raw RNA-Seq reads. This helped me spot problems like low-quality bases at the ends.
+To fix those issues, I used Trimmomatic, which trimmed away the bad-quality parts. This made the data cleaner for the next steps.
 
 2. **Read Alignment:**  
-   Cleaned reads were aligned to the polished R7 reference genome using **BWA-MEM**, and the resulting files were sorted with **SAMtools**.
+   Next, I used BWA to align the cleaned reads to the polished R7 reference genome, since R7 was used as the standard for comparison.
+After aligning the reads, I sorted the output files for counting.
 
 3. **Mapping Results:**  
    - On average, **92.82%** of read pairs were properly aligned.  
    - **96.54%** of individual reads were uniquely mapped.
+This shows that the data was of good quality and well-prepared.
 
 4. **Gene Counting:**  
-   We used **featureCounts** to count how many reads matched each gene, using the annotated R7 genome.  
-   - We included only paired reads and accounted for strand specificity.  
-   - On average, about **42.31%** of uniquely mapped reads were successfully assigned to coding sequences (CDS).
+   I used featureCounts to count how many reads were assigned to each gene, based on the annotated R7 genome.  
+   - I made sure to include only paired reads.  
+   - On average, about 42.31% of the uniquely mapped reads were successfully assigned to coding sequences (CDS).
 
-These counts were used for the next step: finding which genes are differentially expressed between HP126 and R7.
+The output from this step is a count table, showing how many reads matched each gene. This data was then used in the next step — differential gene expression analysis — to compare which genes are more or less active in HP126 compared to R7.
 
 
 ### B. Differential Gene Expression Analysis (DESeq2)
 
-We used **DESeq2** to compare gene activity between HP126 (the mutant that makes more oxytetracycline) and R7 (the normal wild-type strain). 
+To find out which genes were different between HP126 and R7, I used **DESeq2**. I followed standard practice and considered a gene **differentially expressed** if the **adjusted p-value was below 0.05** and the **log₂ fold change was greater than +1 or less than –1**. This means the gene was not only statistically different, but also had a meaningful change in expression — at least **2 times higher or lower**.
+After running DESeq2, I filtered the results using these criteria and found:
 
-Genes were marked as **differentially expressed (DEGs)** if:
-- Their adjusted p-value (**padj**) was less than 0.05, and
-- Their log₂ fold change (**log₂FC**) was greater than +1 or less than –1.
-
-**In total, 1,241 genes** were differentially expressed:
-- **816 genes were upregulated** in HP126
-- **425 genes were downregulated** in HP126
-
-Some genes had very big changes in expression. For example:
-- `EBONDDJH_00667` (a sigma factor that helps turn on other genes) had log₂FC ≈ +12.66
-- `EBONDDJH_00547` (a protein kinase, important for signaling) had log₂FC ≈ +12.95
-
-On the other hand, some genes were **strongly downregulated**:
-- `EBONDDJH_08329` (a neutral proteinase enzyme) had log₂FC ≈ –5.50
-- `EBONDDJH_05225` (a protein with unknown function) had log₂FC ≈ –7.43
-
-These big changes suggest that HP126 has reprogrammed its gene expression to focus more on antibiotic production and less on other processes.
+* **816 genes were upregulated** in HP126 (more active)
+* **425 genes were downregulated** in HP126 (less active)
+  These numbers came directly from the DESeq2 result table after filtering based on padj and log₂FC.
 
 *(See Table 6.1 for the top 20 DEGs.)*
 
@@ -409,31 +399,28 @@ These big changes suggest that HP126 has reprogrammed its gene expression to foc
 | EBONDDJH_08395| -5.07  | 5.76e-03   | *N/A*                                              | *N/A*    |
 | EBONDDJH_02620| -4.94  | 2.70e-02   | Periplasmic lipoprotein (Fe transport)             | P        |
 
-
-
-## D. Differential Gene Expression Analysis (DESeq2)
-
-To understand the differences in gene expression between *S. rimosus* HP126 (the hyperproducer) and R7 (the wild-type), we used the DESeq2 tool in R.
-
-This tool helps us find out which genes are **more active (upregulated)** or **less active (downregulated)** in one strain compared to the other.
-
-We used gene count data from **featureCounts** as input.
-
-A gene was considered **differentially expressed** if:
-- The adjusted p-value (**padj**) was less than 0.05
-- The log₂ fold change (**log₂FC**) was greater than +1 or less than –1
-
-> ⚠️ **Note:** Only about **42.31%** of the mapped reads could be assigned to known genes. This means some genes might not be included, but the analysis still showed strong and clear differences.
+**Note:** Only about **42.31%** of the mapped reads could be assigned to known genes. This means some genes might not be included, but the analysis still showed strong and clear differences.
 
 ---
 
-### D.1. Differences Between HP126 and R7 Samples (PCA and Plots)
+### D.1. Differences Between HP126 and R7 Samples
 
-We used **Principal Component Analysis (PCA)** to check how similar or different the RNA samples were.
 
-- The PCA plot showed a clear **separation between HP126 and R7** samples along the first axis (PC1), which explained **95%** of the difference in gene expression.
-- Samples from the same strain grouped closely together, which shows good quality and consistency.
-- A **heatmap** of the top 50 genes and an **MA plot** (Figure 5 and 6) also showed strong expression differences between the two strains.
+Absolutely! Here’s a **short but comprehensive student-style summary**, where each plot is explained briefly and in equal length:
+
+---
+
+### 🔎 Summary of Expression Differences Between HP126 and R7
+
+To explore gene expression differences between HP126 and R7, I used three main visualizations:
+
+* **PCA Plot**(Figure 4): This showed a clear separation between the two strains. All HP126 samples clustered together, and all R7 samples clustered separately. This means gene expression is very different between them, and the replicates are consistent.
+
+* **MA Plot**(Figure 5): This showed which genes were up or downregulated. Genes with large positive or negative log₂ fold change appeared above or below the center line, showing that many genes had strong expression differences in HP126.
+
+* **Heatmap**(Figure 6): The top 50 differentially expressed genes showed opposite patterns between the strains. Genes that were highly expressed in HP126 were low in R7, and vice versa, clearly visualizing the expression shift.
+
+Together, these plots confirm that HP126 and R7 have very different gene expression profiles, supporting the idea that HP126 has reprogrammed itself to produce more oxytetracycline.
 
 **Figures 4**
 
@@ -458,164 +445,39 @@ We used **Principal Component Analysis (PCA)** to check how similar or different
      width="480"
      style="border:1px solid #ccc;"/>
 
-### D.2. Differentially Expressed Genes (DEGs)
 
-When comparing gene expression between HP126 and R7, DESeq2 found a total of **1,241 differentially expressed genes (DEGs)**:
-- **816 genes were upregulated in HP126** – meaning their activity (expression) increased  
-- **425 genes were downregulated in HP126** – meaning their activity decreased
+## E. Gene Expression Interpretation in HP126
 
-This shows that HP126 has made big changes in how it uses its genes, which matches what Beganovic et al. (2023) found in their study.
+After checking the DESeq2 results and looking at the annotation table (Table 6.1), I noticed that HP126 uses its genes very differently from R7. For example, the genes **EBONDDJH\_00547** (a protein kinase) and **EBONDDJH\_00667** (a sigma factor) were **much more active** — over 12 times higher. Since these types of genes usually help turn other genes on, it’s possible that they are helping **activate the oxytetracycline (OTC) production pathway**. The article by **Beganovic et al. (2023)** says that there were **no mutations in the OTC gene cluster**, so I think HP126 might be turning the pathway on **indirectly through regulation**.
 
-**Table 7** shows the top 10 most upregulated and 10 most downregulated genes in HP126 compared to R7. These genes are the most strongly affected and may be important for understanding how HP126 makes more oxytetracycline.
+Other genes like **EBONDDJH\_00634** (a peptidase) and **EBONDDJH\_04807** (a monooxygenase) were also upregulated. Based on their names and functions, they probably help produce **precursors like acetyl-CoA and malonyl-CoA**, which are needed to build OTC. This supports the idea that HP126 has **adjusted its metabolism** to focus more on antibiotic production.
 
----
+At the same time, some genes were clearly **downregulated**, like **EBONDDJH\_05225** (unknown function) and **EBONDDJH\_08329** (a neutral proteinase). Since they are not directly involved in making antibiotics, the cell may have reduced their activity to **save energy**.
 
-**Table 7. Top 10 Upregulated and 10 Downregulated DEGs in HP126 Compared to R7**
-
-| Gene ID         | log₂FC | padj       | Function (short)                                  |
-|-----------------|--------|------------|--------------------------------------------------|
-| EBONDDJH_00547  | +12.95 | 4.48e-24   | Serine/threonine protein kinase                  |
-| EBONDDJH_00667  | +12.66 | 5.14e-23   | RNA polymerase sigma factor                      |
-| EBONDDJH_00725  | +11.57 | 3.42e-19   | Tetratricopeptide repeat protein (TPR)           |
-| EBONDDJH_00046  | +11.35 | 2.14e-18   | Transposase IS116/110/902 family                 |
-| EBONDDJH_00036  | +11.12 | 8.68e-18   | Membrane peptidase M1                            |
-| EBONDDJH_01369  | +10.82 | 5.78e-09   | Unknown (needs further analysis)                 |
-| EBONDDJH_00634  | +10.67 | 2.15e-16   | Zinc-dependent peptidase                         |
-| EBONDDJH_04807  | +10.47 | 1.99e-20   | Monooxygenase (FAD-binding)                      |
-| EBONDDJH_00432  | +10.47 | 9.65e-16   | Unknown                                          |
-| EBONDDJH_00497  | +10.31 | 2.57e-15   | Unknown                                          |
-| EBONDDJH_05225  | –7.43  | 4.68e-85   | DUF4287 domain protein (unknown function)        |
-| EBONDDJH_08329  | –5.50  | 8.03e-38   | Extracellular neutral proteinase                 |
-| EBONDDJH_05903  | –5.46  | 5.33e-13   | Neutral proteinase (M7 family)                   |
-| EBONDDJH_04538  | –5.33  | 6.25e-03   | Phenylacetate-CoA oxygenase (PaaJ subunit)       |
-| EBONDDJH_00905  | –5.32  | 7.73e-63   | Unknown                                          |
-| EBONDDJH_00184  | –5.21  | 1.67e-02   | Unknown                                          |
-| EBONDDJH_02750  | –5.17  | 2.69e-03   | UPF0246 family protein                           |
-| EBONDDJH_08385  | –5.09  | 3.39e-03   | Transcriptional regulator (AraC-type)            |
-| EBONDDJH_08395  | –5.07  | 5.76e-03   | Unknown                                          |
-| EBONDDJH_02620  | –4.94  | 2.70e-02   | Periplasmic lipoprotein (iron transport)         |
-
----
-
-These top DEGs help us understand which genes HP126 turns on or off to support its role as an oxytetracycline overproducer.
-
-### D.3. Key Transcriptional Changes in HP126
-
-**a. Strong Activation of OTC Pathway and Regulators:**  
-HP126 shows big increases in important regulatory genes that may turn on the OTC biosynthesis pathway:
-- *EBONDDJH_00547* (kinase): log₂FC = +12.95, padj = 4.48e-24  
-- *EBONDDJH_00667* (sigma factor): log₂FC = +12.66, padj = 5.14e-23  
-- *EBONDDJH_00725* (TPR protein): log₂FC = +11.57, padj = 3.42e-19  
-
-These genes likely help start and increase expression of OTC-related genes.
-
-**b. Boosted Production of OTC Building Blocks:**  
-Some genes involved in making acetyl-CoA and malonyl-CoA (important for OTC) are also more active:
-- *EBONDDJH_04807* (monooxygenase): log₂FC = +10.47, padj = 1.99e-20  
-- *EBONDDJH_00634* (peptidase): log₂FC = +10.67, padj = 2.15e-16  
-
-This suggests HP126 has reprogrammed its metabolism to make more OTC precursors.
-
-**c. Less Activity in Other Pathways:**  
-Some genes that may affect morphology or use resources for other purposes are turned down:
-- *EBONDDJH_05225* (unknown function): log₂FC = –7.43, padj = 4.68e-85  
-- *EBONDDJH_08329* (neutral proteinase): log₂FC = –5.50, padj = 8.03e-38  
-
-This may help HP126 grow better for OTC production and avoid wasting resources.
-
----
-
-## E. Biological Interpretation of Transcriptome Analysis 
-
-The RNA-Seq data shows that HP126 has **completely reprogrammed** how it expresses genes compared to R7. This helps explain why it produces much more oxytetracycline.
-
-Key points:
-- It **strongly turns on** regulators and other genes that support OTC biosynthesis.
-- It **changes its metabolism** to make more precursors like acetyl-CoA.
-- It **shuts down less useful pathways**, saving energy for antibiotic production.
-
-These findings match the results from Beganovic et al. (2023) and show that HP126 is a special mutant with **global changes** in its genome and gene expression, not just small mutations. These changes make it highly efficient at producing OTC.
-
-
----
-
-#### 1. Activation of OTC Pathway and Regulators
-
-One of the most important findings in HP126 is that some **regulatory genes** are turned on much more than in R7. These genes help control the production of oxytetracycline (OTC):
-
-- *EBONDDJH_00547* (protein kinase): log₂FC = +12.95, padj = 4.48e-24  
-- *EBONDDJH_00667* (sigma factor): log₂FC = +12.66, padj = 5.14e-23  
-- *EBONDDJH_00725* (TPR protein): log₂FC = +11.57, padj = 3.42e-19  
-
-These strong increases suggest that HP126 is **activating its OTC genes**, even if we haven’t directly matched all the known `oxy` genes yet. It fits with earlier reports that this strain turns on the whole OTC pathway at once.
-
----
-
-#### 2. Boosted Pathways for OTC Building Blocks
-
-To make oxytetracycline (OTC), the cell needs building blocks like **acetyl-CoA** and **malonyl-CoA**. HP126 seems to make more of these by changing its metabolism. For example:
-
-- *EBONDDJH_04807* (FAD-binding monooxygenase): log₂FC = +10.47, padj = 1.99e-20  
-- *EBONDDJH_00634* (Zn peptidase): log₂FC = +10.67, padj = 2.15e-16  
-
-These changes help the cell break down molecules to create more precursors for OTC. This supports the idea from Beganovic et al. (2023) that HP126 **reroutes its metabolism** to focus on antibiotic production.
-
----
-
-#### 3. Downregulation of Competing Pathways and Morphology Genes 
-
-Some genes in HP126 that are related to other metabolic processes or cell structure were turned down (downregulated). For example:
-
-- *EBONDDJH_05225* (DUF4287 protein): log₂FC = –7.43, padj = 4.68e-85  
-- *EBONDDJH_08329* (neutral proteinase): log₂FC = –5.50, padj = 8.03e-38
-
-Turning these genes off may help HP126 **save energy and resources**, allowing it to focus more on making oxytetracycline. This also matches previous studies showing that HP126 grows in a **more spread-out shape**, which helps it take in nutrients and secrete antibiotics better.
-
----
-
-#### 4. Gene Dosage Effects from Chromosomal Duplications
-
-Some strongly upregulated genes in HP126, like *EBONDDJH_00547* and *EBONDDJH_00667*, are found in a part of the genome that was **duplicated** and moved (see Section I.F). Because these genes now exist in extra copies, they produce more RNA. This is called a **gene dosage effect**. Having more copies of these important regulatory genes likely helps HP126 make more oxytetracycline.
-
----
-
-#### 5. Synthesis and Conclusion
-
-The gene expression results in HP126 clearly support the idea that this strain has gone through major changes to focus on making more oxytetracycline (OTC). Important signs of this include:
-
-- **Upregulation** of key regulatory genes that control antibiotic production,
-- **Changes in metabolism** to make more building blocks (precursors) for OTC,
-- **Downregulation** of other, less important or competing pathways,
-- **Evidence of gene duplication**, helping increase expression of important genes.
-
-These findings match well with what Beganovic et al. (2023) found, showing that HP126’s high production is caused by big, system-wide changes—not just small mutations. Also, since only 42.31% of RNA-Seq reads were assigned to known genes, it's possible that even more important genes or regions haven't been discovered yet.
-
-
+Overall, this shows that HP126 didn’t just change its genome — it also **changed how it uses its genes** to produce more oxytetracycline. These results match well with the findings in **Beganovic et al. (2023)**.
 
 
 ## III. Overall Conclusions and Discussion
 
-This project analyzed the genomes and transcriptomes of *Streptomyces rimosus* strains R7 (wild-type) and HP126 (oxytetracycline hyperproducer) to understand why HP126 makes much more antibiotic. Our results confirm and expand on the findings of Beganovic et al. (2023).
+I studied why the HP126 bacteria makes much more oxytetracycline (OTC) antibiotic than the normal R7 bacteria. My results are very similar to the Beganovic paper.
 
-### Main Findings:
-- The HP126 genome is **smaller and more rearranged** than R7, with many large deletions, inversions, and moved DNA parts. Despite this, most important genes are still present (BUSCO completeness: 98.7%).
-- HP126 also has a **unique plasmid**, possibly helping its new functions.
-- At the RNA level, **1,241 genes were differentially expressed** between strains: 816 upregulated and 425 downregulated in HP126.
-- Two key regulatory genes (*EBONDDJH_00547* and *EBONDDJH_00667*) were **strongly upregulated** (log₂FC > +12), likely due to **gene duplication** (more copies = more expression).
-- Genes involved in **precursor supply for antibiotic production** were also upregulated, while some unrelated or competing pathways were turned down.
+**1. HP126’s DNA is smaller and mixed up.**
 
-### Why HP126 Makes More Oxytetracycline:
-1. **Gene Duplications:** Some important genes were copied more than once, increasing their expression.
-2. **Stronger Regulation:** Upregulated regulatory genes may turn on the whole oxytetracycline biosynthesis pathway.
-3. **Streamlined Metabolism:** HP126 reduces activity in other pathways, focusing its resources on antibiotic production.
+* The genome of HP126 is smaller because it lost extra DNA it did not need.
+* Its DNA is also changed a lot—some parts are flipped, moved, or deleted. The paper called this “streamlined” and “unstable.”
+* This helps HP126 work better because it does not waste energy on useless DNA.
 
-### Limitations:
-- HP126’s genome was harder to assemble due to its complex rearrangements.
-- Only **42.3%** of RNA-Seq reads could be matched to genes, possibly due to missing or misannotated regions in the reference genome.
+**2. HP126 uses its genes differently to make more OTC.**
 
-### Suggestions for Future Work:
-1. **Look for unknown expressed genes** in HP126 using *de novo* transcriptome assembly.
-2. **Experimentally test key regulators** like *EBONDDJH_00547* and *EBONDDJH_00667* to confirm their role in boosting production.
+* **Control genes are more active:** Some genes that control other genes (like bosses) work harder in HP126. The paper said the OTC-making genes themselves are not changed but are turned on more. My results show these control genes help turn them on.
+* **More materials for OTC:** Genes that make the building blocks for OTC (like acetyl-CoA) are more active. HP126 has more supplies ready.
+* **Less energy waste:** Genes not needed for OTC are turned down. HP126 saves energy and focuses on making the antibiotic.
 
-### Final Thoughts:
-This project shows that HP126’s high antibiotic production is not due to one or two mutations, but from **big genome changes**, **gene duplications**, and **rewired gene expression**. These changes help the cell focus on making oxytetracycline efficiently and may serve as a model for engineering other overproducing strains.
+**3. HP126 is like a small, efficient OTC factory.**
+HP126 is good at making OTC because:
+
+* Its DNA got smaller and changed (no extra junk).
+* It uses its genes smarter—turning up the important ones and turning down the others.
+  The paper was right: HP126 is not just a small change. It is a bacteria that changed a lot to make more OTC.
+
+**Final idea:** HP126 is like a factory that removed useless machines, moved important machines, and made them work faster. That is why it makes so much antibiotic!
