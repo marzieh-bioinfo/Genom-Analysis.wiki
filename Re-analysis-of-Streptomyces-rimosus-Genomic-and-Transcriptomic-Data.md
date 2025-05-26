@@ -1,17 +1,16 @@
 
 # Introduction
-
-This project re-analyzes genomic and transcriptomic data from *Streptomyces rimosus* wild-type (R7) and its oxytetracycline-hyperproducing mutant (HP126), as originally studied by Beganovic et al. (2023). The primary goal is to identify and characterize key genomic alterations and differential gene expression patterns that contribute to the enhanced antibiotic production in the HP126 strain. I hypothesize that HP126 shows major changes in its genome structure and increased expression of the genes involved in oxytetracycline production and precursor pathways, consistent with the findings of Beganovic et al.
+In this project, I re-analyze genomic and transcriptomic data from *Streptomyces rimosus* wild-type (R7) and its mutant (HP126), which produces more oxytetracycline. This work is based on the study by Beganovic et al. (2023). The main aim is to find and describe important changes in the genome and gene expression that help explain why HP126 produces more antibiotic. I expect to see major changes in the structure of HP126's genome  and higher expression of genes related to oxytetracycline biosynthesis and its building blocks, similar to what Beganovic et al found.
 
 # I. Genome Analysis
 
 ## A. Short Reads (Illumina)
 
-Raw Illumina paired-end reads for the HP126 strain (SRR24413065) and R7 strain (SRR24413071) were evaluated using FastQC to assess their initial quality.
+I started by checking the quality of the raw Illumina paired-end reads for the HP126 strain (SRR24413065) and the R7 strain (SRR24413071) using FastQC. This helped me see if the reads were good enough to use in the next steps.
 
-The FastQC analysis (summarized in Table 1) indicated that while forward reads were generally of high quality, the reverse reads for both strains showed a common Illumina issue: a decline in per-base quality scores towards the 3' end. This resulted in a 'Fail' status for the 'Per base sequence quality' module for these reverse reads (see example in Figure 1 for HP126 reverse read). The GC content was approximately 71-72% for all samples.
+The FastQC results (shown in Table 1) showed that the forward reads had good quality overall. However, the reverse reads from both strains had a common problem seen with Illumina data — the quality of the bases dropped towards the 3' end. Because of this, the 'Per base sequence quality' module failed for the reverse reads (see Figure 1 for an example from HP126). The GC content was around 71–72% for all the samples.
 
-**Table 1: Summary of Raw Illumina Read FastQC Metrics**
+**Table 1: Summary of FastQC Results for Raw Illumina Reads**
 
 | Strain | Filename                 | Read Type | Total Sequences | %GC | FastQC: Per base seq. quality |
 | :----- | :----------------------- | :-------- | :-------------- | :-- | :---------------------------- |
@@ -20,7 +19,7 @@ The FastQC analysis (summarized in Table 1) indicated that while forward reads w
 | R7     | SRR24413071_1.fastq.gz   | Forward   | 1,433,028       | 71% | Pass                          |
 | R7     | SRR24413071_2.fastq.gz   | Reverse   | 1,433,028       | 72% | **Fail**                      |
 
-**Figure 1: Example of FastQC Per-Base Sequence Quality for Raw Illumina Reverse Reads**
+**Figure 1: FastQC Plot**
 
 * **Panel A:** HP126 Reverse (SRR24413065_2) - Illustrating 3'-end quality drop.
 
@@ -35,7 +34,7 @@ The FastQC analysis (summarized in Table 1) indicated that while forward reads w
   </tr>
 </table>
 
-*Interpretation: The initial quality check confirmed good forward reads but highlighted the need for trimming the reverse reads due to poor 3'-end quality, ensuring higher fidelity data for subsequent genome polishing.*
+*Interpretation: The quality check showed that the forward reads were fine, but the reverse reads needed trimming because of low quality at the 3' end. Trimming them helps make the data more reliable for later steps like genome polishing.*
 
 <img src="https://github.com/user-attachments/assets/78234438-4ad5-44c5-ad8c-0ada8e03cd66"
      alt="Per Base Quality Score at 3' End (Reverse Reads)"
@@ -44,20 +43,23 @@ The FastQC analysis (summarized in Table 1) indicated that while forward reads w
 
 ## B. Long Reads (Nanopore)
 
-I assessed the Nanopore long-read datasets for both **HP126** (SRR24413066) and **R7** (SRR24413072). As is typical for Nanopore sequencing, the read quality was variable—generally high in the middle but declining toward the ends of longer reads.
-
-Despite these fluctuations, I did **not** apply stringent quality filtering or trimming. This decision aligns with the approach taken by **Beganovic et al. (2023)**, who also used untrimmed Nanopore reads for their initial *de novo* assemblies. They then polished the resulting genomes using **Illumina short reads** and tools like **Medaka** and **Pilon** (see Beganovic et al., 2023, p. 19).
+I checked the Nanopore long reads for HP126 and R7. The read quality was uneven—better in the middle and lower at the ends, which is common in Nanopore data because longer reads tend to lose accuracy over time. I didn’t trim the reads, based on advice from the TA and following the same approach as Beganovic et al. (2023), who also used untrimmed reads and later polished the genome with Illumina data.
 
 
 ## B. De Novo Genome Assembly using Nanopore Long Reads
 
-### B.1. Assembly Methodology
+### B.1. Assembly
 
-Oxford Nanopore long-read data for *Streptomyces rimosus* strains HP126 (hyper-producer) and R7 (wild-type) were assembled *de novo* using Flye assembler (version 2.9 - **Please verify and update Flye version**). Key assembly metrics such as total length, contig count, N50, and mean coverage were evaluated.
+I used the Nanopore long reads to assemble the genomes of HP126 and R7 without using a reference genome, using the Flye assembler (version 2.9 – please double-check the version). Then I checked key results like genome size, number of contigs, N50, and average coverage to see how good the assemblies were.
 
-### B.2. Assembly of *S. rimosus* Strain HP126
+### B.2. Assembly of *S. rimosus* HP126
 
-The HP126 assembly yielded **4 contigs** totaling **8,766,745 bp**. The largest contig (`contig_1`) was **6,991,808 bp**, also representing the N50 value. Mean read coverage was approximately **180×**. Consistent with Beganovic et al. (2023), who reported a ~9.1 Mb chromosome and a ~0.51 Mb plasmid for HP126, our assembly (Table 2.1) identifies `contig_3` (550,785 bp; 340× coverage; repeat status Y; multiplicity 2) as the plasmid. The remaining three contigs (8,215,960 bp combined) likely constitute the fragmented primary chromosome.
+The Flye assembly of HP126 gave 4 contigs with a total length of about 8.77 million bp (Table 2.1).
+The largest one, contig_1 (6.99 Mb), is the N50 because it alone covers more than half of the genome. A higher N50 means better assembly quality.
+
+Based on its size (550,785 bp) and high coverage (340×), and matching the plasmid size in Beganovic et al. (2023), we can say contig_3 is the plasmid.
+The other three contigs probably belong to the main chromosome, but it was assembled in separate pieces, not as one complete and continuous sequence.
+
 
 **Table 2.1: Flye Assembly Summary for *S. rimosus* HP126**
 | seq_name | length (bp) | cov. (×) | circ. | repeat | mult. |
@@ -67,9 +69,10 @@ The HP126 assembly yielded **4 contigs** totaling **8,766,745 bp**. The largest 
 | contig_3 | 550785      | 340      | N     | Y      | 2     |
 | contig_2 | 170366      | 244      | N     | N      | 1     |
 
-### B.3. Assembly of *S. rimosus* Strain R7
+### B.3. Assembly of *S. rimosus* R7
 
-The R7 assembly produced a highly contiguous genome of **2 contigs** with a total length of **9,647,710 bp**. The N50 was **9,355,310 bp**, corresponding to the main chromosomal contig (`contig_3`). Mean read coverage was approximately **232×**. This aligns with Beganovic et al. (2023), with our `contig_3` (9,355,310 bp; 227× coverage) representing the chromosome and `contig_1` (292,402 bp; 377× coverage; multiplicity 2) representing the ~0.29 Mb native plasmid (Table 2.2).
+The R7 assembly gave 2 contigs with a total length of about 9.65 million bp. The largest one, contig_3 (9.36 Mb), is the N50 and represents the main chromosome. The average coverage was around 232×.
+Our results match Beganovic et al. (2023): contig_3 is the chromosome, and contig_1 (about 292,000 bp, 377× coverage) is the plasmid (Table 2.2).
 
 **Table 2.2: Flye Assembly Summary for *S. rimosus* R7**
 | seq_name | length (bp) | cov. (×) | circ. | repeat | mult. |
@@ -79,10 +82,10 @@ The R7 assembly produced a highly contiguous genome of **2 contigs** with a tota
 
 ### B.4. Comparative Assembly Interpretation
 
-The HP126 assembly (8.77 Mb) is ~0.88 Mb smaller than that of R7 (9.65 Mb). This size difference, the distinct plasmid characteristics in HP126 ( `contig_3`), and its more fragmented chromosome align with known genomic rearrangements in this hyper-producer (Beganovic et al., 2023). Both assemblies demonstrate good contiguity and coverage, providing a solid basis for further genomic work.
+The HP126 assembly is about 0.88 million bp smaller than the R7 assembly (8.77 Mb vs. 9.65 Mb). This size difference, plus the unique plasmid (contig_3) and the more broken chromosome in HP126, fits with the known genome changes in this high-producing strain (Beganovic et al., 2023).
+Both genomes have good quality with high coverage, which makes them reliable for more analysis.
 
-
-This bubble chart effectively visualizes the contiguity and coverage of the genome assemblies, highlighting structural differences between the wild-type and hyper-producing strains of S. rimosus.
+The bubble chart helps show these differences clearly, especially the contig sizes and coverage levels between the wild-type and the hyper-producer.
 
 
 <img src="https://github.com/user-attachments/assets/04c01921-6152-4c02-a710-4594d2fabd49"
@@ -93,16 +96,31 @@ This bubble chart effectively visualizes the contiguity and coverage of the geno
 
 ## C. Genome Assembly Polishing (Pilon)
 
-### C.1. Polishing Methodology
+### C.1. Polishing
 
-The Flye-generated long-read assemblies for *S. rimosus* HP126 and R7 were polished using trimmed Illumina short reads with Pilon to correct base-level errors and improve overall sequence accuracy.
+Sure! Here’s your explanation rewritten in clear and simple **student-style English**:
+
+---
+
+I used **Flye** to assemble the genome from long Nanopore reads because they are long enough to build the overall structure of the genome.
+Then I used **Pilon** with short Illumina reads to polish the assembly.
+Short reads are very accurate, so they help fix small errors in the sequence. But since they are too short, they can't build the full genome by themselves.
+So, we use **long reads to build the structure** and **short reads to correct the mistakes**.
 
 ### C.2. Polishing Outcomes
 
-Pilon primarily corrected small insertions, a common error profile in Nanopore data, without altering the structural contiguity (number of contigs) of either assembly.
+Polishing improves the accuracy of individual bases by fixing small errors like wrong bases and tiny insertions or deletions, but it does not change the overall genome structure since the number of contigs remains the same (HP126 has 4, R7 has 2).(Table 3.1, 3.2)
 
-*   **HP126 Strain:** A total of **5,040** base-level corrections were made, comprising 53 SNPs, 4,975 small insertions, and 12 small deletions. The assembly remained at **4 contigs**. (Table 3.1)
-*   **R7 Strain:** Pilon corrected **5,975** base-level errors, including 66 SNPs, 5,892 small insertions, and 17 small deletions. The assembly structure of **2 contigs** was maintained. (Table 3.2)
+quality indicators include:
+
+N50 (longer contigs mean better assembly),
+
+Number of contigs (fewer is better),
+
+Number of corrections made (shows how many errors were fixed).
+
+R7 has more corrections fixed by Pilon (5,975 vs. 5,040), suggesting its polished genome is slightly more accurate.
+
 
 **Table 3.1: Pilon Polishing Summary for HP126**
 | Correction Type  | Count |
@@ -124,19 +142,28 @@ Pilon primarily corrected small insertions, a common error profile in Nanopore d
 
 ### C.3. Interpretation
 
-Polishing with Pilon significantly enhanced the nucleotide-level accuracy of both draft assemblies by rectifying thousands of small errors, predominantly indels. The preservation of contig numbers confirms that these improvements were achieved without compromising the structural contiguity established by the long-read assembly. This yields higher-quality genomes for subsequent analyses.
+Using Pilon to polish the assemblies fixed thousands of small errors, and made the sequences much more accurate. Since the number of contigs didn’t change, polishing improved the quality without breaking or changing the overall genome structure. This means we now have better genomes to use for further analysis.
 
 
 
 ## D. Evaluation of Polished Genome Assemblies
+I checked the polished genome assemblies of S. rimosus HP126 and R7 using three tools:
 
-The polished *S. rimosus* HP126 and R7 assemblies were evaluated using QUAST (assembly statistics), BUSCO (gene completeness), and MUMmer (structural comparison).
+**QUAST** to look at assembly stats,
 
-### D.1. QUAST and BUSCO Assessment
+**BUSCO** to see how complete the genes are, and
 
-QUAST analysis (Table 4.1) showed the HP126 assembly (4 contigs, 8.77 Mb total, N50 6.99 Mb) had 90.95% reference coverage and higher error rates (1.97 mismatches, 4.34 indels per 100 kb) compared to R7, reflecting its genomic differences (Beganovic et al., 2023). The R7 assembly (2 contigs, 9.65 Mb total, N50 9.36 Mb) exhibited high fidelity (99.93% reference coverage, 0.20 mismatches, 1.78 indels per 100 kb).
+**MUMmer** to compare their structures.
 
-BUSCO analysis indicated high completeness for both: HP126 (98.7% complete) and R7 (99.6% complete), confirming robust core gene representation (Table 4.2).
+### D.1. QUAST and BUSCO
+
+The study by Beganovic et al. (2023) showed that the HP126 and R7 strains have real differences in their genome sizes and structures.
+
+My results match this: HP126’s assembly is smaller, more broken into pieces, and has more errors than R7, just like the paper described.
+
+This means our assembly results agree well with what was already known about these strains.
+
+Also, BUSCO showed both genomes are almost complete, meaning they have almost all the important core genes and are good quality, so most key genes are there and correctly assembled. (Table 4.2).
 
 **Table 4.1: QUAST Metrics**
 | Metric                 | HP126   | R7      |
