@@ -1,7 +1,10 @@
 
 # Introduction
 
-In this project, I will reanalyze genomic and transcriptomic data from Streptomyces rimosus wild type (R7) and its mutant strain (HP126), which produces higher amounts of oxytetracycline. This work is based on the study by Beganovic et al. (2023). The goal is to identify and describe important genomic and gene expression changes that may explain why HP126 produces more antibiotic. I expect to find major structural changes in HP126’s genome, as well as higher expression of genes involved in oxytetracycline biosynthesis and the production of its precursors, similar to the findings reported by Beganovic et al.
+I am reanalyzing genomic and transcriptomic data from Streptomyces rimosus wild-type (R7) and its mutant strain (HP126), which produces higher amounts of oxytetracycline. This project is based on the work of Beganovic et al. (2023).
+The main goal is to identify and describe genetic and transcriptional changes that could explain why HP126 produces more antibiotic than R7.
+From the genomic data, I expect to see major structural differences in HP126’s genome compared to R7. From the transcriptomic data, I expect higher expression of genes linked to oxytetracycline biosynthesis and to the production of its precursor molecules.
+
 
 # I. Genome Analysis
 
