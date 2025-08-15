@@ -197,11 +197,11 @@ I used **MUMmer** to align both assemblies to the reference genome.
   <tr>
     <td>
       <img src="https://github.com/user-attachments/assets/6c6eaf55-e940-4425-bd13-51d7622599bd" width="480" alt="Figure D.1A" style="border: 1px solid #ccc;" />
-      <p><strong>Figure D.1B:</strong> MUMmer: <em>HP126 (Query)</em> vs. <em> Reference </em>. Red/Blue: forward/reverse alignments.</p>
+      <p><strong>Figure D.1B:</strong> <em>HP126 </em> vs. <em> Reference </em>. Red/Blue: forward/reverse alignments.</p>
     </td>
     <td>
       <img src="https://github.com/user-attachments/assets/ed80b5b5-b679-41ed-ab5e-706529e320d0" width="480" alt="Figure D.1B" style="border: 1px solid #ccc;" />
-      <p><strong>Figure D.1A:</strong> MUMmer: <em>R7 (Query)</em> vs. <em> Reference</em>. Red: forward alignments.</p>
+      <p><strong>Figure D.1A:</strong> <em>R7 </em> vs. <em> Reference</em>. Red: forward alignments.</p>
     </td>
   </tr>
 </table>
@@ -228,6 +228,140 @@ I used **MUMmer** to align both assemblies to the reference genome.
 **Conclusion:**  
 Both assemblies are high quality and ready for further analysis.  
 R7 is closer to the original wild-type genome, while HP126 contains expected genome rearrangements.
+
+
+## Genome Annotation 
+
+Genome annotation is the process of finding genes in the DNA and predicting what they do.  
+In my project, I used it to compare the **wild-type strain (R7)** with the **mutant strain (HP126)** to understand why HP126 produces more oxytetracycline.
+
+I used two tools:
+
+1. **Prokka** – to find the structural parts of the genome (genes, tRNAs, rRNAs, etc.).
+2. **eggNOG-mapper** – to predict the functions of these genes and group them into **COG categories**.
+
+---
+
+### 1. Structural Genome Annotation (Prokka)
+
+I used **Prokka** to find the main features of each genome.
+
+- **R7** has a larger genome and more genes than **HP126**.  
+- It also has more protein-coding genes, so it can make a wider variety of proteins.  
+- Both strains have the same number of rRNA and tmRNA genes.  
+- **R7** has a few more tRNA genes than **HP126**.
+
+**Table 5.1: Prokka Structural Annotation**
+
+| Feature              | HP126     | R7        |
+|----------------------|-----------|-----------|
+| Genome Size (bp)     | 8,771,882 | 9,653,795 |
+| Contigs              | 4         | 2         |
+| Total Genes          | 7,753     | 8,524     |
+| Protein-Coding (CDS) | 7,641     | 8,408     |
+| rRNA                 | 21        | 21        |
+| tRNA                 | 90        | 94        |
+| tmRNA                | 1         | 1         |
+ 
+HP126’s smaller genome and fewer protein-coding genes may mean it has lost some non-essential genes.  
+This could help it focus more on making oxytetracycline instead of performing a wider range of functions.
+
+---
+
+### 2. Functional Genome Annotation (eggNOG-mapper)
+
+Next, I used **eggNOG-mapper** to link genes to known functions.
+
+- R7 has more annotated genes than HP126.
+- Both strains still have almost the same biological abilities (GO).
+
+**Table 5.2: eggNOG-mapper Summary**
+
+| Feature         | HP126  | R7     | What it means                              |
+|-----------------|--------|--------|--------------------------------------------|
+| Annotated Genes | 7,366  | 8,077  | Genes with known functions                 |
+| Seed Orthologs  | 7,373  | 8,086  | Genes similar to those in other species    |
+| DB Matches      | 20,085 | 21,538 | Total matches in databases                 |
+| Unique GO Terms | 548    | 558    | Different types of biological functions    |
+
+---
+
+### 3. COG Functional Categories
+
+I compared the distribution of genes in selected COG (Clusters of Orthologous Groups) functional categories between **R7** and **HP126**.
+
+- **R7** has more genes in most categories because it has a larger genome.
+- **HP126** retains most important functional categories despite having fewer total genes.
+- Both strains have similar counts in **Q** (secondary metabolites), meaning both can produce antibiotics, but HP126 might be optimized for oxytetracycline production.
+- The high number in **S** (unknown function) shows that many genes have roles we still don’t know.
+
+**Table: Selected COG Categories**
+
+| COG | Description                                           | R7    | HP126 |
+|-----|-------------------------------------------------------|-------|-------|
+| P   | Inorganic ion transport and metabolism                | 2,171 | 2,030 |
+| D   | Cell cycle control, division, chromosome partitioning | 1,708 | 1,560 |
+| C   | Energy production and conversion                      | 1,538 | 1,458 |
+| S   | Function unknown                                      | 885   | 885   |
+| K   | Transcription                                         | 109   | 109   |
+| V   | Defense mechanisms                                    | 48    | 46    |
+| Q   | Secondary metabolites (e.g., antibiotic production)   | 31    | 29    |
+
+**Chart: COG Functional Categories – R7 vs HP126**
+
+<img src="https://github.com/user-attachments/assets/99300ded-7eea-41ae-b5a1-d80af24fbd74"
+     width="480"
+     style="border:1px solid #ccc;"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### 3. COG Functional Categories
+
+- Both strains have a similar COG pattern.
+- R7 usually has more genes in each category because it has a larger genome.
+
+**Table 5.3: Selected COG Categories**
+
+| COG | Description                                           | R7    | HP126 |
+|-----|-------------------------------------------------------|-------|-------|
+| P   | Inorganic ion transport and metabolism                | 2,171 | 2,030 |
+| D   | Cell cycle control, division, chromosome partitioning | 1,708 | 1,560 |
+| C   | Energy production and conversion                      | 1,538 | 1,458 |
+| S   | Function unknown                                      | 885   | 885   |
+| K   | Transcription                                         | 109   | 109   |
+| V   | Defense mechanisms                                    | 48    | 46    |
+| Q   | Secondary metabolites (e.g., antibiotic production)   | 31    | 29    |
+ 
+- HP126 has fewer genes overall but keeps most of the important ones.  
+- The similar counts in **Q (secondary metabolites)** show that both can make antibiotics, but HP126 might be optimized for oxytetracycline production.  
+- Many genes are in **S (unknown function)**, meaning their roles are still unknown.
+
+---
+
+### E.4. Key Points from My Analysis
+
+- **R7** → Bigger genome, more genes, slightly more variety in functions.  
+- **HP126** → Smaller genome, fewer genes, but still able to perform almost all major functions.  
+- Gene differences might explain why HP126 is more specialized for antibiotic production.  
+- Both strains share a very similar functional profile despite size differences.
+
+
+
+
+
+
+
 
 
 
