@@ -50,7 +50,7 @@ I used FastQC to check the quality of the raw Illumina paired-end reads for HP12
 I checked the Nanopore long reads for HP126 and R7. The read quality was noticeably lower at the ends. I didn’t trim the reads, based on advice from the TA and following the same approach as Beganovic et al. (2023), who also used untrimmed reads and polished the genome later. I used Illumina data for the polishing step.
 
 
-## B. De Novo Genome Assembly using Nanopore Long Reads
+## De Novo Genome Assembly using Nanopore Long Reads
 
 ### B.1. Assembly
 
