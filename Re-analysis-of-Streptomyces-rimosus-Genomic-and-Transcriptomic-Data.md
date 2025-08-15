@@ -141,72 +141,111 @@ R7 had slightly more corrections than HP126 (**5,975 vs. 5,040**), suggesting it
 Since the number of contigs did not change for either strain, the polishing improved the quality without altering the genome structure.
 
 
+## Evaluation of Polished Genome Assemblies
 
-## D. Evaluation of Polished Genome Assemblies
-I checked the polished genome assemblies of S. rimosus HP126 and R7 using three tools:
+After polishing the HP126 and R7 genomes with **Pilon** using Illumina short reads, I evaluated their quality with three tools:
 
-**QUAST** to look at assembly stats,
+- **QUAST** – assembly statistics  
+- **BUSCO** – gene completeness  
+- **MUMmer** – structural comparison against the reference genome
 
-**BUSCO** to see how complete the genes are, and
+---
 
-**MUMmer** to compare their structures.
+### 1. QUAST 
 
-### D.1. QUAST and BUSCO
+**Table 4.1. QUAST Metrics**
 
-The study by Beganovic et al. (2023) showed that the HP126 and R7 strains have real differences in their genome sizes and structures.
+| Metric                   | HP126         | R7           |
+|--------------------------|--------------|--------------|
+| Genome size (Mb)         | 8.77         | 9.65         |
+| Contigs                  | 4            | 2            |
+| Largest contig (Mb)      | 6.99         | 9.36         |
+| Reference coverage (%)   | 90.95        | 99.93        |
+| Mismatches / 100 kb      | 1.97         | 0.20         |
+| Indels / 100 kb          | 4.34         | 1.78         |
 
-My results match this: HP126’s assembly is smaller, more broken into pieces, and has more errors than R7, just like the paper described.
+ 
+- R7 is larger and more contiguous (fewer contigs, bigger N50) than HP126.  
+- R7 covers almost all of the reference genome (~99.9%).  
+- HP126 has lower coverage (~91%), likely due to structural changes.  
+- Both have low error rates, but R7’s are even lower.
 
-This means our assembly results agree well with what was already known about these strains.
+---
 
-Also, BUSCO showed both genomes are almost complete, meaning they have almost all the important core genes and are good quality, so most key genes are there and correctly assembled. (Table 4.2).
+### 2. BUSCO 
 
-**Table 4.1: QUAST Metrics**
-| Metric                 | HP126   | R7      |
-| :--------------------- | :------ | :------ |
-| Total length (Mb)      | 8.77    | 9.65    |
-| Contigs                | 4       | 2       |
-| N50 (Mb)               | 6.99    | 9.36    |
-| Ref. Coverage (%)      | 90.95   | 99.93   |
-| Mismatches / 100 kb  | 1.97    | 0.20    |
-| Indels / 100 kb        | 4.34    | 1.78    |
+**Table 4.2. BUSCO Completeness**
 
-**Table 4.2: BUSCO Completeness**
-| Strain | Complete (S/D)      | Fragmented | Missing |
-| :----- | :-------------------- | :--------- | :------ |
-| HP126  | 98.7% (98.4%/0.3%)  | 0.2%       | 1.1%    |
-| R7     | 99.6% (99.3%/0.3%)  | 0.2%       | 0.2%    |
+| Strain | Complete (S/D)       | Fragmented | Missing |
+|--------|----------------------|------------|---------|
+| HP126  | 99.2% (96.0% / 3.2%) | 0.8%       | 0.0%    |
+| R7     | 99.2% (95.2% / 4.0%) | 0.8%       | 0.0%    |
 
-### D.2. Structural Comparison (MUMmer)
+ 
+- Both genomes are almost completely intact in terms of core genes.  
+- Very few fragmented genes (<1%) and no missing genes in either assembly.  
+- HP126’s structural differences do not reduce core gene completeness.
 
-I used MUMmer to compare genome sequences and see structural differences.
-When I compared the R7 assembly to the reference genome, the alignment was almost perfect and straight. This means my R7 assembly is very similar to the wild-type strain, confirming its normal genome structure (Figure D.1A).
+---
 
-But when I compared HP126 to R7, the alignment was broken with many shifts and reversed sections (red and blue blocks). This shows that HP126 has big changes like inversions, rearrangements, and deletions (Figure D.1B).
+### 3. MUMmer 
 
-These changes in HP126 match what Beganovic et al. (2023) found, so my results agree with previous research.
+I used **MUMmer** to align both assemblies to the reference genome.
 
 
 <table>
   <tr>
     <td>
       <img src="https://github.com/user-attachments/assets/6c6eaf55-e940-4425-bd13-51d7622599bd" width="480" alt="Figure D.1A" style="border: 1px solid #ccc;" />
-      <p><strong>Figure D.1B:</strong> MUMmer: <em>HP126 (Query)</em> vs. <em>R7 (Reference)</em>. Red/Blue: forward/reverse alignments.</p>
+      <p><strong>Figure D.1B:</strong> MUMmer: <em>HP126 (Query)</em> vs. <em> Reference </em>. Red/Blue: forward/reverse alignments.</p>
     </td>
     <td>
       <img src="https://github.com/user-attachments/assets/ed80b5b5-b679-41ed-ab5e-706529e320d0" width="480" alt="Figure D.1B" style="border: 1px solid #ccc;" />
-      <p><strong>Figure D.1A:</strong> MUMmer: <em>R7 (Query)</em> vs. <em>ATCC 10970 Reference</em>. Red: forward alignments.</p>
+      <p><strong>Figure D.1A:</strong> MUMmer: <em>R7 (Query)</em> vs. <em> Reference</em>. Red: forward alignments.</p>
     </td>
   </tr>
 </table>
 
 
 
-### D.3. Overall Assembly Quality
+| Comparison            | Result |
+|-----------------------|--------|
+| **R7 vs. reference**  | Alignment almost perfect and straight – genome structure matches the wild type, only small differences. |
+| **HP126 vs. reference** | Alignment broken with many inversions, rearrangements, and deletions – major structural changes compared to wild type. |
 
-The results show that both polished assemblies are high quality. They have few pieces and almost complete sets of genes, with very few errors after polishing with Pilon.
-MUMmer confirmed that R7 has a normal wild-type genome structure, while HP126 has the expected genome rearrangements.
-These good assemblies are ready for further analysis.
+ 
+- R7’s structure is almost identical to the reference, supporting the high contiguity and coverage seen in QUAST.  
+- HP126 shows large rearrangements, which explains its lower reference coverage in QUAST, even though BUSCO shows high completeness.
+
+---
+
+### 4. Overall Quality
+
+- **QUAST** → R7 has better contiguity, higher reference coverage, and fewer errors.  
+- **BUSCO** → Both have ~99% of expected core genes.  
+- **MUMmer** → Confirms R7 is structurally intact, while HP126 has major structural changes described by Beganovic et al. (2023).  
+
+**Conclusion:**  
+Both assemblies are high quality and ready for further analysis.  
+R7 is closer to the original wild-type genome, while HP126 contains expected genome rearrangements.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## E. Genome Annotation and FunctionalInsights
 
