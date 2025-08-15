@@ -94,53 +94,51 @@ The bubble chart helps show these differences clearly, especially the contig siz
 
 ## Genome Assembly Polishing (Pilon)
 
-### C.1. Polishing
-
-Sure! Here’s your explanation rewritten in clear and simple **student-style English**:
+After assembling the genomes of HP126 and R7 using **Nanopore long reads** with Flye, I applied the **Pilon** tool with **Illumina short reads** to correct sequencing errors and improve base-level accuracy.  
+Long reads were used to build the genome structure, and short reads were used to fix small base mistakes such as SNPs (single base changes), small insertions, and small deletions.  
 
 ---
 
-I used **Flye** to assemble the genome from long Nanopore reads because they are long enough to build the overall structure of the genome.
-Then I used **Pilon** with short Illumina reads to polish the assembly.
-Short reads are very accurate, so they help fix small errors in the sequence. But since they are too short, they can't build the full genome by themselves.
-So, we use **long reads to build the structure** and **short reads to correct the mistakes**.
+### HP126 Strain
 
-### C.2. Polishing Outcomes
+- **Polishing:** Pilon made **5,040 total corrections**, including **4,975 small insertions**, **53 SNPs**, and **12 small deletions**.  
+- **Assembly:** Contig count stayed at 4, showing that polishing did not change the genome structure.  
+- **Pattern:** Most corrections were **small insertions**, followed by SNPs and small deletions.  
 
-Polishing improves the accuracy of individual bases by fixing small errors like wrong bases and tiny insertions or deletions, but it does not change the overall genome structure since the number of contigs remains the same (HP126 has 4, R7 has 2).(Table 3.1, 3.2)
+**Table 3.1. Pilon Polishing Summary – HP126**
 
-quality indicators include:
-
-N50 (longer contigs mean better assembly),
-
-Number of contigs (fewer is better),
-
-Number of corrections made (shows how many errors were fixed).
-
-R7 has more corrections fixed by Pilon (5,975 vs. 5,040), suggesting its polished genome is slightly more accurate.
-
-
-**Table 3.1: Pilon Polishing Summary for HP126**
 | Correction Type  | Count |
-| :--------------- | :---- |
+|------------------|-------|
 | SNPs             | 53    |
 | Small Insertions | 4,975 |
 | Small Deletions  | 12    |
 | **Total**        | **5,040** |
 | Contigs Post-Pilon | 4     |
 
-**Table 3.2: Pilon Polishing Summary for R7**
+---
+
+### R7 Strain
+
+- **Polishing:** Pilon made **5,975 total corrections**, including **5,892 small insertions**, **66 SNPs**, and **17 small deletions**.  
+- **Assembly:** Contig count stayed at 2, meaning the overall genome structure was unchanged.  
+- **Pattern:** Most corrections were **small insertions**, then SNPs, then small deletions.
+
+**Table 3.2. Pilon Polishing Summary – R7**
+
 | Correction Type  | Count |
-| :--------------- | :---- |
+|------------------|-------|
 | SNPs             | 66    |
 | Small Insertions | 5,892 |
 | Small Deletions  | 17    |
 | **Total**        | **5,975** |
 | Contigs Post-Pilon | 2     |
 
-### C.3. Interpretation
+---
 
-Using Pilon to polish the assemblies fixed thousands of small errors, and made the sequences much more accurate. Since the number of contigs didn’t change, polishing improved the quality without breaking or changing the overall genome structure. This means we now have better genomes to use for further analysis.
+Pilon polishing improved the accuracy of both assemblies by fixing thousands of small errors.  
+In both strains, **small insertions** were the most common type of correction, followed by SNPs and small deletions.  
+R7 had slightly more corrections than HP126 (**5,975 vs. 5,040**), suggesting it had more base-level differences to fix.  
+Since the number of contigs did not change for either strain, the polishing improved the quality without altering the genome structure.
 
 
 
