@@ -41,7 +41,7 @@ I used FastQC to check the quality of the raw Illumina paired-end reads for HP12
 *Interpretation: The quality check showed that the forward reads were fine, but the reverse reads needed trimming because of low quality. Trimming them helps make the data more reliable for later steps like genome polishing.*
 
 <img src="https://github.com/user-attachments/assets/78234438-4ad5-44c5-ad8c-0ada8e03cd66"
-     alt="Per Base Quality Score at 3' End (Reverse Reads)"
+     alt="Per Base Quality Score"
      width="480"
      style="border:1px solid #ccc;"/>
 
@@ -52,17 +52,16 @@ I checked the Nanopore long reads for HP126 and R7. The read quality was noticea
 
 ## De Novo Genome Assembly using Nanopore Long Reads
 
-### B.1. Assembly
+### 1. Assembly
 
-I used the Nanopore long reads to assemble the genomes of HP126 and R7 without using a reference genome, using the Flye assembler (version 2.9 – please double-check the version). Then I checked key results like genome size, number of contigs, N50, and average coverage to see how good the assemblies were.
+I used the Nanopore long reads to assemble the genomes of HP126 and R7 without using a reference genome, using the Flye assembler. 
 
-### B.2. Assembly of *S. rimosus* HP126
+### 2. Assembly of *S. rimosus* HP126
 
 The Flye assembly of HP126 gave 4 contigs with a total length of about 8.77 million bp (Table 2.1).
 The largest one, contig_1 (6.99 Mb), is the N50 because it alone covers more than half of the genome. A higher N50 means better assembly quality.
 
 Based on its size (550,785 bp) and high coverage (340×), and matching the plasmid size in Beganovic et al. (2023), we can say contig_3 is the plasmid.
-The other three contigs probably belong to the main chromosome, but it was assembled in separate pieces, not as one complete and continuous sequence.
 
 
 **Table 2.1: Flye Assembly Summary for *S. rimosus* HP126**
@@ -73,10 +72,10 @@ The other three contigs probably belong to the main chromosome, but it was assem
 | contig_3 | 550785      | 340      | N     | Y      | 2     |
 | contig_2 | 170366      | 244      | N     | N      | 1     |
 
-### B.3. Assembly of *S. rimosus* R7
+### 3. Assembly of *S. rimosus* R7
 
-The R7 assembly gave 2 contigs with a total length of about 9.65 million bp. The largest one, contig_3 (9.36 Mb), is the N50 and represents the main chromosome. The average coverage was around 232×.
-Our results match Beganovic et al. (2023): contig_3 is the chromosome, and contig_1 (about 292,000 bp, 377× coverage) is the plasmid (Table 2.2).
+The R7 assembly gave 2 contigs with a total length of about 9.65 million bp. The largest one, contig_3 (9.36 Mb), is the N50. The average coverage was around 232×.
+Our results match Beganovic et al. (2023): contig_1 (about 292,000 bp, 377× coverage) is the plasmid (Table 2.2).
 
 **Table 2.2: Flye Assembly Summary for *S. rimosus* R7**
 | seq_name | length (bp) | cov. (×) | circ. | repeat | mult. |
@@ -84,13 +83,8 @@ Our results match Beganovic et al. (2023): contig_3 is the chromosome, and conti
 | contig_3 | 9355310     | 227      | N     | N      | 1     |
 | contig_1 | 292402      | 377      | N     | N      | 2     |
 
-### B.4. Comparative Assembly Interpretation
-
-The HP126 assembly is about 0.88 million bp smaller than the R7 assembly (8.77 Mb vs. 9.65 Mb). This size difference, plus the unique plasmid (contig_3) and the more broken chromosome in HP126, fits with the known genome changes in this high-producing strain (Beganovic et al., 2023).
-Both genomes have good quality with high coverage, which makes them reliable for more analysis.
 
 The bubble chart helps show these differences clearly, especially the contig sizes and coverage levels between the wild-type and the hyper-producer.
-
 
 <img src="https://github.com/user-attachments/assets/04c01921-6152-4c02-a710-4594d2fabd49"
      width="480"
