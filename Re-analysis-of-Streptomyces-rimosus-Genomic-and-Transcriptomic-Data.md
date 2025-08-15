@@ -92,7 +92,7 @@ The bubble chart helps show these differences clearly, especially the contig siz
 
 
 
-## C. Genome Assembly Polishing (Pilon)
+## Genome Assembly Polishing (Pilon)
 
 ### C.1. Polishing
 
