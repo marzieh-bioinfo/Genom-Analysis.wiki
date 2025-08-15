@@ -6,26 +6,26 @@ The main goal is to identify and describe genetic and transcriptional changes th
 From the genomic data, I expect to see major structural differences in HP126’s genome compared to R7. From the transcriptomic data, I expect higher expression of genes linked to oxytetracycline biosynthesis and to the production of its precursor molecules.
 
 
-# I. Genome Analysis
+# Genome Analysis
 
 ## A. Short Reads (Illumina)
 
-I started by checking the quality of the raw Illumina paired-end reads for the HP126 strain (SRR24413065) and the R7 strain (SRR24413071) using FastQC. This helped me see if the reads were good enough to use in the next steps.
+I used FastQC to check the quality of the raw Illumina paired-end reads for HP126 (SRR24413065) and R7 (SRR24413071). The forward reads looked good overall, but the reverse reads had a noticeable drop in quality towards the end.  *Per base sequence quality* check failed for the reverse reads. The GC content for all samples was between 71–72% (Table 1).
 
-The FastQC results (shown in Table 1) showed that the forward reads had good quality overall. However, the reverse reads from both strains had a common problem seen with Illumina data — the quality of the bases dropped towards the 3' end. Because of this, the 'Per base sequence quality' module failed for the reverse reads (see Figure 1 for an example from HP126). The GC content was around 71–72% for all the samples.
+**Table 1. FastQC summary for raw Illumina reads**
 
-**Table 1: Summary of FastQC Results for Raw Illumina Reads**
+| Strain | Filename                | Read Type | Total Sequences | %GC | Per base seq. quality |
+| ------ | ----------------------- | --------- | --------------- | --- | --------------------- |
+| HP126  | SRR24413065\_1.fastq.gz | Forward   | 1,183,170       | 71% | Pass                  |
+| HP126  | SRR24413065\_2.fastq.gz | Reverse   | 1,183,170       | 72% | **Fail**              |
+| R7     | SRR24413071\_1.fastq.gz | Forward   | 1,433,028       | 71% | Pass                  |
+| R7     | SRR24413071\_2.fastq.gz | Reverse   | 1,433,028       | 72% | **Fail**              |
 
-| Strain | Filename                 | Read Type | Total Sequences | %GC | FastQC: Per base seq. quality |
-| :----- | :----------------------- | :-------- | :-------------- | :-- | :---------------------------- |
-| HP126  | SRR24413065_1.fastq.gz   | Forward   | 1,183,170       | 71% | Pass                          |
-| HP126  | SRR24413065_2.fastq.gz   | Reverse   | 1,183,170       | 72% | **Fail**                      |
-| R7     | SRR24413071_1.fastq.gz   | Forward   | 1,433,028       | 71% | Pass                          |
-| R7     | SRR24413071_2.fastq.gz   | Reverse   | 1,433,028       | 72% | **Fail**                      |
+
 
 **Figure 1: FastQC Plot**
 
-* **Panel A:** HP126 Reverse (SRR24413065_2) - Illustrating 3'-end quality drop.
+* **Panel A:** HP126 Reverse (SRR24413065_2) - Illustrating quality drop.
 
 <table>
   <tr>
@@ -38,7 +38,7 @@ The FastQC results (shown in Table 1) showed that the forward reads had good qua
   </tr>
 </table>
 
-*Interpretation: The quality check showed that the forward reads were fine, but the reverse reads needed trimming because of low quality at the 3' end. Trimming them helps make the data more reliable for later steps like genome polishing.*
+*Interpretation: The quality check showed that the forward reads were fine, but the reverse reads needed trimming because of low quality. Trimming them helps make the data more reliable for later steps like genome polishing.*
 
 <img src="https://github.com/user-attachments/assets/78234438-4ad5-44c5-ad8c-0ada8e03cd66"
      alt="Per Base Quality Score at 3' End (Reverse Reads)"
@@ -47,7 +47,7 @@ The FastQC results (shown in Table 1) showed that the forward reads had good qua
 
 ## B. Long Reads (Nanopore)
 
-I checked the Nanopore long reads for HP126 and R7. The read quality was uneven—better in the middle and lower at the ends, which is common in Nanopore data because longer reads tend to lose accuracy over time. I didn’t trim the reads, based on advice from the TA and following the same approach as Beganovic et al. (2023), who also used untrimmed reads and later polished the genome with Illumina data.
+I checked the Nanopore long reads for HP126 and R7. The read quality was noticeably lower at the ends. I didn’t trim the reads, based on advice from the TA and following the same approach as Beganovic et al. (2023), who also used untrimmed reads and polished the genome later. I used Illumina data for the polishing step.
 
 
 ## B. De Novo Genome Assembly using Nanopore Long Reads
