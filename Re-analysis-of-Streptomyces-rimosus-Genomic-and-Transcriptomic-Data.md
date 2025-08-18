@@ -25,15 +25,16 @@ I used FastQC to check the quality of the raw Illumina paired-end reads for HP12
 
 **Figure 1: FastQC Plot**
 
-* **Panel A:** HP126(SRR24413065_2) - Illustrating quality
+* **Panel A:** HP126 (SRR24413065_2) - Illustrating quality
 
 <table>
   <tr>
     <td>
-      <img src="https://github.com/user-attachments/assets/9414aa22-75d5-48c2-a87d-2551487fd247" width="480" alt="Screenshot 1" style="border: 1px solid #ccc;"/>
+     <img src="https://github.com/user-attachments/assets/d11dca4f-0bc5-4e22-afba-716974a0c9b4" width="480" alt="Screenshot 2" style="border: 1px solid #ccc;"/>
     </td>
+    <td></td>
     <td>
-      <img src="https://github.com/user-attachments/assets/d11dca4f-0bc5-4e22-afba-716974a0c9b4" width="480" alt="Screenshot 2" style="border: 1px solid #ccc;"/>
+      <img src="https://github.com/user-attachments/assets/9414aa22-75d5-48c2-a87d-2551487fd247" width="480" alt="Screenshot 1" style="border: 1px solid #ccc;"/>
     </td>
   </tr>
 </table>
