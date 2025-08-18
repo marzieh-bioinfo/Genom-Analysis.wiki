@@ -25,7 +25,7 @@ I used FastQC to check the quality of the raw Illumina paired-end reads for HP12
 
 **Figure 1: FastQC Plot**
 
-* **Panel A:** HP126 Reverse (SRR24413065_2) - Illustrating quality drop.
+* **Panel A:** HP126(SRR24413065_2) - Illustrating quality
 
 <table>
   <tr>
@@ -38,7 +38,7 @@ I used FastQC to check the quality of the raw Illumina paired-end reads for HP12
   </tr>
 </table>
 
-*Interpretation: The quality check showed that the forward reads were fine, but the reverse reads needed trimming because of low quality. Trimming them helps make the data more reliable for later steps like genome polishing.*
+*The quality check showed that the forward reads were fine, but the reverse reads needed trimming because of low quality. Trimming them helps make the data more reliable for later steps.*
 
 <img src="https://github.com/user-attachments/assets/78234438-4ad5-44c5-ad8c-0ada8e03cd66"
      alt="Per Base Quality Score"
