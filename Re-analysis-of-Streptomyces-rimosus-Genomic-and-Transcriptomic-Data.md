@@ -308,68 +308,85 @@ I compared the distribution of genes in selected COG (Clusters of Orthologous Gr
 | Q   | Secondary metabolites (e.g., antibiotic production)   | 31    | 29    |
 
 
-- **R7** → Bigger genome, more genes, slightly more variety in functions.  
-- **HP126** → Smaller genome, fewer genes, but still able to perform almost all major functions.  
-- Gene differences might explain why HP126 is more specialized for antibiotic production.  
-- Both strains share a very similar functional profile despite size differences.
+* **R7** has more genes overall (P: 2,171 vs 2,030; D: 1,708 vs 1,560; C: 1,538 vs 1,458).
+* **Q (secondary metabolites)** is almost the same (R7 = 31, HP126 = 29), showing both can make antibiotics.
+* The key difference is that **HP126 makes more oxytetracycline not by having more Q genes, but likely due to how its genes in transcription (K = 109 vs 109) and unknown functions (S = 885 vs 885)** are regulated.
 
+**antibiotic genes (Q)** → R7: 31, HP126: 29, but HP126 is still the stronger antibiotic producer.
 
+---
 
+## Comparative Genome Analysis (BLASTN and ACT)
 
-## F. Comparative Genome Analysis (BLASTN and ACT)
+I compared the genomes of **R7** (wild-type) and **HP126** (mutant) to see how their DNA is different.
 
-I used BLASTN to compare the DNA sequences of the whole genomes from R7 and HP126. BLASTN finds matching regions and differences between the two genomes by aligning their sequences.
+* **BLASTN**: Finds similar regions between two genomes.
+* **ACT (Artemis Comparison Tool)**: Shows the similarities and differences as a picture.
 
-Then, I used the Artemis Comparison Tool (ACT) to visualize these alignments. ACT shows the similarities and differences graphically, helping me see where big changes.
+---
 
-This approach helped me understand the detailed genomic differences between the wild-type and mutant strains.
+### 1. Methodology
 
+1. I made a **BLAST database** from the polished R7 genome.
+2. I used **blastn** with a strict cutoff (e-value < 1e-10) to compare HP126 against R7.
+3. I used **ACT** to visualize the results:
 
-### F.1. Methodology
-
-I used the polished HP126 genome as the input and made a BLAST database from the polished R7 genome. Using blastn with a strict e-value cutoff (< 1e-10), I identified regions where the DNA sequences matched closely.
-
-Then, I visualized these results using ACT, creating a linear comparison plot (Figure F). The top track shows the HP126 genome (input), and the bottom track shows the R7 genome (reference database).
-
-**Red lines** connect parts that match in the same direction.
-
-**Blue lines** show parts where the HP126 sequence is inverted (in the opposite direction) compared to R7.
+   * **Red lines** = DNA matches in the same direction.
+   * **Blue lines** = DNA matches but inverted (opposite direction).
+   * **Gaps** = missing regions (deletions).
 
 **Figure F: ACT-Plot**
 
 <img src="https://github.com/user-attachments/assets/b11be396-0a25-4460-99f3-5a1e6cd48c30"
-     alt="Figure F: Linear ACT comparison of *S. rimosus* R7 (reference, top) and HP126 (query, bottom). Red lines: forward matches; blue lines: inverted matches."
-     width="480"
-     style="border:1px solid #ccc;"/>
+  alt="Figure F: Linear ACT comparison of *S. rimosus* R7 (reference, top) and HP126 (query, bottom). Red lines: forward matches; blue lines: inverted matches."
+  width="480"
+  style="border:1px solid #ccc;"/>
+
+---
+
+### 2. Interpretation of Genomic Rearrangements
+
+The ACT plot shows that HP126’s DNA has many changes compared to R7:
+
+* **Blue lines** = Inversions (DNA flipped direction).
+* **Crossing lines** = Rearrangements (pieces of DNA moved around).
+* **Gaps** = Deletions (HP126 lost over **800 kb of DNA**, Beganovic et al. 2023).
+* **Red lines** = Conserved regions (important genes kept).
+
+These changes suggest that HP126:
+
+* **Lost non-essential DNA** → less “extra baggage.”
+* **Kept key antibiotic genes** → still makes oxytetracycline.
+* **Reorganized DNA** → possibly controls antibiotic genes better.
+
+HP126’s genome was **streamlined** by deletions and rearrangements, which likely helped it produce **more oxytetracycline** than R7.
+
+---
+
+## Interpretation of Genome Analysis
+
+The assemblies showed that **R7 (9.65 Mb, 8,524 genes)** has a larger genome than **HP126 (8.77 Mb, 7,753 genes)**, meaning HP126 lost \~**800 genes** and \~**880 kb DNA**. Polishing improved accuracy, and BUSCO (\~99% complete) confirmed that essential genes were kept.
+COG and eggNOG-mapper showed both strains have nearly the same functional categories, including **secondary metabolism (Q: 31 vs. 29 genes)**, while many genes remain in the **unknown group (S: 885 each)**. ACT and MUMmer revealed major **inversions, deletions, and plasmid changes** (HP126 plasmid: 551 kb vs. 292 kb in R7).
+
+This means HP126’s genome is **streamlined and reorganized**, focusing more on **oxytetracycline production**.
+
+---
 
 
 
-### F.2. Interpretation of Major Genomic Rearrangements
 
-The ACT plot that compares the genomes of HP126 and R7 shows that their DNA is very different. The **blue lines** mean some parts of the DNA in HP126 are inverted compared to R7. This can change how the genes work by putting them in new places. There are also lots of **crossing lines**, which means **pieces of DNA moved around**—this is called rearrangement. The article by Beganovic et al. (2023) says that big parts of the genome, changed places in HP126. Some **parts are missing** in HP126, which show up as **gaps** in the plot. These are called **deletions**, and the paper says HP126 lost over 800 kb of DNA (page 5). This might help the cell by removing DNA it doesn’t need. Even though there are many changes, some **red lines** show that parts of the DNA are still the same—these are probably very important genes.
 
-Overall, the plot matches what the article says: HP126 changed its DNA a lot to become better at making the antibiotic **oxytetracycline**. These changes may have helped HP126 to:
 
-* **Make more antibiotic**
-* **Lose useless genes**
-* **Control its genes better**
 
-## G. Summary of Genome Analysis and Its Meaning
 
-In this project, I compared the genomes of S. rimosus R7 (the original strain) and HP126 (the high antibiotic producer) to see why HP126 is better at making oxytetracycline. The results match what Beganovic et al. (2023) found.
 
-### 1. Major Genome Changes in HP126
-HP126’s genome is **smaller** and **more rearranged** than R7’s. We saw:
-- **Inversions and translocations:** Parts of the R7 chromosome were flipped or moved to new places in HP126.
-- **Deletions:** Some regions from R7 are missing in HP126.
-- **Plasmid changes:** The HP126 plasmid looks different and may have picked up or lost DNA.
 
-These changes likely happened during the mutation process that created HP126.
 
-### 2. How These Changes Affect Function
 
-The Flye assembly showed that HP126’s genome is ~880 kb smaller than R7’s (Tables 2.1–2.2), meaning large deletions happened. MUMmer and ACT (Figures D.1B and F) revealed major inversions and rearrangements in the chromosome. The plasmid also changed — HP126’s plasmid (contig_3) is much bigger than R7’s, suggesting DNA gain or loss. From Prokka (Table 5.1), HP126 has ~800 fewer genes, mostly in non-essential functions. But BUSCO (Table 4.2) showed core genes are still complete. COG analysis (Table 5.3) suggests HP126 may be more focused on making oxytetracycline. Together, these results prove that HP126 went through major genome changes to become a better antibiotic producer.
-These findings are consistent with Beganovic et al. (2023), who also reported large genome rearrangements, deletions, and plasmid restructuring in HP126.
+
+
+
+
 
 ## II. Transcriptome Analysis
 
