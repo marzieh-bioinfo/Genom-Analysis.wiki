@@ -338,13 +338,6 @@ I compared the genomes of **R7** (wild-type) and **HP126** (mutant) to see how t
   width="480"
   style="border:1px solid #ccc;"/>
 
-
-
-HP126 is smaller than R7 and shows strong genome rearrangement.
-Large blocks are flipped or moved, several regions are deleted, and only a few long blocks stay in the same order.
-Some chromosomal pieces were duplicated into the HP126 plasmid, creating overlaps.
-Overall, HP126 is a trimmed and reorganized version of R7.
-
 ---
 
 ### 2. Interpretation of Genomic Rearrangements
@@ -362,8 +355,6 @@ These changes suggest that HP126:
 * **Kept key antibiotic genes** → still makes oxytetracycline.
 * **Reorganized DNA** → possibly controls antibiotic genes better.
 
-HP126’s genome was **streamlined** by deletions and rearrangements, which likely helped it produce **more oxytetracycline** than R7.
-
 ---
 
 ## Interpretation of Genome Analysis
@@ -379,7 +370,7 @@ This means HP126’s genome is **streamlined and reorganized**, focusing more on
 
 ### RNA-Seq Preprocessing, Alignment, and Counting
 
-I used RNA-Seq to compare gene activity in **HP126** (mutant) and **R7** (wild type). Reads were checked with *FastQC*, cleaned with *Trimmomatic*, mapped to the polished **R7** genome using *BWA*, and then converted from SAM to BAM. Most read pairs aligned correctly and reads typically mapped to a single place in the genome, which shows good data quality. Counts per gene were obtained with *featureCounts* in paired, and the assignment summaries were used to confirm that the annotation fits the data.
+I used RNA-Seq to compare gene activity in **HP126** (mutant) and **R7** (wild type). Reads were checked with *FastQC*, cleaned with *Trimmomatic*, mapped to the polished **R7** genome using *BWA*, and then converted from SAM to BAM. Most read pairs aligned correctly and reads typically mapped to a single place in the genome, which shows good data quality. Counts per gene were obtained with *featureCounts* in paired.
 
 ### Differential Gene Expression Analysis (DESeq2)
 
@@ -447,7 +438,7 @@ When I checked the DESeq2 results and the annotation table (Table 6.1), I saw th
 
 * **Metabolism genes up:**
 
-  * *EBONDDJH\_00634* (peptidase) and *EBONDDJH\_04807* (monooxygenase) were also higher in HP126. These genes probably make more precursors like acetyl-CoA and malonyl-CoA, which are needed to build OTC.
+  * *EBONDDJH\_00634* (peptidase) and *EBONDDJH\_04807* (monooxygenase) were also higher in HP126. These genes probably make more precursors, which are needed to build OTC.
 
 * **Unneeded genes down:**
 
@@ -470,16 +461,11 @@ I wanted to know why HP126 makes much more oxytetracycline (OTC) than R7. My res
 2. **HP126 uses its genes in a smarter way.**
 
    * **Regulator genes** are more active, turning on the OTC pathway even though the OTC genes themselves did not change.
-   * **Metabolic genes** for making building blocks (like acetyl-CoA) are higher, giving more material for OTC.
+   * **Metabolic genes** for making building blocks are higher, giving more material for OTC.
    * **Unimportant genes** are turned down, saving energy.
 
-3. **HP126 is like an efficient antibiotic factory.**
 
-   * The genome became smaller and focused.
-   * The cell spends its resources mostly on OTC production.
-   * Less waste, more output.
-
-**Final thought:** HP126 works like a factory that removed useless machines, reorganized important ones, and made them run faster. That is why it makes much more oxytetracycline than R7.
+**HP126 works like an efficient antibiotic factory that removed useless machines, reorganized important ones, and made them run faster. That is why it makes much more oxytetracycline than R7.**
 
 
 
