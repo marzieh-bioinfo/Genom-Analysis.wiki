@@ -372,94 +372,138 @@ This means HP126’s genome is **streamlined and reorganized**, focusing more on
 
 ---
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ## II. Transcriptome Analysis
 
-### A. RNA-Seq Preprocessing, Alignment, and Counting
+### RNA-Seq Preprocessing, Alignment, and Counting
 
-To understand why HP126 produces more oxytetracycline than R7, I analyzed how active the genes are in both strains using RNA-Seq data. The RNA-Seq workflow included several steps: checking the quality of the raw reads, cleaning them, aligning them to the reference genome, and counting how many reads map to each gene.
+I used RNA-Seq to compare gene activity in **HP126** (mutant) and **R7** (wild type). Reads were checked with *FastQC*, cleaned with *Trimmomatic*, mapped to the polished **R7** genome using *BWA*, and then converted from SAM to BAM. Most read pairs aligned correctly and reads typically mapped to a single place in the genome, which shows good data quality. Counts per gene were obtained with *featureCounts* in paired, and the assignment summaries were used to confirm that the annotation fits the data.
 
-1. **Quality Control:**  
-   First, I used FastQC to check the quality of the raw RNA-Seq reads. This helped me spot problems like low-quality bases at the ends.
-To fix those issues, I used Trimmomatic, which trimmed away the bad-quality parts. This made the data cleaner for the next steps.
+### Differential Gene Expression Analysis (DESeq2)
 
-2. **Read Alignment:**  
-   Next, I used BWA to align the cleaned reads to the polished R7 reference genome, since R7 was used as the standard for comparison.
-After aligning the reads, I sorted the output files for counting.
-
-3. **Mapping Results:**  
-   - On average, **92.82%** of read pairs were properly aligned.  
-   - **96.54%** of individual reads were uniquely mapped.
-This shows that the data was of good quality and well-prepared.
-
-4. **Gene Counting:**  
-   I used featureCounts to count how many reads were assigned to each gene, based on the annotated R7 genome.  
-   - I made sure to include only paired reads.  
-   - On average, about 42.31% of the uniquely mapped reads were successfully assigned to coding sequences (CDS).
-
-The output from this step is a count table, showing how many reads matched each gene. This data was then used in the next step — differential gene expression analysis — to compare which genes are more or less active in HP126 compared to R7.
-
-
-### B. Differential Gene Expression Analysis (DESeq2)
-
-To find out which genes were different between HP126 and R7, I used **DESeq2**. I followed standard practice and considered a gene **differentially expressed** if the **adjusted p-value was below 0.05** and the **log₂ fold change was greater than +1 or less than –1**. This means the gene was not only statistically different, but also had a meaningful change in expression — at least **2 times higher or lower**.
-After running DESeq2, I filtered the results using these criteria and found:
-
-* **816 genes were upregulated** in HP126 (more active)
-* **425 genes were downregulated** in HP126 (less active)
-  These numbers came directly from the DESeq2 result table after filtering based on padj and log₂FC.
-
-*(See Table 6.1 for the top 20 DEGs.)*
+Gene expression differences between **HP126** and **R7** were tested with *DESeq2*. Genes were considered differentially expressed when they showed clear, statistically supported changes in expression. *(See Table 6.1 for the top 20 DEGs.)*
 
 **Table 6.1: Top 20 Differentially Expressed Genes between HP126 and R7**
-| Gene ID       | log2FC | padj (FDR) | Gene Function (Abbreviated)                        | COG Cat. |
-| :------------ | :----- | :--------- | :------------------------------------------------- | :------- |
-| EBONDDJH_00547| 12.95  | 4.48e-24   | Serine/threonine protein kinase                    | KLT      |
-| EBONDDJH_00667| 12.66  | 5.14e-23   | RNA polymerase sigma factor                        | K        |
-| EBONDDJH_00725| 11.57  | 3.42e-19   | Tetratricopeptide repeat                           | S        |
-| EBONDDJH_00046| 11.35  | 2.14e-18   | Transposase IS116/110/902 family                   | L        |
-| EBONDDJH_00036| 11.12  | 8.68e-18   | Peptidase M1, membrane ala-aminopeptidase          | E        |
-| EBONDDJH_01369| 10.82  | 5.78e-09   | *N/A*                                              | *N/A*    |
-| EBONDDJH_00634| 10.67  | 2.15e-16   | Zn peptidase                                       | E        |
-| EBONDDJH_04807| 10.47  | 1.99e-20   | PFAM monooxygenase FAD-binding                     | CH       |
-| EBONDDJH_00432| 10.47  | 9.65e-16   | *N/A*                                              | *N/A*    |
-| EBONDDJH_00497| 10.31  | 2.57e-15   | *N/A*                                              | *N/A*    |
-| EBONDDJH_05225| -7.43  | 4.68e-85   | Domain of unknown function (DUF4287)               | S        |
-| EBONDDJH_08329| -5.50  | 8.03e-38   | Streptomyces extracellular neutral proteinase (M7) | O        |
-| EBONDDJH_05903| -5.46  | 5.33e-13   | Streptomyces extracellular neutral proteinase (M7) | O        |
-| EBONDDJH_04538| -5.33  | 6.25e-03   | Phenylacetate-CoA oxygenase, PaaJ subunit          | L        |
-| EBONDDJH_00905| -5.32  | 7.73e-63   | *N/A*                                              | *N/A*    |
-| EBONDDJH_00184| -5.21  | 1.67e-02   | *N/A*                                              | *N/A*    |
-| EBONDDJH_02750| -5.17  | 2.69e-03   | Belongs to UPF0246 family                          | S        |
-| EBONDDJH_08385| -5.09  | 3.39e-03   | Transcriptional regulator (Amidase/AraC-HTH)       | K        |
-| EBONDDJH_08395| -5.07  | 5.76e-03   | *N/A*                                              | *N/A*    |
-| EBONDDJH_02620| -4.94  | 2.70e-02   | Periplasmic lipoprotein (Fe transport)             | P        |
 
-**Note:** Only about **42.31%** of the mapped reads could be assigned to known genes. This means some genes might not be included, but the analysis still showed strong and clear differences.
+| Gene ID         | Gene Function (Abbreviated)                        | COG Cat. |
+| :-------------- | :------------------------------------------------- | :------- |
+| EBONDDJH\_00547 | Serine/threonine protein kinase                    | KLT      |
+| EBONDDJH\_00667 | RNA polymerase sigma factor                        | K        |
+| EBONDDJH\_00725 | Tetratricopeptide repeat                           | S        |
+| EBONDDJH\_00046 | Transposase IS116/110/902 family                   | L        |
+| EBONDDJH\_00036 | Peptidase M1, membrane ala-aminopeptidase          | E        |
+| EBONDDJH\_01369 | *N/A*                                              | *N/A*    |
+| EBONDDJH\_00634 | Zn peptidase                                       | E        |
+| EBONDDJH\_04807 | PFAM monooxygenase FAD-binding                     | CH       |
+| EBONDDJH\_00432 | *N/A*                                              | *N/A*    |
+| EBONDDJH\_00497 | *N/A*                                              | *N/A*    |
+| EBONDDJH\_05225 | Domain of unknown function (DUF4287)               | S        |
+| EBONDDJH\_08329 | Streptomyces extracellular neutral proteinase (M7) | O        |
+| EBONDDJH\_05903 | Streptomyces extracellular neutral proteinase (M7) | O        |
+| EBONDDJH\_04538 | Phenylacetate-CoA oxygenase, PaaJ subunit          | L        |
+| EBONDDJH\_00905 | *N/A*                                              | *N/A*    |
+| EBONDDJH\_00184 | *N/A*                                              | *N/A*    |
+| EBONDDJH\_02750 | Belongs to UPF0246 family                          | S        |
+| EBONDDJH\_08385 | Transcriptional regulator (Amidase/AraC-HTH)       | K        |
+| EBONDDJH\_08395 | *N/A*                                              | *N/A*    |
+| EBONDDJH\_02620 | Periplasmic lipoprotein (Fe transport)             | P        |
+    
+---
+
+#  Differences Between HP126 and R7 Samples
+
+To compare gene activity between HP126 and R7, I used three plots:
+
+* **PCA Plot (Figure 4):** This showed HP126 and R7 are very different. All HP126 samples were grouped together, and all R7 samples were grouped together. This means the two strains use their genes in very different ways, and the results are reliable because the replicates matched well.
+
+* **MA Plot (Figure 5):** This showed which genes are more or less active. Genes that were much higher in HP126 are above the center line, and genes lower in HP126 are below it. This means many genes are strongly different between the two strains.
+
+* **Heatmap (Figure 6):** The 50 most different genes showed opposite patterns: genes high in HP126 were low in R7, and genes high in R7 were low in HP126.
+
+These plots prove that HP126 and R7 use their genes very differently. HP126 seems to reprogram its system to make more oxytetracycline (OTC).
 
 ---
 
-### D.1. Differences Between HP126 and R7 Samples
+### Figures
 
+**Figure 4 – PCA Plot** <img src="https://github.com/user-attachments/assets/57385802-83ff-461d-841d-616898190b07" width="480"/>
 
-Absolutely! Here’s a **short but comprehensive student-style summary**, where each plot is explained briefly and in equal length:
+**Figure 5 – MA Plot** <img src="https://github.com/user-attachments/assets/d3a4b8c7-307a-4598-8ba1-e2f9e5ee8a61" width="480"/>
+
+**Figure 6 – Heatmap of Top 50 DEGs** <img src="https://github.com/user-attachments/assets/f42da8e4-3266-4358-9e9a-be9349353399" width="480"/>
 
 ---
+
+## E. Gene Expression Interpretation in HP126
+
+When I checked the DESeq2 results and the annotation table (Table 6.1), I saw that HP126 uses its genes in a very different way from R7.
+
+* **Regulator genes turned on:**
+
+  * *EBONDDJH\_00547* (protein kinase) and *EBONDDJH\_00667* (sigma factor) were more than 12 times higher in HP126. These genes usually control many other genes, so they may help **switch on the OTC pathway**.
+  * Beganovic et al. (2023) reported that the OTC gene cluster itself was not mutated. So, HP126 may make more OTC by turning on the pathway **indirectly through regulators**.
+
+* **Metabolism genes up:**
+
+  * *EBONDDJH\_00634* (peptidase) and *EBONDDJH\_04807* (monooxygenase) were also higher in HP126. These genes probably make more precursors like acetyl-CoA and malonyl-CoA, which are needed to build OTC.
+
+* **Unneeded genes down:**
+
+  * Some genes, such as *EBONDDJH\_05225* (unknown function) and *EBONDDJH\_08329* (neutral proteinase), were reduced. They are not directly related to OTC, so lowering them helps save energy.
+
+In short, HP126 did not only change its DNA; it also **changed how it uses its genes**. It turns on genes for regulation and precursors, while turning off less important ones. This matches the results from Beganovic et al. (2023).
+
+---
+
+# III. Overall Conclusions and Discussion
+
+I wanted to know why HP126 makes much more oxytetracycline (OTC) than R7. My results were very close to Beganovic et al. (2023).
+
+1. **HP126’s DNA is smaller and rearranged.**
+
+   * HP126 lost DNA that was not needed.
+   * Some parts of its DNA were flipped, deleted, or moved.
+   * This makes the genome “streamlined,” so the bacteria uses less energy.
+
+2. **HP126 uses its genes in a smarter way.**
+
+   * **Regulator genes** are more active, turning on the OTC pathway even though the OTC genes themselves did not change.
+   * **Metabolic genes** for making building blocks (like acetyl-CoA) are higher, giving more material for OTC.
+   * **Unimportant genes** are turned down, saving energy.
+
+3. **HP126 is like an efficient antibiotic factory.**
+
+   * The genome became smaller and focused.
+   * The cell spends its resources mostly on OTC production.
+   * Less waste, more output.
+
+**Final thought:** HP126 works like a factory that removed useless machines, reorganized important ones, and made them run faster. That is why it makes much more oxytetracycline than R7.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### 1. Differences Between HP126 and R7 Samples
+
 
 ### 🔎 Summary of Expression Differences Between HP126 and R7
 
