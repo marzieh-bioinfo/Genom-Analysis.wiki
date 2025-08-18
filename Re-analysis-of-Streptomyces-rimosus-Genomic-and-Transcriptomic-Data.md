@@ -23,9 +23,8 @@ I used FastQC to check the quality of the raw Illumina paired-end reads for HP12
 
 
 
-**Figure 1: FastQC Plot**
+**Figure 1: FastQC Plot: ** HP126 (SRR24413065_2) - Illustrating quality
 
-* **Panel A:** HP126 (SRR24413065_2) - Illustrating quality
 
 <table>
   <tr>
@@ -338,6 +337,13 @@ I compared the genomes of **R7** (wild-type) and **HP126** (mutant) to see how t
   alt="Figure F: Linear ACT comparison of *S. rimosus* R7 (reference, top) and HP126 (query, bottom). Red lines: forward matches; blue lines: inverted matches."
   width="480"
   style="border:1px solid #ccc;"/>
+
+
+
+HP126 is smaller than R7 and shows strong genome rearrangement.
+Large blocks are flipped or moved, several regions are deleted, and only a few long blocks stay in the same order.
+Some chromosomal pieces were duplicated into the HP126 plasmid, creating overlaps.
+Overall, HP126 is a trimmed and reorganized version of R7.
 
 ---
 
