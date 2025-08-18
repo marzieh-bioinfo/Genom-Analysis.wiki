@@ -41,10 +41,6 @@ I used FastQC to check the quality of the raw Illumina paired-end reads for HP12
 
 *The quality check showed that the forward reads were fine, but the reverse reads needed trimming because of low quality. Trimming them helps make the data more reliable for later steps.*
 
-<img src="https://github.com/user-attachments/assets/78234438-4ad5-44c5-ad8c-0ada8e03cd66"
-     alt="Per Base Quality Score"
-     width="480"
-     style="border:1px solid #ccc;"/>
 
 ## B. Long Reads (Nanopore)
 
