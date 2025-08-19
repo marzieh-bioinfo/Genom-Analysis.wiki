@@ -221,9 +221,8 @@ I used **MUMmer** to align both assemblies to the reference genome.
 - **BUSCO** → Both have ~99% of expected core genes.  
 - **MUMmer** → Confirms R7 is structurally intact, while HP126 has major structural changes described by Beganovic et al. (2023).  
 
-**Conclusion:**  
+
 Both assemblies are high quality and ready for further analysis.  
-R7 is closer to the original wild-type genome, while HP126 contains expected genome rearrangements.
 
 
 ## Genome Annotation 
