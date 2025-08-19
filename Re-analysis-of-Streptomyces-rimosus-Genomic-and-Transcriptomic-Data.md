@@ -23,7 +23,7 @@ I used FastQC to check the quality of the raw Illumina paired-end reads for HP12
 
 
 
-**Figure 1: FastQC Plot: ** HP126 (SRR24413065_2) - Illustrating quality
+**Figure 1: FastQC Plot:** HP126 (SRR24413065_2) - Illustrating quality
 
 
 <table>
