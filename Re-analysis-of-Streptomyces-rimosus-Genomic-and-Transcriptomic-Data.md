@@ -8,7 +8,7 @@ From the genomic data, I expect to see major structural differences in HP126’s
 
 # Genome Analysis
 
-## A. Short Reads (Illumina)
+### A. Short Reads (Illumina)
 
 I used FastQC to check the quality of the raw Illumina paired-end reads for HP126 (SRR24413065) and R7 (SRR24413071). The forward reads looked good overall, but the reverse reads had a noticeable drop in quality towards the end.  *Per base sequence quality* check failed for the reverse reads. The GC content for all samples was between 71–72% (Table 1).
 
@@ -40,8 +40,7 @@ I used FastQC to check the quality of the raw Illumina paired-end reads for HP12
 
 *The quality check showed that the forward reads were fine, but the reverse reads needed trimming because of low quality. Trimming them helps make the data more reliable for later steps.*
 
-
-## B. Long Reads (Nanopore)
+###  B. Long Reads (Nanopore)
 
 I checked the Nanopore long reads for HP126 and R7. The read quality was noticeably lower at the ends. I didn’t trim the reads, based on advice from the TA and following the same approach as Beganovic et al. (2023), who also used untrimmed reads and polished the genome later. I used Illumina data for the polishing step.
 
@@ -365,13 +364,13 @@ This means HP126’s genome is **streamlined and reorganized**, focusing more on
 
 ---
 
-## II. Transcriptome Analysis
+# Transcriptome Analysis
 
-### RNA-Seq Preprocessing, Alignment, and Counting
+## RNA-Seq Preprocessing, Alignment, and Counting
 
 I used RNA-Seq to compare gene activity in **HP126** (mutant) and **R7** (wild type). Reads were checked with *FastQC*, cleaned with *Trimmomatic*, mapped to the polished **R7** genome using *BWA*, and then converted from SAM to BAM. Most read pairs aligned correctly and reads typically mapped to a single place in the genome, which shows good data quality. Counts per gene were obtained with *featureCounts* in paired.
 
-### Differential Gene Expression Analysis (DESeq2)
+## Differential Gene Expression Analysis (DESeq2)
 
 Gene expression differences between **HP126** and **R7** were tested with *DESeq2*. Genes were considered differentially expressed when they showed clear, statistically supported changes in expression. *(See Table 6.1 for the top 20 DEGs.)*
 
@@ -402,7 +401,7 @@ Gene expression differences between **HP126** and **R7** were tested with *DESeq
     
 ---
 
-#  Differences Between HP126 and R7 Samples
+## Differences Between HP126 and R7 Samples
 
 To compare gene activity between HP126 and R7, I used three plots:
 
@@ -426,7 +425,7 @@ These plots prove that HP126 and R7 use their genes very differently. HP126 seem
 
 ---
 
-## E. Gene Expression Interpretation in HP126
+## Gene Expression Interpretation in HP126
 
 When I checked the DESeq2 results and the annotation table (Table 6.1), I saw that HP126 uses its genes in a very different way from R7.
 
@@ -447,7 +446,7 @@ In short, HP126 did not only change its DNA; it also **changed how it uses its g
 
 ---
 
-# III. Overall Conclusions and Discussion
+# Overall Conclusions and Discussion
 
 I wanted to know why HP126 makes much more oxytetracycline (OTC) than R7. My results were very close to Beganovic et al. (2023).
 
