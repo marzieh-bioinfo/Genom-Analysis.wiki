@@ -45,7 +45,7 @@ This image illustrates the low-quality ends that were removed to improve data re
 
 
 ### Long Reads (Nanopore)
-The Nanopore long reads were assembled de novo using the Flye assembler. The assembly resulted in a larger and more contiguous genome for R7 (9.65 Mb in 2 contigs) compared to HP126 (8.77 Mb in 4 contigs). High-coverage contigs in both assemblies were identified as plasmids, consistent with the findings of Beganovic et al. (2023).
+I checked the Nanopore long reads for HP126 and R7. The read quality was lower at the ends. I didn’t trim the reads; based on advice from the TA and Beganovic et al. (2023), I used Illumina data for next steps.
 
 
 ## 2.2 _De Novo_ Genome Assembly and Polishing
@@ -85,7 +85,7 @@ The bubble chart helps show these differences clearly, especially the contig siz
 
 ## Assembly Polishing (Pilon)
 
-After assembling the genomes, I applied the Pilon tool with Illumina short reads to correct sequencing errors. Long reads build the structure, and short reads fix small mistakes.
+After assembling the genomes, I applied the Pilon tool with Illumina short reads to correct sequencing errors. Pilon polishing improved the accuracy of both assemblies by fixing thousands of small errors without altering the overall genome structure. In both strains, **small insertions** were the most common type of correction.
 
 - **HP126 Strain**: Pilon made **5,040 total corrections**, including **4,975 small insertions**, **53 SNPs**, and **12 small deletions**(table 3.1).
 
@@ -214,9 +214,11 @@ Prokka showed R7 has a larger genome and more genes than HP126 (Table 5.1). HP12
 | DB Matches      | 20,085 | 21,538 | Total matches in databases                 |
 | Unique GO Terms | 548    | 558    | Different types of biological functions    |
 
+The assemblies showed that **R7 (9.65 Mb, 8,524 genes)** has a larger genome than **HP126 (8.77 Mb, 7,753 genes)**, meaning HP126 lost ~800 genes and ~880 kb DNA. Polishing improved accuracy, and BUSCO (~99% complete) confirmed that essential genes were kept. ACT and MUMmer revealed major **inversions, deletions, and plasmid changes**. This means HP126’s genome is **streamlined and reorganized**, focusing more on **oxytetracycline production**.
+
 
 ### COG Functional Categories
-When comparing COG functional categories, **R7** has more genes in most categories. However, the count for **Q (Secondary metabolites)** is almost the same (R7 = 31, HP126 = 29). This is a crucial finding: HP126 makes more oxytetracycline not by having more antibiotic genes, but likely due to how its other genes are regulated.
+When comparing COG functional categories, **R7** has more genes in most categories. However, the count for **Q (Secondary metabolites)** is almost the same (R7 = 31, HP126 = 29). The key difference is that **HP126 makes more oxytetracycline not by having more Q genes, but likely due to how its other genes are regulated**.
 
 **Table: Selected COG Categories**
 
@@ -229,6 +231,7 @@ When comparing COG functional categories, **R7** has more genes in most categori
 | K   | Transcription                                         | 109   | 109   |
 | V   | Defense mechanisms                                    | 48    | 46    |
 | Q   | Secondary metabolites (e.g., antibiotic production)   | 31    | 29    |
+
 
 ---
 # 4. Transcriptome Analysis: Changes in Gene Activity
@@ -269,11 +272,14 @@ To compare gene activity between HP126 and R7, I used three plots.
 - **MA Plot:** This plot is very strong proof that there are real, big differences. There are many blue dots high above the middle line (genes turned ON in HP126) and many far below (genes turned OFF in HP126).
 
 
-**Figure 5 – PCA Plot** <img src="https://github.com/user-attachments/assets/57385802-83ff-461d-841d-616898190b07" width="480"/>
+**Figure 5 – PCA Plot** 
+<img src="https://github.com/user-attachments/assets/57385802-83ff-461d-841d-616898190b07" width="480"/>
 
-**Figure 6 – Heatmap of Top 50 DEGs** <img src="https://github.com/user-attachments/assets/d3a4b8c7-307a-4598-8ba1-e2f9e5ee8a61" width="480"/>
+**Figure 6 – Heatmap of Top 50 DEGs**
+<img src="https://github.com/user-attachments/assets/d3a4b8c7-307a-4598-8ba1-e2f9e5ee8a61" width="480"/>
 
-**Figure 7 – MA Plot** <img src="https://github.com/user-attachments/assets/f42da8e4-3266-4358-9e9a-be9349353399" width="480"/>
+**Figure 7 – MA Plot** 
+<img src="https://github.com/user-attachments/assets/f42da8e4-3266-4358-9e9a-be9349353399" width="480"/>
 
 ## 4.3. Interpretation of Gene Expression Changes in HP126
 When I checked the DESeq2 results, I saw that HP126 uses its genes in a very different way from R7.
@@ -298,184 +304,3 @@ I wanted to know why HP126 makes much more oxytetracycline (OTC) than R7. My res
 
 
 **HP126 works like an efficient antibiotic factory that removed useless machines, reorganized important ones, and made them run faster. That is why it makes much more oxytetracycline than R7**.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-I compared the distribution of genes in selected COG (Clusters of Orthologous Groups) functional categories between **R7** and **HP126**.
-
-- **R7** has more genes in most categories because it has a larger genome.
-- **HP126** retains most important functional categories despite having fewer total genes.
-- Both strains have similar counts in **Q** (secondary metabolites), meaning both can produce antibiotics, but HP126 might be optimized for oxytetracycline production.
-- The high number in **S** (unknown function) shows that many genes have roles we still don’t know.
-
-
-
-
-* **R7** has more genes overall (P: 2,171 vs 2,030; D: 1,708 vs 1,560; C: 1,538 vs 1,458).
-* **Q (secondary metabolites)** is almost the same (R7 = 31, HP126 = 29), showing both can make antibiotics.
-* The key difference is that **HP126 makes more oxytetracycline not by having more Q genes, but likely due to how its genes in transcription (K = 109 vs 109) and unknown functions (S = 885 vs 885)** are regulated.
-
-**antibiotic genes (Q)** → R7: 31, HP126: 29, but HP126 is still the stronger antibiotic producer.
-
----
-## Comparative Genome Analysis (BLASTN and ACT)
-
-I compared the genomes of **R7** (wild-type) and **HP126** (mutant) to see how their DNA is different.
-
-* **BLASTN**: Finds similar regions between two genomes.
-* **ACT (Artemis Comparison Tool)**: Shows the similarities and differences as a picture.
-
-### Methodology
-
-1. I made a **BLAST database** from the polished R7 genome.
-2. I used **ACT** to visualize the results
-
-**Figure F: ACT-Plot**
-
-<img src="https://github.com/user-attachments/assets/b11be396-0a25-4460-99f3-5a1e6cd48c30"
-  alt="Figure F: Linear ACT comparison of *S. rimosus* R7 (reference, top) and HP126 (query, bottom). Red lines: forward matches; blue lines: inverted matches."
-  width="480"
-  style="border:1px solid #ccc;"/>
-
-### Interpretation of Genomic Rearrangements
-
-The ACT plot shows that HP126’s DNA has many changes compared to R7:
-
-* **Blue lines** = DNA matches but inverted (opposite direction).
-* **Crossing lines** = Rearrangements (pieces of DNA moved around).
-* **Gaps** = Deletions(missing regions) (HP126 lost over **800 kb of DNA**, Beganovic et al. 2023).
-* **Red lines** = Conserved regions (important genes kept).
-
-These changes suggest that HP126:
-
-* **Lost non-essential DNA** → less “extra baggage.”
-* **Kept key antibiotic genes** → still makes oxytetracycline.
-* **Reorganized DNA** → possibly controls antibiotic genes better.
-
----
-## Interpretation of Genome Analysis
-
-The assemblies showed that **R7 (9.65 Mb, 8,524 genes)** has a larger genome than **HP126 (8.77 Mb, 7,753 genes)**, meaning HP126 lost \~**800 genes** and \~**880 kb DNA**. Polishing improved accuracy, and BUSCO (\~99% complete) confirmed that essential genes were kept.
-COG and eggNOG-mapper showed both strains have nearly the same functional categories, including **secondary metabolism (Q: 31 vs. 29 genes)**, while many genes remain in the **unknown group (S: 885 each)**. ACT and MUMmer revealed major **inversions, deletions, and plasmid changes** (HP126 plasmid: 551 kb vs. 292 kb in R7).
-
-This means HP126’s genome is **streamlined and reorganized**, focusing more on **oxytetracycline production**.
-
----
-# Transcriptome Analysis
-
-## RNA-Seq Preprocessing, Alignment, and Counting
-
-I used RNA-Seq to compare gene activity in **mutant** and **wild type**. Reads were checked with *FastQC*, cleaned with *Trimmomatic*, mapped to the polished **R7** genome using *BWA*, and then converted from SAM to BAM. Most read pairs aligned correctly and reads typically mapped to a single place in the genome, which shows good data quality. Counts per gene were obtained with *featureCounts* in paired.
-
----
-## Differential Gene Expression Analysis (DESeq2)
-
-Gene expression differences between **HP126** and **R7** were tested with *DESeq2*. Genes were considered differentially expressed when they showed clear, statistically supported changes in expression. *(See Table 6.1 for the top 20 DEGs.)*
-
-
----
-## Differences Between HP126 and R7 Samples
-
-To compare gene activity between HP126 and R7, I used three plots:
-
-* **PCA Plot (Figure 4):**
-My plot shows all my samples as dots. The most important part is PC1. It explains 95% of all the difference between my samples!
-all the HP126  are on one side and all the R7 are on the other side. They are very far apart. This tells me that their gene use is completely different. The big difference shows that something major happened in the HP126 mutant to change how it uses its genes. 
-The other line, PC2, only explains 2% of the difference. It means my data is very clean and there were no problems with my experiment.
-
-
-* **Heatmap Plot (Figure 5):**
-A heatmap is another way to see the differences. I made a heatmap for the 50 genes that changed the most.
-every row is one gene. Every column is one of my samples. The colors show which genes are (high) or (low).
-All the R7 are grouped together on one side, and all the HP126 samples are grouped on the other.
-The genes at the top of the picture are high in R7 but low in HP126. The genes at the bottom are the opposite: they are low in R7 but high in HP126. This shows more proof that the two strains are using their genes in very different ways.
-
-
-* **MA Plot (Figure 6):** 
-To find the most important genes in this plot, the blue dots that are very high up (big positive change) or very low down (big negative change). This MA plot shows:
-There are many blue dots high above the middle line. These are important genes that are turned ON a lot more in the mutant HP126.
-There are also many blue dots far below the middle line. These are important genes that are turned OFF a lot more in the mutant HP126.
-
-This plot is very strong proof that there are real, big differences in how the mutant HP126 uses its genes compared to the wild-type.
-
-
----
-## Gene Expression Interpretation in HP126
-
-When I checked the DESeq2 results and the annotation table (Table 6.1), I saw that HP126 uses its genes in a very different way from R7.
-
-* **Regulator genes turned on:**
-
-  * *EBONDDJH\_00547* (protein kinase) and *EBONDDJH\_00667* (sigma factor) were more than 12 times higher in HP126. These genes usually control many other genes, so they may help **switch on the OTC pathway**.
-  * Beganovic et al. (2023) reported that the OTC gene cluster itself was not mutated. So, HP126 may make more OTC by turning on the pathway **indirectly through regulators**.
-
-* **Metabolism genes up:**
-
-  * *EBONDDJH\_00634* (peptidase) and *EBONDDJH\_04807* (monooxygenase) were also higher in HP126. These genes probably make more precursors, which are needed to build OTC.
-
-* **Unneeded genes down:**
-
-  * Some genes, such as *EBONDDJH\_05225* (unknown function) and *EBONDDJH\_08329* (neutral proteinase), were reduced. They are not directly related to OTC, so lowering them helps save energy.
-
-In short, HP126 did not only change its DNA; it also **changed how it uses its genes**. It turns on genes for regulation and precursors, while turning off less important ones. This matches the results from Beganovic et al. (2023).
-
----
-# Overall Conclusions and Discussion
-
-I wanted to know why HP126 makes much more oxytetracycline (OTC) than R7. My results were very close to Beganovic et al. (2023).
-
-1. **HP126’s DNA is smaller and rearranged.**
-
-   * HP126 lost DNA that was not needed.
-   * Some parts of its DNA were flipped, deleted, or moved.
-   * This makes the genome “streamlined,” so the bacteria uses less energy.
-
-2. **HP126 uses its genes in a smarter way.**
-
-   * **Regulator genes** are more active, turning on the OTC pathway even though the OTC genes themselves did not change.
-   * **Metabolic genes** for making building blocks are higher, giving more material for OTC.
-   * **Unimportant genes** are turned down, saving energy.
-
-
-**HP126 works like an efficient antibiotic factory that removed useless machines, reorganized important ones, and made them run faster. That is why it makes much more oxytetracycline than R7.**
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
