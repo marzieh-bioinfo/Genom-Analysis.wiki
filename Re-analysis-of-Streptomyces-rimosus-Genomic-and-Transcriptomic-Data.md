@@ -287,14 +287,14 @@ In short, HP126 did not only change its DNA; it also **changed how it uses its g
 # 5. Overall Conclusions and Discussion
 I wanted to know why HP126 makes much more oxytetracycline (OTC) than R7. My results were very close to Beganovic et al. (2023).
 
-* **HP126’s DNA is smaller and rearranged**.
--  * HP126 lost DNA that was not needed.
--  * Some parts of its DNA were flipped, deleted, or moved.
--  * This makes the genome “streamlined,” so the bacteria uses less energy.
-* **HP126 uses its genes in a smarter way**.
--  * Regulator genes are more active, turning on the OTC pathway even though the OTC genes themselves did not change.
--  * Metabolic genes for making building blocks are higher, giving more material for OTC.
--  * Unimportant genes are turned down, saving energy.
+1.  **HP126’s DNA is smaller and rearranged**.
+ * HP126 lost DNA that was not needed.
+ * Some parts of its DNA were flipped, deleted, or moved.
+ * This makes the genome “streamlined,” so the bacteria uses less energy.
+2. **HP126 uses its genes in a smarter way**.
+  * Regulator genes are more active, turning on the OTC pathway even though the OTC genes themselves did not change.
+ * Metabolic genes for making building blocks are higher, giving more material for OTC.
+ * Unimportant genes are turned down, saving energy.
 
 
 **HP126 works like an efficient antibiotic factory that removed useless machines, reorganized important ones, and made them run faster. That is why it makes much more oxytetracycline than R7**.
