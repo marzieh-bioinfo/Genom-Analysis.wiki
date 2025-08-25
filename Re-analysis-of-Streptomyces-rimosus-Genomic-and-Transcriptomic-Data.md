@@ -87,7 +87,9 @@ The bubble chart helps show these differences clearly, especially the contig siz
 <img src="https://github.com/user-attachments/assets/04c01921-6152-4c02-a710-4594d2fabd49"
      width="480"
      style="border:1px solid #ccc;"/>
+
 ---
+
 ## Genome Assembly Polishing (Pilon)
 
 After assembling the genomes of HP126 and R7 using **Nanopore long reads** with Flye, I applied the **Pilon** tool with **Illumina short reads** to correct sequencing errors and improve base-level accuracy.  
