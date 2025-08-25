@@ -9,14 +9,10 @@ My question is: **what are the changes in the genes and their transcription that
 * For the transcriptomic data, I want to see that the genes for making oxytetracycline are expressed more. 
 
 ---
-# 2. Genome Analysis: From Raw Reads to Assembled Genomes
-## 2.1 Quality Control of Raw Sequencing Reads
+# 2. Genome Analysis: Assembling and Comparing 
+## 2.1  Raw Data Quality and De Novo Assembly
 
-The first step was to assess the Quality of the raw sequencing data for both strains.
-
-### Short Reads (Illumina)
-
-I checked the Illumina reads with FastQC. The forward reads are good. But the reverse reads are not so good at the end. The quality is not good. The "Per base seq. quality" check did not pass for the reverse reads. The GC content is 71–72% for all of them(Table 1).
+The analysis began with raw Illumina (short-read) and Nanopore (long-read) sequencing data. A FastQC check on the Illumina reads revealed that while forward reads were of high quality, the reverse reads showed a quality drop at the ends and required trimming (Figure 1, Table 1).
 
 **Table 1. FastQC summary for raw Illumina reads**
 | Strain | Filename                | Read Type | Total Sequences | %GC | Per base seq. quality |
@@ -27,7 +23,9 @@ I checked the Illumina reads with FastQC. The forward reads are good. But the re
 | R7     | SRR24413071\_2.fastq.gz | Reverse   | 1,433,028       | 72% | **Fail**              |
 
 
-**Figure 1: FastQC Plot HP126 Reverse Reads Illustrating Quality Drop**
+**Figure 1: FastQC Quality Plot HP126 Reverse Reads (before and after Trimming)**
+
+This image illustrates the low-quality ends that were removed to improve data reliability.
 
 <table>
   <tr>
@@ -41,11 +39,11 @@ I checked the Illumina reads with FastQC. The forward reads are good. But the re
   </tr>
 </table>
 
-The quality check showed that the forward reads were fine, but the reverse reads needed trimming because of low quality. Trimming them helps make the data more reliable for later steps.
 
-### Long Reads (Nanopore)
 
-I checked the Nanopore long reads for HP126 and R7. The read quality was lower at the ends. I didn’t trim the reads, based on advice from the TA and Beganovic et al. (2023), I used Illumina data for polishing in later steps.
+
+
+The Nanopore long reads were assembled de novo using the Flye assembler. The assembly resulted in a larger and more contiguous genome for R7 (9.65 Mb in 2 contigs) compared to HP126 (8.77 Mb in 4 contigs). High-coverage contigs in both assemblies were identified as plasmids, consistent with the findings of Beganovic et al. (2023).
 
 
 ## 2.2 _De Novo_ Genome Assembly and Polishing
