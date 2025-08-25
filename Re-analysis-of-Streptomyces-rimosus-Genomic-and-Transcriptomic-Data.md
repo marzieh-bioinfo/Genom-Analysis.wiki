@@ -8,7 +8,7 @@ My question is: what are the changes in the genes and their transcription that m
 For the genomic data, I think I will find some changes in the structure of the genome in HP126 rather than R7.(paper found that a hyper-producing mutant, HP126, had many mutations, like genomic rearrangements.)
 For the transcriptomic data, I want to see that the genes for making oxytetracycline are expressed more. 
 
-
+---
 # Genome Analysis
 
 ### A. Short Reads (Illumina)
