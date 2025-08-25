@@ -127,11 +127,14 @@ Long reads were used to build the genome structure, and short reads were used to
 | **Total**        | **5,975** |
 | Contigs Post-Pilon | 2     |
 
+
 Pilon polishing improved the accuracy of both assemblies by fixing thousands of small errors.  
 In both strains, **small insertions** were the most common type of correction, followed by SNPs and small deletions.  
 R7 had slightly more corrections than HP126 (**5,975 vs. 5,040**), suggesting it had more base-level differences to fix.  
 Since the number of contigs did not change for either strain, the polishing improved the quality without altering the genome structure.
+
 ---
+
 ## Evaluation of Polished Genome Assemblies
 
 After polishing the HP126 and R7 genomes with **Pilon** using Illumina short reads, I evaluated their quality with three tools:
