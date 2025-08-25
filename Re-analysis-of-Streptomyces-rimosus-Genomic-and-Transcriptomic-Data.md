@@ -11,7 +11,7 @@ For the transcriptomic data, I want to see that the genes for making oxytetracyc
 ---
 # Genome Analysis
 
-### A. Short Reads (Illumina)
+### Short Reads (Illumina)
 
 I checked the Illumina reads with FastQC. The forward reads are good. But the reverse reads are not so good at the end. The quality is not good. The "Per base seq. quality" check did not pass for the reverse reads. The GC content is 71–72% for all of them(Table 1).
 
@@ -43,18 +43,18 @@ I checked the Illumina reads with FastQC. The forward reads are good. But the re
 
 *The quality check showed that the forward reads were fine, but the reverse reads needed trimming because of low quality. Trimming them helps make the data more reliable for later steps.*
 
-###  B. Long Reads (Nanopore)
+### Long Reads (Nanopore)
 
 I checked the Nanopore long reads for HP126 and R7. The read quality was lower at the ends. I didn’t trim the reads, based on advice from the TA and Beganovic et al. (2023), I used Illumina data for next steps.
 
-
+---
 ## De Novo Genome Assembly using Nanopore Long Reads
 
-### 1. Assembly
+### Assembly
 
 I used the Nanopore long reads to assemble the genomes of HP126 and R7 without using a reference genome, using the Flye assembler. 
 
-### 2. Assembly of *S. rimosus* HP126
+### Assembly of *S. rimosus* HP126
 
 The Flye assembly of HP126 gave 4 contigs with a total length of about 8.77 million bp (Table 2.1).
 The largest one, contig_1 (6.99 Mb), is the N50 because it alone covers more than half of the genome. A higher N50 means better assembly quality.
@@ -70,7 +70,7 @@ Based on its size (550,785 bp) and high coverage (340×), and matching the plasm
 | contig_3 | 550785      | 340      | N     | Y      | 2     |
 | contig_2 | 170366      | 244      | N     | N      | 1     |
 
-### 3. Assembly of *S. rimosus* R7
+### Assembly of *S. rimosus* R7
 
 The R7 assembly gave 2 contigs with a total length of about 9.65 million bp. The largest one, contig_3 (9.36 Mb), is the N50. The average coverage was around 232×.
 Our results match Beganovic et al. (2023): contig_1 (about 292,000 bp, 377× coverage) is the plasmid (Table 2.2).
@@ -87,9 +87,7 @@ The bubble chart helps show these differences clearly, especially the contig siz
 <img src="https://github.com/user-attachments/assets/04c01921-6152-4c02-a710-4594d2fabd49"
      width="480"
      style="border:1px solid #ccc;"/>
-
-
-
+---
 ## Genome Assembly Polishing (Pilon)
 
 After assembling the genomes of HP126 and R7 using **Nanopore long reads** with Flye, I applied the **Pilon** tool with **Illumina short reads** to correct sequencing errors and improve base-level accuracy.  
