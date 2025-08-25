@@ -93,8 +93,6 @@ The bubble chart helps show these differences clearly, especially the contig siz
 After assembling the genomes of HP126 and R7 using **Nanopore long reads** with Flye, I applied the **Pilon** tool with **Illumina short reads** to correct sequencing errors and improve base-level accuracy.  
 Long reads were used to build the genome structure, and short reads were used to fix small mistakes such as SNPs (single base changes), small insertions, and small deletions.  
 
----
-
 ### HP126 Strain
 
 - **Polishing:** Pilon made **5,040 total corrections**, including **4,975 small insertions**, **53 SNPs**, and **12 small deletions**.  
@@ -110,8 +108,6 @@ Long reads were used to build the genome structure, and short reads were used to
 | Small Deletions  | 12    |
 | **Total**        | **5,040** |
 | Contigs Post-Pilon | 4     |
-
----
 
 ### R7 Strain
 
@@ -129,14 +125,11 @@ Long reads were used to build the genome structure, and short reads were used to
 | **Total**        | **5,975** |
 | Contigs Post-Pilon | 2     |
 
----
-
 Pilon polishing improved the accuracy of both assemblies by fixing thousands of small errors.  
 In both strains, **small insertions** were the most common type of correction, followed by SNPs and small deletions.  
 R7 had slightly more corrections than HP126 (**5,975 vs. 5,040**), suggesting it had more base-level differences to fix.  
 Since the number of contigs did not change for either strain, the polishing improved the quality without altering the genome structure.
-
-
+---
 ## Evaluation of Polished Genome Assemblies
 
 After polishing the HP126 and R7 genomes with **Pilon** using Illumina short reads, I evaluated their quality with three tools:
@@ -145,9 +138,7 @@ After polishing the HP126 and R7 genomes with **Pilon** using Illumina short rea
 - **BUSCO** 
 - **MUMmer** 
 
----
-
-### 1. QUAST 
+### QUAST 
 
 **Table 4.1. QUAST Metrics**
 
@@ -166,9 +157,7 @@ After polishing the HP126 and R7 genomes with **Pilon** using Illumina short rea
 - HP126 has lower coverage (~91%), likely due to structural changes.  
 - Both have low error rates, but R7’s are even lower.
 
----
-
-### 2. BUSCO 
+### BUSCO 
 
 **Table 4.2. BUSCO Completeness**
 
@@ -179,10 +168,7 @@ After polishing the HP126 and R7 genomes with **Pilon** using Illumina short rea
 
 The results,(Table 4.2), show that both the HP126 and R7 assemblies are in high quality. Both genomes show a BUSCO completeness score of 99.2%, which is generally considered good for a genome assembly.This high level of completeness, with very few fragmented genes (0.8%) and no missing core genes in either assembly, indicates that the assemblies are almost fully perfect.The majority of the complete genes are single-copy (96.0% in HP126 and 95.2% in R7), with a low percentage of duplicated genes (3.2% in HP126 and 4.0% in R7). These findings suggest that despite any structural differences in the HP126 genome, its core gene completeness has not been compromised.
 
-
----
-
-### 3. MUMmer 
+### MUMmer 
 
 I used **MUMmer** (To compare the genomic architecture of the R7 and HP126 strains)to align both assemblies to the reference genome.
 
@@ -206,9 +192,7 @@ The alignment of the R7 wild-type strain (Figure D.1A) produced a straight, cont
 
 In contrast, the HP126 mutant alignment (Figure D.1B) is fragmented, displaying multiple inversions (blue lines) and rearrangements (broken red lines). This demonstrates that the HP126 genome has significant structural changes. 
 
----
-
-### 4. Overall Quality
+### Overall Quality
 
 - **QUAST** → R7 has better contiguity, higher reference coverage, and fewer errors.  
 - **BUSCO** → Both have ~99% of expected core genes.  
@@ -216,7 +200,7 @@ In contrast, the HP126 mutant alignment (Figure D.1B) is fragmented, displaying 
 
 Both assemblies are high quality and ready for further analysis.  
 
-
+---
 ## Genome Annotation 
 
 Genome annotation is the process of finding genes in the DNA and predicting what they do.  
@@ -227,9 +211,7 @@ I used two tools:
 1. **Prokka** – to find the structural parts of the genome (genes, tRNAs, rRNAs, etc.).
 2. **eggNOG-mapper** – to predict the functions of these genes and group them into **COG categories**.
 
----
-
-### 1. Structural Genome Annotation (Prokka)
+### Structural Genome Annotation (Prokka)
 
 I used **Prokka** to find the main features of each genome.
 
@@ -253,9 +235,7 @@ I used **Prokka** to find the main features of each genome.
 HP126’s smaller genome and fewer protein-coding genes may mean it has lost some non-essential genes.  
 This could help it focus more on making oxytetracycline instead of performing a wider range of functions.
 
----
-
-### 2. Functional Genome Annotation (eggNOG-mapper)
+### Functional Genome Annotation (eggNOG-mapper)
 
 Next, I used **eggNOG-mapper** to link genes to known functions.
 
@@ -271,9 +251,7 @@ Next, I used **eggNOG-mapper** to link genes to known functions.
 | DB Matches      | 20,085 | 21,538 | Total matches in databases                 |
 | Unique GO Terms | 548    | 558    | Different types of biological functions    |
 
----
-
-### 3. COG Functional Categories
+### COG Functional Categories
 
 I compared the distribution of genes in selected COG (Clusters of Orthologous Groups) functional categories between **R7** and **HP126**.
 
@@ -302,7 +280,6 @@ I compared the distribution of genes in selected COG (Clusters of Orthologous Gr
 **antibiotic genes (Q)** → R7: 31, HP126: 29, but HP126 is still the stronger antibiotic producer.
 
 ---
-
 ## Comparative Genome Analysis (BLASTN and ACT)
 
 I compared the genomes of **R7** (wild-type) and **HP126** (mutant) to see how their DNA is different.
@@ -310,9 +287,7 @@ I compared the genomes of **R7** (wild-type) and **HP126** (mutant) to see how t
 * **BLASTN**: Finds similar regions between two genomes.
 * **ACT (Artemis Comparison Tool)**: Shows the similarities and differences as a picture.
 
----
-
-### 1. Methodology
+### Methodology
 
 1. I made a **BLAST database** from the polished R7 genome.
 2. I used **ACT** to visualize the results
@@ -324,9 +299,7 @@ I compared the genomes of **R7** (wild-type) and **HP126** (mutant) to see how t
   width="480"
   style="border:1px solid #ccc;"/>
 
----
-
-### 2. Interpretation of Genomic Rearrangements
+### Interpretation of Genomic Rearrangements
 
 The ACT plot shows that HP126’s DNA has many changes compared to R7:
 
@@ -342,7 +315,6 @@ These changes suggest that HP126:
 * **Reorganized DNA** → possibly controls antibiotic genes better.
 
 ---
-
 ## Interpretation of Genome Analysis
 
 The assemblies showed that **R7 (9.65 Mb, 8,524 genes)** has a larger genome than **HP126 (8.77 Mb, 7,753 genes)**, meaning HP126 lost \~**800 genes** and \~**880 kb DNA**. Polishing improved accuracy, and BUSCO (\~99% complete) confirmed that essential genes were kept.
@@ -351,13 +323,13 @@ COG and eggNOG-mapper showed both strains have nearly the same functional catego
 This means HP126’s genome is **streamlined and reorganized**, focusing more on **oxytetracycline production**.
 
 ---
-
 # Transcriptome Analysis
 
 ## RNA-Seq Preprocessing, Alignment, and Counting
 
 I used RNA-Seq to compare gene activity in **mutant** and **wild type**. Reads were checked with *FastQC*, cleaned with *Trimmomatic*, mapped to the polished **R7** genome using *BWA*, and then converted from SAM to BAM. Most read pairs aligned correctly and reads typically mapped to a single place in the genome, which shows good data quality. Counts per gene were obtained with *featureCounts* in paired.
 
+---
 ## Differential Gene Expression Analysis (DESeq2)
 
 Gene expression differences between **HP126** and **R7** were tested with *DESeq2*. Genes were considered differentially expressed when they showed clear, statistically supported changes in expression. *(See Table 6.1 for the top 20 DEGs.)*
@@ -388,7 +360,6 @@ Gene expression differences between **HP126** and **R7** were tested with *DESeq
 | EBONDDJH\_02620 | Periplasmic lipoprotein (Fe transport)             | P        |
     
 ---
-
 ## Differences Between HP126 and R7 Samples
 
 To compare gene activity between HP126 and R7, I used three plots:
@@ -413,9 +384,6 @@ There are also many blue dots far below the middle line. These are important gen
 
 This plot is very strong proof that there are real, big differences in how the mutant HP126 uses its genes compared to the wild-type.
 
-
----
-
 ### Figures
 
 **Figure 4 – PCA Plot** <img src="https://github.com/user-attachments/assets/57385802-83ff-461d-841d-616898190b07" width="480"/>
@@ -425,7 +393,6 @@ This plot is very strong proof that there are real, big differences in how the m
 **Figure 6 – MA Plot** <img src="https://github.com/user-attachments/assets/f42da8e4-3266-4358-9e9a-be9349353399" width="480"/>
 
 ---
-
 ## Gene Expression Interpretation in HP126
 
 When I checked the DESeq2 results and the annotation table (Table 6.1), I saw that HP126 uses its genes in a very different way from R7.
@@ -446,7 +413,6 @@ When I checked the DESeq2 results and the annotation table (Table 6.1), I saw th
 In short, HP126 did not only change its DNA; it also **changed how it uses its genes**. It turns on genes for regulation and precursors, while turning off less important ones. This matches the results from Beganovic et al. (2023).
 
 ---
-
 # Overall Conclusions and Discussion
 
 I wanted to know why HP126 makes much more oxytetracycline (OTC) than R7. My results were very close to Beganovic et al. (2023).
