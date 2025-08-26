@@ -210,10 +210,10 @@ Prokka showed R7 has a larger genome and more genes than HP126 (Table 5.1). HP12
 
 | Feature         | HP126  | R7     | What it means                              |
 |-----------------|--------|--------|--------------------------------------------|
-| Annotated Genes | 7,366  | 8,077  | Genes with known functions                 |
-| Seed Orthologs  | 7,373  | 8,086  | Genes similar to those in other species    |
-| DB Matches      | 20,085 | 21,538 | Total matches in databases                 |
-| Unique GO Terms | 548    | 558    | Different types of biological functions    |
+| Annotated Genes | 6,418  | 7,007  | Genes with known functions                 |
+| Seed Orthologs  | 7,362  | 8,073  | Genes similar to those in other species    |
+| DB Matches      | 44,258 | 46,953 | Total matches in databases                 |
+| Unique GO Terms | 2,433    | 2,481   | Different types of biological functions    |
 
 The assemblies showed that **R7 (9.65 Mb, 8,524 genes)** has a larger genome than **HP126 (8.77 Mb, 7,753 genes)**, meaning HP126 lost ~800 genes and ~880 kb DNA. Polishing improved accuracy, and BUSCO (~99% complete) confirmed that essential genes were kept. ACT and MUMmer revealed major **inversions, deletions, and plasmid changes**. This means HP126’s genome is **streamlined and reorganized**, focusing more on **oxytetracycline production**.
 
