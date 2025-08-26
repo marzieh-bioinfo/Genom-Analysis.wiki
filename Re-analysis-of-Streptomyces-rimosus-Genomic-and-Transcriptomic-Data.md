@@ -87,9 +87,9 @@ The bubble chart helps show these differences clearly, especially the contig siz
 
 After assembling the genomes, I applied the Pilon tool with Illumina short reads to correct sequencing errors. Pilon polishing improved the accuracy of both assemblies by fixing thousands of small errors without altering the overall genome structure. In both strains, **small insertions** were the most common type of correction.
 
-- **HP126 Strain**: Pilon made **5,040 total corrections**, including **4,975 small insertions**, **53 SNPs**, and **12 small deletions**(table 3.1).
+- **HP126 Strain**: Pilon made **5,043 total corrections**, including **4,972 small insertions**, **53 SNPs**, and **12 small deletions**(table 3.1).
 
-- **R7 Strain**: Pilon made **5,975 total corrections**, including **5,892 small insertions**, **66 SNPs**, and **17 small deletions**(table 3.2).  
+- **R7 Strain**: Pilon made **5,978 total corrections**, including **5,892 small insertions**, **66 SNPs**, and **17 small deletions**(table 3.2).  
 
 Pilon polishing improved the accuracy of both assemblies by fixing thousands of small errors without altering the overall genome structure. 
 
@@ -97,9 +97,9 @@ Pilon polishing improved the accuracy of both assemblies by fixing thousands of 
 | Correction Type  | Count |
 |------------------|-------|
 | SNPs             | 53    |
-| Small Insertions | 4,975 |
+| Small Insertions | 4,972 |
 | Small Deletions  | 12    |
-| **Total**        | **5,040** |
+| **Total**        | **5,043** |
 | Contigs Post-Pilon | 4     |
 
 
@@ -109,12 +109,12 @@ Pilon polishing improved the accuracy of both assemblies by fixing thousands of 
 | SNPs             | 66    |
 | Small Insertions | 5,892 |
 | Small Deletions  | 17    |
-| **Total**        | **5,975** |
+| **Total**        | **5,978** |
 | Contigs Post-Pilon | 2     |
 
 
 In both strains, **small insertions** were the most common type of correction, followed by SNPs and small deletions.  
-R7 had slightly more corrections than HP126 (**5,975 vs. 5,040**), suggesting it had more base-level differences to fix.  
+R7 had slightly more corrections than HP126 (**5,978 vs. 5,043**), suggesting it had more base-level differences to fix.  
 Since the number of contigs did not change for either strain, the polishing improved the quality without altering the genome structure.
 
 ---
@@ -134,21 +134,22 @@ QUAST metrics (Table 4.1) show that R7 is larger and more contiguous than HP126.
 | Genome size (Mb)         | 8.77         | 9.65         |
 | Contigs                  | 4            | 2            |
 | Largest contig (Mb)      | 6.99         | 9.36         |
-| Reference coverage (%)   | 90.95        | 99.93        |
-| Mismatches / 100 kb      | 1.97         | 0.20         |
-| Indels / 100 kb          | 4.34         | 1.78         |
+| Reference coverage (%)   | 90.93        | 99.99        |
+| Mismatches / 100 kb      | 1.31         | 0.22         |
+| Indels / 100 kb          | 2.07        | 0.64         |
 
 
 
 ### BUSCO 
-BUSCO results (Table 4.2) show that both the HP126 and R7 assemblies are in high quality. Both genomes show a BUSCO completeness score of 99.2%, which is generally considered good for a genome assembly.This high level of completeness, with very few fragmented genes (0.8%) and no missing core genes in either assembly, indicates that the assemblies are almost fully perfect.The majority of the complete genes are single-copy (96.0% in HP126 and 95.2% in R7), with a low percentage of duplicated genes (3.2% in HP126 and 4.0% in R7). These findings suggest that despite any structural differences in the HP126 genome, its core gene completeness has not been compromised.
+For assessed completeness and quality of genome assemblies for HP126 and R7, BUSCO analyses were performed. The results are:
+- HP126: Genome 8.77 Mb; 4 contigs; N50 = 6,995,913 bp; gaps 0.000%. BUSCO = 98.7% complete (S: 98.4%, D: 0.3%, F: 0.2%, M: 1.1% (n=1,579).
 
-**Table 4.2. BUSCO Completeness**
 
-| Strain | Complete (S/D)       | Fragmented | Missing |
-|--------|----------------------|------------|---------|
-| HP126  | 99.2% (96.0% / 3.2%) | 0.8%       | 0.0%    |
-| R7     | 99.2% (95.2% / 4.0%) | 0.8%       | 0.0%    |
+- R7: Genome 9.65 Mb; 2 contigs; N50 = 9,361,223 bp; gaps 0.000%. BUSCO = 99.6% complete (S:99.3%, D: 0.3%, F: 0.2%, M: 0.2% (n=1,579).
+
+
+Both assemblies are complete and contiguous, with zero assembly gaps, The majority of genes are single-copy, and the few duplications observed.
+R7 shows slightly higher completeness and fewer missing BUSCOs.
 
 
 ## 3.2. Whole-Genome Structural Comparison (MUMmer and ACT)
