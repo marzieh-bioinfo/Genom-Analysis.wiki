@@ -223,15 +223,19 @@ When comparing COG functional categories, **R7** has more genes in most categori
 
 **Table: Selected COG Categories**
 
-| COG | Description                                           | R7    | HP126 |
-|-----|-------------------------------------------------------|-------|-------|
-| P   | Inorganic ion transport and metabolism                | 2,171 | 2,030 |
-| D   | Cell cycle control, division, chromosome partitioning | 1,708 | 1,560 |
-| C   | Energy production and conversion                      | 1,538 | 1,458 |
-| S   | Function unknown                                      | 885   | 885   |
-| K   | Transcription                                         | 109   | 109   |
-| V   | Defense mechanisms                                    | 48    | 46    |
-| Q   | Secondary metabolites (e.g., antibiotic production)   | 31    | 29    |
+|COG | Description                          | R7   | HP126 |
+|----|--------------------------------------| -----| ------|
+|S   | Function unknown                     | 1225 | 1129  |
+|K   | Replication / recombination / repair | 1008 | 914   |
+|E   | Amino-acid transport & metabolism    | 740  | 686   |
+|G   | Carbohydrate transport & metabolism  | 550  | 510   |
+|T   | Transcription                        | 500  | 458   |
+|Q   | Secondary-metabolite biosynthesis    | 455  | 391   |
+|C   | Energy production & conversion       | 439  | 405   |
+|I   | Lipid transport & metabolism         | 394  | 359   |
+|L   | General functional prediction only   | 384  | 319   |
+|P   | Inorganic ion transport & metabolism | 382  | 370   |
+
 
 
 ---
