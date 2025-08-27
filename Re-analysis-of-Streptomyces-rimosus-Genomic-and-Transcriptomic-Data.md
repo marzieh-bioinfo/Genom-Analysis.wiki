@@ -219,7 +219,7 @@ The assemblies showed that **R7 (9.65 Mb, 8,524 genes)** has a larger genome tha
 
 
 ### COG Functional Categories
-When comparing COG functional categories, **R7** has more genes in most categories. However, the count for **Q (Secondary metabolites)** is almost the same (R7 = 31, HP126 = 29). The key difference is that **HP126 makes more oxytetracycline not by having more Q genes, but likely due to how its other genes are regulated**.
+When comparing COG functional categories, **R7** has more genes in most categories. For secondary-metabolite biosynthesis (Q), R7 is 455 vs HP126 391. The “antibiotic” keyword hits are also higher in R7 (27 vs 22). The key difference is that **HP126 makes more oxytetracycline not by having more Q genes, but likely due to how its other genes are regulated**.
 
 **Table: Selected COG Categories**
 
@@ -236,7 +236,15 @@ When comparing COG functional categories, **R7** has more genes in most categori
 |L   | General functional prediction only   | 384  | 319   |
 |P   | Inorganic ion transport & metabolism | 382  | 370   |
 
-
+**Table: “Antibiotic”-keyword hits (eggNOG Description)**
+|COG      | R7 | HP126 |
+|---------| ---| ------|
+|S        | 14 | 14    |
+|K        | 8  | 6     |
+|V        | 4  | 2     |
+|T        | 1  | 1     |
+|P        | 1  | -     |
+|**Total**| 27 | 22    |
 
 ---
 # 4. Transcriptome Analysis: Changes in Gene Activity
