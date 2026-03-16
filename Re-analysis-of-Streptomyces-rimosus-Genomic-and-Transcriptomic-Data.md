@@ -1,15 +1,9 @@
-
 # 1. Introduction
-
-I am doing a project again with genomic and transcriptomic data of Streptomyces rimosus, R7(the wild-type) and the mutant one, HP126.
-The HP126 makes more oxytetracycline antibiotic. I am using the paper from Beganovic.
-My question is: **what are the changes in the genes and their transcription that make HP126 produce more antibiotic than R7?**
-
-* For the **genomic data**, I think I will find some changes in the structure of the genome in HP126 rather than R7.(paper found that a hyper-producing mutant, HP126, had many mutations, like genomic rearrangements.)
-* For the **transcriptomic data**, I want to see that the genes for making oxytetracycline are expressed more. 
+In this project, I analyse genomic and transcriptomic data from two _Streptomyces rimosus _strains: the wild-type R7 and the mutant HP126 produces more of the antibiotic oxytetracycline (OTC) than R7.
+My main question is: which DNA changes and which gene expression changes explain why HP126  produces more OTC than R7?
 
 ---
-# 2. Genome Analysis: From Raw Reads to Assembled Genomes 
+# 2. Sequencing Data and Quality Control
 ## 2.1  Quality Control of Raw Sequencing Reads
 
 The first step was to assess the quality of the raw sequencing data for both strains.
