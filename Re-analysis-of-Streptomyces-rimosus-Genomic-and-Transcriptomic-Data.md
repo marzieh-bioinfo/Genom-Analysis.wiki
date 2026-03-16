@@ -1,16 +1,16 @@
-# 1. Introduction
+# 1.Introduction
 In this project, I analyse genomic and transcriptomic data from two _Streptomyces rimosus _strains: the wild-type R7 and the mutant HP126 produces more of the antibiotic oxytetracycline (OTC) than R7.
 
 My main question is: which DNA changes and which gene expression changes explain why HP126  produces more OTC than R7?
-
 ---
-# 2. Sequencing Data and Quality Control
-## 2.1  Quality Control of Raw Sequencing Reads
+# 2.Sequencing Data and Quality Control
+## 2.1 Illumina short reads 
+I used FastQC to check the Illumina reads. The forward reads had good quality, but the reverse reads had low quality at the 3'ends and failed the "Per base sequence quality" test. 
+All files had a GCcontent of about 71-72%, which fits the high-GC _Streptomyces_ genome(Table 1)
 
-The first step was to assess the quality of the raw sequencing data for both strains.
+Because the reverse reads were poor at the ends, I trimmed them. This removed low-quality bases at the tails and improved the quality of the data used in later steps.
 
-### Short Reads (Illumina)
-I checked the Illumina reads with FastQC. The forward reads are good. But the reverse reads are not so good at the end. The "Per base seq. quality" check did not pass for the reverse reads. The GC content is 71–72% for all of them (Table 1).
+
 
 **Table 1. FastQC summary for raw Illumina reads**
 | Strain | Filename                | Read Type | Total Sequences | %GC | Per base seq. quality |
@@ -39,8 +39,10 @@ This image illustrates the low-quality ends that were removed to improve data re
 
 
 
-### Long Reads (Nanopore)
-I checked the Nanopore long reads for HP126 and R7. The read quality was lower at the ends. I didn’t trim the reads; based on advice from the TA and Beganovic et al. (2023), I used Illumina data for next steps.
+## 2.1 Nanopore long reads 
+I also checked the Nanopore reads. As usual for Nanopore, the read quality was lower at the ends. I did not trim these reads. Instead, I followed the strategy used in Beganovic et al. (2023): I used the long reads for assembly and uses Illumina reads later for polishing and error correction.
+---
+# 2.Sequencing Data and Quality Control
 
 
 ## 2.2 _De Novo_ Genome Assembly and Polishing
