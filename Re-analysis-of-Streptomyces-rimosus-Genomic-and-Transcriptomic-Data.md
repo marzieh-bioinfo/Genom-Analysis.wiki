@@ -1,5 +1,6 @@
 # 1. Introduction
 In this project, I analyse genomic and transcriptomic data from two _Streptomyces rimosus _strains: the wild-type R7 and the mutant HP126 produces more of the antibiotic oxytetracycline (OTC) than R7.
+
 My main question is: which DNA changes and which gene expression changes explain why HP126  produces more OTC than R7?
 
 ---
