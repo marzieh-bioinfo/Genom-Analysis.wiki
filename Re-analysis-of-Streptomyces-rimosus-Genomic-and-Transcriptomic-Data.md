@@ -44,18 +44,16 @@ This image illustrates the low-quality ends that were removed to improve data re
 
 ### Long Reads (Nanopore)
 I also checked the Nanopore reads. As usual for Nanopore, the read quality was lower at the ends. I did not trim these reads. Instead, I followed the strategy used in Beganovic et al. (2023): I used the long reads for assembly and uses Illumina reads later for polishing and error correction.
+
 ---
-# 2.Sequencing Data and Quality Control
 
+# 3. Genome Assembly and Polishing
+## 3.1 De Novo Genome Assembly
 
-## 2.2 _De Novo_ Genome Assembly and Polishing
-
-I used the Nanopore long reads to assemble the genomes of HP126 and R7 without using a reference genome, using the Flye assembler. 
+I used the Nanopore long reads to assemble the genomes of HP126 and R7 without using a reference genome, using the Flye assembler.
 
 ### Assembly of S. rimosus HP126
-
-The Flye assembly of HP126 gave 4 contigs with a total length of about 8.77 million bp (Table 2.1).
-The largest one, contig_1 (6.99 Mb), is the N50. based on its size (550,785 bp) and high coverage (340), and matching the plasmid size in Beganovic et al. (2023), we can say contig_3 is the plasmid.
+I assembled the HP126 genome from Nanopore reads with Flye. The assembly contained 4 contigs with a total length of about 8.77 Mb (Table 2.1). The largest contig (contig_1) was about 6.99 Mb and was the N50. A smaller contig of 550,785 bp with very high coverage (340×) matched the plasmid description in Beganovic et al., so I interpreted contig_3 as the plasmid.
 
 **Table 2.1: Flye Assembly Summary for *S. rimosus* HP126**
 | seq_name | length (bp) | cov. (×) | circ. | repeat | mult. |
@@ -67,7 +65,8 @@ The largest one, contig_1 (6.99 Mb), is the N50. based on its size (550,785 bp) 
 
 ### Assembly of S. rimosus R7
 
-The R7 assembly gave 2 contigs with a total length of about 9.65 million bp. The largest one, contig_3 (9.36 Mb), is the N50. Our results match Beganovic et al.(2023): contig_1(about 292,000 bp, 377 coverage) is the plasmid (Table 2.2).
+For R7, Flye produced 2 contigs with a total length of about 9.65 Mb (Table 2.2). The largest contig (contig_3) was 9.36 Mb and was the N50. A contig of 292,402 bp with coverage 377× matched the reported plasmid size, so I considered contig_1 to be the plasmid.
+The bubble chart (Figure 2) helps to visualize the differences between the assemblies. It shows that R7 has a larger main chromosome and plasmid, while HP126 has more contigs and a smaller total genome size.
 
 **Table 2.2: Flye Assembly Summary for *S. rimosus* R7**
 | seq_name | length (bp) | cov. (×) | circ. | repeat | mult. |
@@ -83,15 +82,11 @@ The bubble chart helps show these differences clearly, especially the contig siz
      width="480"
      style="border:1px solid #ccc;"/>
 
-## Assembly Polishing (Pilon)
+## 3.2 Assembly Polishing (Pilon)
 
-After assembling the genomes, I applied the Pilon tool with Illumina short reads to correct sequencing errors. Pilon polishing improved the accuracy of both assemblies by fixing thousands of small errors without altering the overall genome structure. In both strains, **small insertions** were the most common type of correction.
-
-- **HP126 Strain**: Pilon made **5,043 total corrections**, including **4,972 small insertions**, **53 SNPs**, and **12 small deletions**(table 3.1).
-
-- **R7 Strain**: Pilon made **5,978 total corrections**, including **5,892 small insertions**, **66 SNPs**, and **17 small deletions**(table 3.2).  
-
-Pilon polishing improved the accuracy of both assemblies by fixing thousands of small errors without altering the overall genome structure. 
+I used Pilon with Illumina reads to correct base‑level errors in both assemblies. Pilon corrected thousands of small errors, but it did not change the number of contigs, so the main structures of the assemblies stayed the same.
+For HP126, Pilon made 5,043 corrections, including 4,972 small insertions, 53 SNPs, and 12 small deletions (Table 3.1). For R7, Pilon made 5,978 corrections, including 5,892 small insertions, 66 SNPs, and 17 small deletions (Table 3.2). In both strains, small insertions were the most common error type.
+R7 needed slightly more corrections than HP126 (5,978 vs 5,043), which suggests more base‑level differences from the reference, but both assemblies became more accurate after polishing. 
 
 **Table 3.1. Pilon Polishing– HP126**
 | Correction Type  | Count |
@@ -113,19 +108,15 @@ Pilon polishing improved the accuracy of both assemblies by fixing thousands of 
 | Contigs Post-Pilon | 2     |
 
 
-In both strains, **small insertions** were the most common type of correction, followed by SNPs and small deletions.  
-R7 had slightly more corrections than HP126 (**5,978 vs. 5,043**), suggesting it had more base-level differences to fix.  
-Since the number of contigs did not change for either strain, the polishing improved the quality without altering the genome structure.
-
 ---
-# 3.Genome Evaluation and Comparison
-## 3.1 Assembly Quality Assessment(QUAST and BUSCO)
+# 4. Genome Evaluation and Comparison
 
-After polishing, I evaluated the final assemblies.
+## 4.1 Assembly Quality Assessment (QUAST and BUSCO)
 
+I evaluated the polished assemblies using QUAST and BUSCO.
 
-### QUAST 
-QUAST metrics (Table 4.1) show that R7 is larger and more contiguous than HP126. R7 covers almost all of the reference genome (~99.9%), while HP126 has lower coverage (~91%), likely due to structural changes.
+### QUAST
+R7 had a genome size of 9.65 Mb in 2 contigs, while HP126 had 8.77 Mb in 4 contigs (Table 4.1). R7 covered 99.99% of the reference genome, but HP126 covered only 90.93%. Error rates (mismatches and indels per 100 kb) were lower in R7 than in HP126. This suggests that R7 is closer to the reference and that HP126 has real deletions and structural changes.
 
 **Table 4.1. QUAST Metrics**
 
@@ -141,22 +132,18 @@ QUAST metrics (Table 4.1) show that R7 is larger and more contiguous than HP126.
 
 
 ### BUSCO 
-For assessed completeness and quality of genome assemblies for HP126 and R7, BUSCO analyses were performed. The results are:
-- HP126: Genome 8.77 Mb; 4 contigs; N50 = 6,995,913 bp; gaps 0.000%. BUSCO = 98.7% complete (S: 98.4%, D: 0.3%, F: 0.2%, M: 1.1% (n=1,579).
 
+BUSCO completeness was high for both strains. HP126 was 98.7% complete, and R7 was 99.6% complete, with most genes present as single copies and very few missing. This means that even though HP126 has a smaller genome, it still contains almost all expected essential genes.
 
-- R7: Genome 9.65 Mb; 2 contigs; N50 = 9,361,223 bp; gaps 0.000%. BUSCO = 99.6% complete (S:99.3%, D: 0.3%, F: 0.2%, M: 0.2% (n=1,579).
+Together, these results show that both assemblies are high quality, but HP126 is smaller and less similar to the reference genome than R7, consistent with a genome that has lost and rearranged some regions.
 
+## 4.2 Whole-Genome Structural Comparison (MUMmer and ACT)
 
-Both assemblies are complete and contiguous, with zero assembly gaps, The majority of genes are single-copy, and the few duplications observed.
-R7 shows slightly higher completeness and fewer missing BUSCOs.
-
-
-## 3.2. Whole-Genome Structural Comparison (MUMmer and ACT)
+I used MUMmer to align the assemblies to the reference genome and ACT to visualize the alignments.
 
 ### MUMmer 
 
-I used MUMmer to align both assemblies to the reference genome. The alignment of R7(Figure D.1A) produced a straight, continuous diagonal line, indicating its structure is conserved. In contrast, the HP126 alignment(Figure D.1B) is fragmented, displaying multiple inversions (blue lines) and rearrangements (red lines), demonstrating significant structural changes.
+For R7, the MUMmer plot showed a single continuous diagonal, indicating a genome structure that is very close to the reference (Figure D.1A). For HP126, the plot was broken into several blocks with many inversions and rearrangements (Figure D.1B).
 
 **Figure 3: MUMmer Alignments of HP126 (left) and R7 (right) vs. Reference**
 <table>
@@ -174,7 +161,7 @@ I used MUMmer to align both assemblies to the reference genome. The alignment of
 
 ### BLASTN and ACT
 
-To visualize the differences between the two strains directly, I compared them using BLASTN and ACT. The ACT plot shows that HP126’s DNA has many changes compared to R7, including inverted DNA (blue lines), rearrangements (crossing lines), and deletions (gaps).
+The ACT comparison between R7 and HP126 (Figure 4) showed inverted regions (blue lines), crossing lines (rearrangements), and gaps (deletions) in HP126. These patterns confirm that HP126 has lost some DNA and has a more complex chromosome structure compared with R7.
 
  **Figure 4: ACT Comparison of R7 (top) and HP126 (bottom)**
 
@@ -183,7 +170,12 @@ To visualize the differences between the two strains directly, I compared them u
   width="480"
   style="border:1px solid #ccc;"/>
 
-These changes suggest that HP126 lost non-essential DNA, kept key antibiotic genes, and reorganized its DNA, which possibly allows for better control of antibiotic production.
+
+
+## 4.3 Genome Annotation: Identifying the Genetic Parts
+### Structural and Functional Annotation
+### COG Functional Categories
+
 
 
 ## 3.3 Genome Annotation: Identifying the Genetic Parts
