@@ -4,8 +4,10 @@ In this project, I analyse genomic and transcriptomic data from two _Streptomyce
 My main question is: which DNA changes and which gene expression changes explain why HP126  produces more OTC than R7?
 
 ---
-# 2.Sequencing Data and Quality Control
-## 2.1 Illumina short reads 
+# 2. Sequencing Data and Quality Control
+
+## 2.1 Quality Control of Raw Sequencing Reads
+### Short Reads (Illumina)
 I used FastQC to check the Illumina reads. The forward reads had good quality, but the reverse reads had low quality at the 3'ends and failed the "Per base sequence quality" test. 
 All files had a GCcontent of about 71-72%, which fits the high-GC _Streptomyces_ genome(Table 1)
 
@@ -40,7 +42,7 @@ This image illustrates the low-quality ends that were removed to improve data re
 
 
 
-## 2.1 Nanopore long reads 
+### Long Reads (Nanopore)
 I also checked the Nanopore reads. As usual for Nanopore, the read quality was lower at the ends. I did not trim these reads. Instead, I followed the strategy used in Beganovic et al. (2023): I used the long reads for assembly and uses Illumina reads later for polishing and error correction.
 ---
 # 2.Sequencing Data and Quality Control
