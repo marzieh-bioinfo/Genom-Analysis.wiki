@@ -49,6 +49,8 @@ FastQC was also used to inspect Nanopore long reads for both strains. As expecte
 
 No trimming was applied to the Nanopore reads. Instead, the long reads were used directly for genome assembly, and Illumina reads were used later to polish and correct the assemblies, following the approach described by Beganovic et al. (2023).
 
+---
+
 # 3. Genome Assembly and Polishing
 
 ## 3.1 De Novo Genome Assembly
@@ -114,6 +116,8 @@ R7 required slightly more corrections than HP126 (5,978 vs 5,043), suggesting mo
 | Small Deletions    | 17    |
 | **Total**          | 5,978 |
 | Contigs Post-Pilon | 2     |
+
+---
 
 # 4. Genome Evaluation and Comparison
 
@@ -259,6 +263,8 @@ These results indicate that HP126 does not produce more oxytetracycline because 
 | **Total** | 27 | 22 |
 
 
+---
+
 # 5. Transcriptome Analysis: Changes in Gene Activity
 
 ## 5.1 RNA-Seq Data Processing and Differential Expression Analysis
@@ -329,6 +335,7 @@ The DESeq2 results show that HP126 and R7 use their genes in different ways.
 - **Other genes down:** Some genes that are not directly related to OTC production show lower expression in HP126. This may help the strain reduce unnecessary energy use and focus resources on antibiotic production.
 
 Overall, the transcriptome data suggest that HP126 has reprogrammed its gene expression: it increases expression of regulatory and metabolic genes that can support high OTC production and decreases expression of genes that are less important under the tested conditions.
+
 ---
 
 # 6. Overall Conclusions and Discussion
