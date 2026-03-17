@@ -1,29 +1,68 @@
 # 1. Introduction
 
-In this project, genomic and transcriptomic data from two *Streptomyces rimosus* strains are analysed: the wild-type R7 and the mutant HP126. HP126 produces higher levels of the antibiotic oxytetracycline (OTC) than R7.
+In this project, I analyse genomic and transcriptomic data from two *Streptomyces rimosus* strains: the wild-type R7 and the mutant HP126. HP126 produces higher levels of the antibiotic oxytetracycline (OTC) than R7.
 
-The aim is to identify which DNA changes and which gene expression changes can explain why HP126 produces more OTC than R7. To address this, the genome assemblies and annotations of the two strains are compared, and RNA‑Seq data are used to investigate differences in gene expression between HP126 and R7.
+My main question is which DNA and gene expression changes can explain why HP126 makes more OTC than R7. To answer this, I analyse the genomes and RNA‑Seq data of both strains to evaluate their DNA differences and see how gene activity differs between HP126 and R7.
 
----
+----
 
-# 2. Sequencing Data and Quality Control
+## 2. Sequencing Data and Quality Control
 
-## 2.1 Illumina short reads
+### 2.1 Illumina short reads
 
-FastQC was used to check the quality of Illumina DNA reads for HP126 and R7. The forward reads had good quality, but the reverse reads showed low base quality at the 3' ends and failed the "Per base sequence quality" test. All files had a GC content of about 71–72%, which fits the high-GC *Streptomyces* genome (Table 1).
+I used FastQC to check the quality of the Illumina DNA reads for HP126 and R7. The forward reads had good quality, but the reverse reads were low quality at the 3′ ends and failed the per‑base sequence quality test. All samples had a GC content of about 71–72% (Table 1).
 
-To improve read quality, I trimmed adapters and low-quality bases using Trimmomatic (v0.39) with paired-end mode and the TruSeq3-PE adapter file. I used the following main settings: `ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:150` for DNA and `MINLEN:36` for RNA. After trimming, the number of very low-quality bases at the read ends decreased, and the trimmed reads were used in all downstream analyses.
+To improve the data, I trimmed adapters and low‑quality bases with Trimmomatic (v0.39) in paired‑end mode using the TruSeq3‑PE adapter file. I used the following main settings: `ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:150` for DNA and `MINLEN:36` for RNA. After trimming, the low‑quality bases at the read ends were reduced, and I used the trimmed reads in all downstream analyses.
 
-**Table 1. FastQC summary for raw Illumina reads**
+<table style="border-collapse: collapse; border: 1px solid #000;">
+  <caption><strong>Table 1. FastQC summary for raw Illumina reads</strong></caption>
+  <tr style="background-color:#e0e0e0;">
+    <th style="border:1px solid #000; padding:4px;">Strain</th>
+    <th style="border:1px solid #000; padding:4px;">Filename</th>
+    <th style="border:1px solid #000; padding:4px;">Read type</th>
+    <th style="border:1px solid #000; padding:4px;">Total sequences</th>
+    <th style="border:1px solid #000; padding:4px;">%GC</th>
+    <th style="border:1px solid #000; padding:4px;">Per base seq. quality</th>
+  </tr>
+  <tr>
+    <td style="border:1px solid #000; padding:4px;">HP126</td>
+    <td style="border:1px solid #000; padding:4px;">SRR24413065_1.fastq.gz</td>
+    <td style="border:1px solid #000; padding:4px;">Forward</td>
+    <td style="border:1px solid #000; padding:4px;">1,183,170</td>
+    <td style="border:1px solid #000; padding:4px;">71%</td>
+    <td style="border:1px solid #000; padding:4px;">Pass</td>
+  </tr>
+  <tr style="background-color:#f9f9f9;">
+    <td style="border:1px solid #000; padding:4px;">HP126</td>
+    <td style="border:1px solid #000; padding:4px;">SRR24413065_2.fastq.gz</td>
+    <td style="border:1px solid #000; padding:4px;">Reverse</td>
+    <td style="border:1px solid #000; padding:4px;">1,183,170</td>
+    <td style="border:1px solid #000; padding:4px;">72%</td>
+    <td style="border:1px solid #000; padding:4px; color:#b00000; font-weight:bold;">Fail</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid #000; padding:4px;">R7</td>
+    <td style="border:1px solid #000; padding:4px;">SRR24413071_1.fastq.gz</td>
+    <td style="border:1px solid #000; padding:4px;">Forward</td>
+    <td style="border:1px solid #000; padding:4px;">1,433,028</td>
+    <td style="border:1px solid #000; padding:4px;">71%</td>
+    <td style="border:1px solid #000; padding:4px;">Pass</td>
+  </tr>
+  <tr style="background-color:#f9f9f9;">
+    <td style="border:1px solid #000; padding:4px;">R7</td>
+    <td style="border:1px solid #000; padding:4px;">SRR24413071_2.fastq.gz</td>
+    <td style="border:1px solid #000; padding:4px;">Reverse</td>
+    <td style="border:1px solid #000; padding:4px;">1,433,028</td>
+    <td style="border:1px solid #000; padding:4px;">72%</td>
+    <td style="border:1px solid #000; padding:4px; color:#b00000; font-weight:bold;">Fail</td>
+  </tr>
+</table>
 
-| Strain | Filename               | Read Type | Total Sequences | %GC | Per base seq. quality |
-|--------|------------------------|-----------|-----------------|-----|------------------------|
-| HP126  | SRR24413065_1.fastq.gz | Forward   | 1,183,170       | 71% | Pass                   |
-| HP126  | SRR24413065_2.fastq.gz | Reverse   | 1,183,170       | 72% | **Fail**               |
-| R7     | SRR24413071_1.fastq.gz | Forward   | 1,433,028       | 71% | Pass                   |
-| R7     | SRR24413071_2.fastq.gz | Reverse   | 1,433,028       | 72% | **Fail**               |
 
-Figure 1 shows the quality profiles of HP126 reverse reads before and after trimming, and illustrates how the low-quality tail is removed.
+Figure 1 shows the quality profiles of HP126 reverse reads before and after trimming and how the low‑quality tail was removed.
+
+**Figure 1: FastQC quality plot for HP126 reverse reads (before and after trimming)**
+
 
 
 **Figure 1: FastQC Quality Plot HP126 Reverse Reads (before and after Trimming)**
