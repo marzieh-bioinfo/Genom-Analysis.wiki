@@ -60,7 +60,7 @@ I used the Nanopore long reads to assemble the genomes of HP126 and R7 without a
 
 ### Assembly of *S. rimosus* HP126
 
-For HP126, Flye produced 4 contigs with a total genome length of about 8.77 Mb (Table 2.1). The largest contig (contig_1, 6.99 Mb) is shorter than the 9.11 Mb chromosome reported for HP126 in Beganovic et al., which is expected because my assembly still has several contigs and some regions are missing or rearranged.[web:25] A smaller contig of 550,785 bp has very high coverage (340×) and a size close to the enlarged HP plasmid shown in Figure 2 of Beganovic et al. (511,447 bp), so contig_3 was interpreted as the plasmid.[web:25]
+For HP126, Flye produced 4 contigs with a total genome length of about 8.77 Mb (Table 2.1). The largest contig (contig_1, 6.99 Mb) is shorter than the 9.11 Mb chromosome reported for HP126 in Beganovic et al. (Figure 2A), which is expected because my assembly still has several contigs and some regions are missing or rearranged. A smaller contig of 550,785 bp has very high coverage (340×) and a size close to the enlarged HP plasmid shown in Beganovic et al. (Figure 2A, 511,447 bp), so contig_3 was interpreted as the plasmid. In the bubble plot (Figure 2B), this plasmid contig appears as a small bubble with very high coverage, separate from the main chromosome bubble.
 
 **Table 2.1. Flye assembly summary for *S. rimosus* HP126**
 
@@ -74,7 +74,7 @@ For HP126, Flye produced 4 contigs with a total genome length of about 8.77 Mb (
 
 ### Assembly of *S. rimosus* R7
 
-For R7, Flye produced 2 contigs with a total genome length of about 9.65 Mb (Table 2.2). The large contig (contig_3, 9.36 Mb) is very close to the 9.37 Mb chromosome size reported for the R7 ancestor in Beganovic et al., so it was taken as the chromosome.[web:25] The smaller contig of 292,402 bp has very high coverage (377×) and matches well with the R7 plasmid size in Figure 2 (292,578 bp), so contig_1 was considered the plasmid.[web:57]
+For R7, Flye produced 2 contigs with a total genome length of about 9.65 Mb (Table 2.2). The large contig (contig_3, 9.36 Mb) is very close to the 9.37 Mb chromosome size reported for the R7 ancestor in Beganovic et al. (Figure 2A), so it was taken as the chromosome. The smaller contig of 292,402 bp has very high coverage (377×) and matches well with the R7 plasmid size in the same figure (Figure 2A, 292,578 bp), so contig_1 was considered the plasmid. In the bubble plot (Figure 2B), this plasmid contig is visible as a small bubble with very high coverage next to the large chromosome bubble.
 
 **Table 2.2. Flye assembly summary for *S. rimosus* R7**
 
@@ -83,6 +83,8 @@ For R7, Flye produced 2 contigs with a total genome length of about 9.65 Mb (Tab
 | contig_3 | 9,355,310   | 227      | N     | N      | 1     |
 | contig_1 |   292,402   | 377      | N     | N      | 2     |
 | **Total** | **9,647,712** |         |       |         |        |
+
+
 
 **Figure 2. Chromosome/plasmid structure and contig coverage for R7 and HP126**
 
@@ -101,7 +103,7 @@ For R7, Flye produced 2 contigs with a total genome length of about 9.65 Mb (Tab
       <img src="https://github.com/user-attachments/assets/04c01921-6152-4c02-a710-4594d2fabd49"
            alt="Bubble chart of HP126 and R7 contigs"
            width="400" />
-      <br><em>(B) Bubble chart of contig length and coverage for HP126 and R7 (this study).</em>
+      <br><em>(B) Bubble chart of contig length and coverage for HP126 and R7 .</em>
     </td>
   </tr>
 </table>
