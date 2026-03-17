@@ -263,4 +263,19 @@ From the transcriptome analysis, HP126 showed a clearly different gene expressio
 
 Together, these results suggest that HP126 does not produce more OTC because it has more biosynthetic genes. Instead, HP126 combines a reduced and reorganised genome with a reprogrammed gene expression pattern that favours OTC biosynthesis and reduces expression of less important functions under the tested conditions.
 
+**Figure 1: FastQC Quality Plot HP126 Reverse Reads (before and after Trimming)**
+
+This image illustrates the low-quality ends that were removed to improve data reliability.
+
+<table>
+  <tr>
+    <td>
+     <img src="https://github.com/user-attachments/assets/9414aa22-75d5-48c2-a87d-2551487fd247" width="480" alt="Screenshot 1" style="border: 1px solid #ccc;"/>
+    </td>
+ <td> </td>
+    <td>
+     <img src="https://github.com/user-attachments/assets/d11dca4f-0bc5-4e22-afba-716974a0c9b4" width="480" alt="Screenshot 2" style="border: 1px solid #ccc;"/>
+    </td>
+  </tr>
+</table>
 
