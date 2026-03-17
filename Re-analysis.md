@@ -91,3 +91,176 @@ R7 required slightly more corrections than HP126 (5,978 vs 5,043), suggesting mo
 | **Total**          | 5,978 |
 | Contigs Post-Pilon | 2     |
 
+# 4. Genome Evaluation and Comparison
+
+## 4.1 Assembly Quality Assessment (QUAST and BUSCO)
+
+After polishing, the assemblies were evaluated using QUAST and BUSCO.
+
+### QUAST
+
+QUAST was used to compare HP126 and R7 assemblies against the same reference genome (Table 4.1). R7 had a genome size of 9.65 Mb in 2 contigs, while HP126 had 8.77 Mb in 4 contigs. R7 covered 99.99% of the reference genome, but HP126 covered only 90.93%. R7 also had lower mismatch and indel rates per 100 kb than HP126.
+
+These results indicate that the R7 assembly is larger, more contiguous and more similar to the reference, while HP126 has lower reference coverage and slightly higher error rates, consistent with real deletions and structural changes in the mutant genome.
+
+**Table 4.1. QUAST Metrics**
+
+| Metric                 | HP126 | R7    |
+|------------------------|-------|-------|
+| Genome size (Mb)       | 8.77  | 9.65  |
+| Contigs                | 4     | 2     |
+| Largest contig (Mb)    | 6.99  | 9.36  |
+| Reference coverage (%) | 90.93 | 99.99 |
+| Mismatches / 100 kb    | 1.31  | 0.22  |
+| Indels / 100 kb        | 2.07  | 0.64  |
+
+### BUSCO
+
+BUSCO was used to assess completeness based on single-copy orthologs. HP126 showed 98.7% complete BUSCOs, and R7 showed 99.6% complete BUSCOs, with most genes present as single copies in both genomes. There were very few fragmented or missing BUSCO genes.
+
+This means that, despite its smaller size, the HP126 assembly still contains almost all expected essential genes. Together with the QUAST results, this shows that both assemblies are high quality, but HP126 is smaller and less similar to the reference than R7.
+
+## 4.2 Whole-Genome Structural Comparison (MUMmer and ACT)
+
+Whole-genome alignments against the reference were performed with MUMmer and visualised with ACT to investigate structural differences between the strains.
+
+### MUMmer
+
+For R7, the MUMmer plot showed a single, continuous diagonal line, indicating that its genome structure is largely conserved relative to the reference (Figure 3, right panel). For HP126, the alignment was broken into several blocks with multiple inversions and rearrangements (Figure 3, left panel).
+
+**Figure 3. MUMmer alignments of HP126 (left) and R7 (right) vs reference.**
+
+### BLASTN and ACT
+
+BLASTN comparisons between R7 and HP126 were visualised with ACT (Figure 4). The ACT plot shows that HP126 contains inverted regions (blue lines), crossing lines (rearrangements) and gaps (deletions) when compared to R7.
+
+These observations confirm that HP126 has lost some DNA and has undergone several large-scale structural changes, while R7 retains a more complete and conserved genome structure.
+
+**Figure 4. ACT comparison of R7 (top) and HP126 (bottom).**
+## 4.3 Genome Annotation: Identifying the Genetic Parts
+
+Genome annotation was used to identify genes and predict their functions in HP126 and R7. Prokka was used for structural annotation, and eggNOG-mapper was used for functional annotation.
+
+### Structural and Functional Annotation (Prokka)
+
+Prokka showed that R7 has a larger genome and more genes than HP126 (Table 5.1). HP126 has 8.77 Mb and 7,753 genes, while R7 has 9.65 Mb and 8,524 genes. This difference suggests that HP126 has lost around 800 genes and about 880 kb of DNA compared with R7.
+
+Despite this reduction, both genomes contain similar numbers of rRNA and tRNA genes, indicating that essential basic functions are preserved in HP126.
+
+**Table 5.1: Prokka Structural Annotation**
+
+| Feature              | HP126     | R7        |
+|----------------------|-----------|-----------|
+| Genome Size (bp)     | 8,771,882 | 9,653,795 |
+| Contigs              | 4         | 2         |
+| Total Genes          | 7,753     | 8,524     |
+| Protein-Coding (CDS) | 7,641     | 8,408     |
+| rRNA                 | 21        | 21        |
+| tRNA                 | 90        | 94        |
+| tmRNA                | 1         | 1         |
+
+### Functional Annotation and COG Categories (eggNOG-mapper)
+
+eggNOG-mapper was used to assign functions and COG categories to the predicted proteins (Table 5.2). R7 has more annotated genes, more seed orthologs and slightly more unique GO terms than HP126, which fits with its larger genome size. However, both strains show similar distributions across the main functional categories, suggesting that core biological functions are still present in HP126.
+
+**Table 5.2: eggNOG-mapper Summary**
+
+| Feature         | HP126  | R7     | What it means                           |
+|-----------------|--------|--------|-----------------------------------------|
+| Annotated Genes | 6,418  | 7,007  | Genes with known functions              |
+| Seed Orthologs  | 7,362  | 8,073  | Genes similar to those in other species |
+| DB Matches      | 44,258 | 46,953 | Total matches in databases              |
+| Unique GO Terms | 2,433  | 2,481  | Different types of biological functions |
+
+When looking at COG functional categories, R7 has more genes in most categories (Table: Selected COG Categories). For secondary-metabolite biosynthesis (COG category Q), R7 has 455 genes and HP126 has 391. The number of genes whose annotation text contains the word “antibiotic” is also higher in R7 (27 vs 22) (Table: “Antibiotic”-keyword hits).
+
+These results indicate that HP126 does not produce more oxytetracycline because it has more biosynthetic or antibiotic-related genes. Instead, the higher OTC production is more likely related to how existing genes are regulated and expressed.
+
+**Table: Selected COG Categories**
+
+| COG | Description                          | R7   | HP126 |
+|-----|--------------------------------------|------|-------|
+| S   | Function unknown                     | 1,225| 1,129 |
+| K   | Replication / recombination / repair | 1,008|   914 |
+| E   | Amino-acid transport & metabolism    |   740|   686 |
+| G   | Carbohydrate transport & metabolism  |   550|   510 |
+| T   | Transcription                        |   500|   458 |
+| Q   | Secondary-metabolite biosynthesis    |   455|   391 |
+| C   | Energy production & conversion       |   439|   405 |
+| I   | Lipid transport & metabolism         |   394|   359 |
+| L   | General functional prediction only   |   384|   319 |
+| P   | Inorganic ion transport & metabolism |   382|   370 |
+
+**Table: “Antibiotic”-keyword hits (eggNOG Description)**
+
+| COG | R7 | HP126 |
+|-----|----|-------|
+| S   | 14 | 14    |
+| K   |  8 |  6    |
+| V   |  4 |  2    |
+| T   |  1 |  1    |
+| P   |  1 |  -    |
+| **Total** | 27 | 22 |
+# 5. Transcriptome Analysis: Changes in Gene Activity
+
+## 5.1 RNA-Seq Data Processing and Differential Expression Analysis
+
+RNA-Seq was used to compare gene expression between HP126 and R7. Raw paired-end Illumina RNA-Seq reads from three HP126 samples and three R7 samples were first checked with FastQC and then trimmed with Trimmomatic (v0.39) to remove adapters and low-quality bases, using the TruSeq3-PE adapter file and settings `ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:36`.
+
+Trimmed reads were mapped to the R7 reference genome, and gene-level read counts were obtained. DESeq2 was then used to identify differentially expressed genes between HP126 and R7. The top 20 differentially expressed genes are listed in Table 6.1.
+
+**Table 6.1: Top 20 Differentially Expressed Genes between HP126 and R7**
+
+| Gene ID         | Gene Function (Abbreviated)                        | COG Cat. |
+| :-------------- | :------------------------------------------------- | :------- |
+| EBONDDJH_00547  | Serine/threonine protein kinase                    | KLT      |
+| EBONDDJH_00667  | RNA polymerase sigma factor                        | K        |
+| EBONDDJH_00725  | Tetratricopeptide repeat                           | S        |
+| EBONDDJH_00046  | Transposase IS116/110/902 family                   | L        |
+| EBONDDJH_00036  | Peptidase M1, membrane ala-aminopeptidase          | E        |
+| EBONDDJH_01369  | N/A                                                | N/A      |
+| EBONDDJH_00634  | Zn peptidase                                       | E        |
+| EBONDDJH_04807  | PFAM monooxygenase FAD-binding                     | CH       |
+| EBONDDJH_00432  | N/A                                                | N/A      |
+| EBONDDJH_00497  | N/A                                                | N/A      |
+| EBONDDJH_05225  | Domain of unknown function (DUF4287)               | S        |
+| EBONDDJH_08329  | Streptomyces extracellular neutral proteinase (M7) | O        |
+| EBONDDJH_05903  | Streptomyces extracellular neutral proteinase (M7) | O        |
+| EBONDDJH_04538  | Phenylacetate-CoA oxygenase, PaaJ subunit          | L        |
+| EBONDDJH_00905  | N/A                                                | N/A      |
+| EBONDDJH_00184  | N/A                                                | N/A      |
+| EBONDDJH_02750  | Belongs to UPF0246 family                          | S        |
+| EBONDDJH_08385  | Transcriptional regulator (Amidase/AraC-HTH)       | K        |
+| EBONDDJH_08395  | N/A                                                | N/A      |
+| EBONDDJH_02620  | Periplasmic lipoprotein (Fe transport)             | P        |
+
+## 5.2 Visualising Expression Differences
+
+To explore overall expression patterns, three standard plots were generated:
+
+- **PCA plot:** Principal component analysis (PCA) on the normalized counts showed that all HP126 samples cluster together and all R7 samples cluster together. PC1 explained about 95% of the variance, indicating clear global expression differences between the two strains.
+- **Heatmap:** A heatmap of the 50 most variable genes showed two distinct clusters: one containing all HP126 samples and one containing all R7 samples. Some genes were highly expressed in R7 and low in HP126, while others showed the opposite pattern.
+- **MA plot:** The MA plot displayed many genes with large positive or negative log2 fold changes, indicating that numerous genes are upregulated or downregulated in HP126 compared with R7.
+
+(Figures 5–7: PCA plot, heatmap of top 50 DEGs, and MA plot.)
+
+## 5.3 Interpretation of Gene Expression Changes in HP126
+
+The DESeq2 results show that HP126 and R7 use their genes in different ways.
+
+- **Regulator genes up:** Regulatory genes, such as the serine/threonine protein kinase (EBONDDJH_00547) and the sigma factor (EBONDDJH_00667), are strongly upregulated in HP126 (more than 12-fold). These regulators may alter transcription of many downstream genes, including those involved in OTC production.
+- **Metabolic genes up:** Several metabolic genes, including peptidases and monooxygenases, are more highly expressed in HP126. These genes may increase the availability of precursors and cofactors needed for OTC biosynthesis.
+- **Other genes down:** Some genes that are not directly related to OTC production show lower expression in HP126. This may help the strain reduce unnecessary energy use and focus resources on antibiotic production.
+
+Overall, the transcriptome data suggest that HP126 has reprogrammed its gene expression: it increases expression of regulatory and metabolic genes that can support high OTC production and decreases expression of genes that are less important under the tested conditions.
+# 6. Overall Conclusions and Discussion
+
+The aim of this project was to understand why the mutant strain HP126 produces more oxytetracycline (OTC) than the wild-type strain R7, using both genomic and transcriptomic data. The results are broadly consistent with the findings of Beganovic et al. (2023).
+
+From the genome analysis, HP126 was found to have a smaller and more rearranged genome than R7. HP126 has about 8.77 Mb and 7,753 genes, compared with 9.65 Mb and 8,524 genes in R7, meaning that HP126 has lost roughly 800 genes and ~880 kb of DNA. Structural comparisons (MUMmer and ACT) showed inversions, deletions and plasmid changes in HP126, while R7 remained close to the reference. Despite this reduction, BUSCO analysis indicated that most essential genes are still present in HP126.
+
+From the transcriptome analysis, HP126 showed a clearly different gene expression profile compared with R7. PCA, heatmap and MA plots all indicated strong separation between the strains, with many genes up- or downregulated. In particular, regulatory genes and metabolic genes that can support OTC production were upregulated in HP126, whereas some genes not directly involved in OTC production were downregulated.
+
+Together, these results suggest that HP126 does not produce more OTC because it has more biosynthetic genes. Instead, HP126 combines a reduced and reorganised genome with a reprogrammed gene expression pattern that favours OTC biosynthesis and reduces expression of less important functions under the tested conditions.
+
+
