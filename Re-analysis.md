@@ -46,23 +46,23 @@ Figure 1 shows the quality profiles of HP126 reverse reads before and after trim
 
 ## 2.2 Nanopore long reads
 
-FastQC was also used to inspect Nanopore long reads for both strains. As expected for Nanopore data, base quality scores were lower towards the ends of the reads.
+I also checked the Nanopore long reads for both strains with FastQC. The base quality was lower towards the ends of these long reads.
 
-No trimming was applied to the Nanopore reads. Instead, the long reads were used directly for genome assembly, and Illumina reads were used later to polish and correct the assemblies, following the approach described by Beganovic et al. (2023).
+I did not trim the Nanopore reads. I used them directly for the genome assembly, and later used the Illumina reads to polish and correct the assemblies.
 
 ---
 
 # 3. Genome Assembly and Polishing
 
-## 3.1 De Novo Genome Assembly
+## 3.1 De novo genome assembly
 
-Nanopore long reads were assembled with Flye (v2.9) because it is designed for noisy long reads and produces highly contiguous bacterial genomes. Long reads from HP126 and R7 were assembled separately, each using an estimated genome size of 9.7 Mb and 4 threads.
+I used the Nanopore long reads to assemble the genomes of HP126 and R7 without a reference, using the Flye assembler (v2.9). The two strains were assembled separately.
 
 ### Assembly of *S. rimosus* HP126
 
-For HP126, the Flye assembly produced 4 contigs with a total length of about 8.77 Mb (Table 2.1). The largest contig (contig_1) was about 6.99 Mb and was the N50. A smaller contig of 550,785 bp with very high coverage (340×) matched the plasmid size reported by Beganovic et al. (2023), so contig_3 was interpreted as the plasmid.
+For HP126, Flye produced 4 contigs with a total genome length of about 8.77 Mb (Table 2.1). The largest contig (contig_1, 6.99 Mb) is shorter than the 9.11 Mb chromosome reported for HP126 in Beganovic et al., which is expected because my assembly still has several contigs and some regions are missing or rearranged.[web:25] A smaller contig of 550,785 bp has very high coverage (340×) and a size close to the enlarged HP plasmid shown in Figure 2 of Beganovic et al. (511,447 bp), so contig_3 was interpreted as the plasmid.[web:25]
 
-**Table 2.1: Flye Assembly Summary for *S. rimosus* HP126**
+**Table 2.1. Flye assembly summary for *S. rimosus* HP126**
 
 | seq_name | length (bp) | cov. (×) | circ. | repeat | mult. |
 |:---------|:------------|:---------|:------|:-------|:------|
@@ -70,25 +70,43 @@ For HP126, the Flye assembly produced 4 contigs with a total length of about 8.7
 | contig_4 | 1,053,786   | 167      | N     | N      | 1     |
 | contig_3 |   550,785   | 340      | N     | Y      | 2     |
 | contig_2 |   170,366   | 244      | N     | N      | 1     |
+| **Total** | **8,766,745** |         |       |         |        |
 
 ### Assembly of *S. rimosus* R7
 
-For R7, Flye produced 2 contigs with a total length of about 9.65 Mb (Table 2.2). The largest contig (contig_3) was 9.36 Mb and was the N50. A contig of 292,402 bp with coverage 377× matched the reported plasmid size, so contig_1 was considered the plasmid.
+For R7, Flye produced 2 contigs with a total genome length of about 9.65 Mb (Table 2.2). The large contig (contig_3, 9.36 Mb) is very close to the 9.37 Mb chromosome size reported for the R7 ancestor in Beganovic et al., so it was taken as the chromosome.[web:25] The smaller contig of 292,402 bp has very high coverage (377×) and matches well with the R7 plasmid size in Figure 2 (292,578 bp), so contig_1 was considered the plasmid.[web:57]
 
-**Table 2.2: Flye Assembly Summary for *S. rimosus* R7**
+**Table 2.2. Flye assembly summary for *S. rimosus* R7**
 
 | seq_name | length (bp) | cov. (×) | circ. | repeat | mult. |
 |:---------|:------------|:---------|:------|:-------|:------|
 | contig_3 | 9,355,310   | 227      | N     | N      | 1     |
 | contig_1 |   292,402   | 377      | N     | N      | 2     |
+| **Total** | **9,647,712** |         |       |         |        |
 
-**Figure 2: Bubble chart of assembly contigs**
+**Figure 2. Chromosome/plasmid structure and contig coverage for R7 and HP126**
 
-The bubble chart shows contig size and coverage for HP126 and R7 and highlights that R7 has a larger main chromosome and plasmid, while HP126 has more contigs and a smaller total genome size.
+<table>
+  <tr>
+    <td style="text-align:center;">
+      <!-- Left: Beganovic figure -->
+      <img width="632" height="230"
+           alt="Chromosome and plasmid organisation in R7 and HP (Beganovic et al.)"
+           src="https://github.com/user-attachments/assets/8b26d089-c939-4ebf-9145-9e327dd1aaa6" />
+      <br><em>(A) Chromosome and plasmid organisation in R7 and HP (Beganovic et al.).</em>
+    </td>
+    <td style="width:20px;"></td>
+    <td style="text-align:center;">
+      <!-- Right: your bubble chart -->
+      <img src="https://github.com/user-attachments/assets/04c01921-6152-4c02-a710-4594d2fabd49"
+           alt="Bubble chart of HP126 and R7 contigs"
+           width="400" />
+      <br><em>(B) Bubble chart of contig length and coverage for HP126 and R7 (this study).</em>
+    </td>
+  </tr>
+</table>
 
-<img src="https://github.com/user-attachments/assets/04c01921-6152-4c02-a710-4594d2fabd49" 
-     alt="Bubble chart of HP126 and R7 contigs" 
-     width="400">
+
 
 ## 3.2 Assembly Polishing (Pilon)
 
