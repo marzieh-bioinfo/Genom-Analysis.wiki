@@ -119,11 +119,13 @@ R7 required slightly more corrections than HP126 (5,978 vs 5,043), suggesting mo
 
 ## 4.1 Assembly Quality Assessment (QUAST and BUSCO)
 
-After polishing, the assemblies were evaluated using QUAST and BUSCO.
+After polishing, the assemblies were evaluated with QUAST and BUSCO to check their quality and completeness.
 
 ### QUAST
 
-QUAST was used to compare HP126 and R7 assemblies against the same reference genome (Table 4.1). R7 had a genome size of 9.65 Mb in 2 contigs, while HP126 had 8.77 Mb in 4 contigs. R7 covered 99.99% of the reference genome, but HP126 covered only 90.93%. R7 also had lower mismatch and indel rates per 100 kb than HP126.
+QUAST (v5.x) was used to compare the HP126 and R7 assemblies against the same reference genome (Table 4.1). QUAST reports basic statistics such as genome size, number of contigs, N50, reference coverage, and error rates (mismatches and indels per 100 kb).
+
+R7 had a genome size of 9.65 Mb in 2 contigs, while HP126 had 8.77 Mb in 4 contigs. R7 covered 99.99% of the reference genome, but HP126 covered only 90.93%. R7 also had lower mismatch and indel rates per 100 kb than HP126.
 
 These results indicate that the R7 assembly is larger, more contiguous and more similar to the reference, while HP126 has lower reference coverage and slightly higher error rates, consistent with real deletions and structural changes in the mutant genome.
 
@@ -140,13 +142,17 @@ These results indicate that the R7 assembly is larger, more contiguous and more 
 
 ### BUSCO
 
-BUSCO was used to assess completeness based on single-copy orthologs. HP126 showed 98.7% complete BUSCOs, and R7 showed 99.6% complete BUSCOs, with most genes present as single copies in both genomes. There were very few fragmented or missing BUSCO genes.
+BUSCO (v5.x) was used to assess completeness based on single-copy orthologs from the bacteria lineage dataset. BUSCO counts complete, duplicated, fragmented and missing conserved genes.
 
-This means that, despite its smaller size, the HP126 assembly still contains almost all expected essential genes. Together with the QUAST results, this shows that both assemblies are high quality, but HP126 is smaller and less similar to the reference than R7.
+HP126 showed 98.7% complete BUSCOs, and R7 showed 99.6% complete BUSCOs, with most genes present as single copies in both genomes and very few fragmented or missing genes. This means that, despite its smaller size, the HP126 assembly still contains almost all expected essential genes.
+
+Together, the QUAST and BUSCO results show that both assemblies are high quality, but HP126 is smaller and less similar to the reference genome than R7.
 
 ## 4.2 Whole-Genome Structural Comparison (MUMmer and ACT)
 
-Whole-genome alignments against the reference were performed with MUMmer and visualised with ACT to investigate structural differences between the strains.
+Whole-genome alignments against the reference were performed with MUMmer and visualised with ACT to investigate structural differences between the strains. BLASTN was also used to compare HP126 and R7 directly at the nucleotide level.
+
+MUMmer (nucmer from the MUMmer package) was used to align the polished assemblies to the reference genome and generate dot plots. ACT (Artemis Comparison Tool) and BLASTN (NCBI BLAST, nucleotide mode) were used to visualise and confirm structural changes such as inversions, rearrangements and deletions between HP126 and R7.
 
 ### MUMmer
 
@@ -154,22 +160,46 @@ For R7, the MUMmer plot showed a single, continuous diagonal line, indicating th
 
 **Figure 3. MUMmer alignments of HP126 (left) and R7 (right) vs reference.**
 
+<table>
+  <tr>
+    <td>
+      <img src="https://github.com/user-attachments/assets/6c6eaf55-e940-4425-bd13-51d7622599bd"
+           alt="MUMmer HP126 vs reference"
+           width="480">
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/ed80b5b5-b679-41ed-ab5e-706529e320d0"
+           alt="MUMmer R7 vs reference"
+           width="480">
+    </td>
+  </tr>
+</table>
+
+
+
 ### BLASTN and ACT
 
-BLASTN comparisons between R7 and HP126 were visualised with ACT (Figure 4). The ACT plot shows that HP126 contains inverted regions (blue lines), crossing lines (rearrangements) and gaps (deletions) when compared to R7.
+BLASTN was run with HP126 as query and the polished R7 genome as database to identify high-scoring matches between the two strains. The BLASTN output was then used in ACT to visualise synteny and structural differences along the chromosomes.
+
+The ACT plot (Figure 4) shows that HP126 contains inverted regions (blue lines), crossing lines (rearrangements) and gaps (deletions) when compared to R7. R7 shows a more continuous pattern of forward matches.
 
 These observations confirm that HP126 has lost some DNA and has undergone several large-scale structural changes, while R7 retains a more complete and conserved genome structure.
 
 **Figure 4. ACT comparison of R7 (top) and HP126 (bottom).**
+
+<img src="https://github.com/user-attachments/assets/b11be396-0a25-4460-99f3-5a1e6cd48c30"
+     alt="ACT comparison R7 vs HP126"
+     width="480">
+
 ## 4.3 Genome Annotation: Identifying the Genetic Parts
 
-Genome annotation was used to identify genes and predict their functions in HP126 and R7. Prokka was used for structural annotation, and eggNOG-mapper was used for functional annotation.
+Genome annotation was used to identify genes and predict their functions in HP126 and R7. Prokka was used for structural annotation, eggNOG-mapper for functional annotation, and BWA was later used to match gene IDs between annotation and RNA-Seq mapping.
 
 ### Structural and Functional Annotation (Prokka)
 
-Prokka showed that R7 has a larger genome and more genes than HP126 (Table 5.1). HP126 has 8.77 Mb and 7,753 genes, while R7 has 9.65 Mb and 8,524 genes. This difference suggests that HP126 has lost around 800 genes and about 880 kb of DNA compared with R7.
+Prokka (v1.45) was used to annotate the polished assemblies with gene coordinates and basic functional information, using reference protein sets and *Streptomyces rimosus* as genus/species. Prokka is well suited for bacterial genomes and provides consistent gene naming and GFF output for downstream analysis.
 
-Despite this reduction, both genomes contain similar numbers of rRNA and tRNA genes, indicating that essential basic functions are preserved in HP126.
+Prokka showed that R7 has a larger genome and more genes than HP126 (Table 5.1). HP126 has 8.77 Mb and 7,753 genes, while R7 has 9.65 Mb and 8,524 genes. This difference suggests that HP126 has lost around 800 genes and about 880 kb of DNA compared with R7. Despite this reduction, both genomes contain similar numbers of rRNA and tRNA genes, indicating that essential basic functions are preserved in HP126.
 
 **Table 5.1: Prokka Structural Annotation**
 
@@ -185,7 +215,9 @@ Despite this reduction, both genomes contain similar numbers of rRNA and tRNA ge
 
 ### Functional Annotation and COG Categories (eggNOG-mapper)
 
-eggNOG-mapper was used to assign functions and COG categories to the predicted proteins (Table 5.2). R7 has more annotated genes, more seed orthologs and slightly more unique GO terms than HP126, which fits with its larger genome size. However, both strains show similar distributions across the main functional categories, suggesting that core biological functions are still present in HP126.
+eggNOG-mapper (v2.1.9) was used to assign functional annotations, GO terms and COG categories to the proteins predicted by Prokka. eggNOG-mapper was run in DIAMOND mode against the eggNOG database with a bacterial taxonomic scope to obtain orthology-based functional predictions and map COG categories.
+
+R7 has more annotated genes, more seed orthologs and slightly more unique GO terms than HP126 (Table 5.2), which fits with its larger genome size. However, both strains show similar distributions across the main functional categories, suggesting that core biological functions are still present in HP126.
 
 **Table 5.2: eggNOG-mapper Summary**
 
@@ -225,6 +257,11 @@ These results indicate that HP126 does not produce more oxytetracycline because 
 | T   |  1 |  1    |
 | P   |  1 |  -    |
 | **Total** | 27 | 22 |
+
+
+
+
+
 # 5. Transcriptome Analysis: Changes in Gene Activity
 
 ## 5.1 RNA-Seq Data Processing and Differential Expression Analysis
