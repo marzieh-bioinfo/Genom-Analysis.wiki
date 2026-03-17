@@ -24,6 +24,8 @@ To improve read quality, I trimmed adapters and low-quality bases using Trimmoma
 | R7     | SRR24413071_2.fastq.gz | Reverse   | 1,433,028       | 72% | **Fail**               |
 
 Figure 1 shows the quality profiles of HP126 reverse reads before and after trimming, and illustrates how the low-quality tail is removed.
+
+
 **Figure 1: FastQC Quality Plot HP126 Reverse Reads (before and after Trimming)**
 
 This image illustrates the low-quality ends that were removed to improve data reliability.
