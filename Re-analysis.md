@@ -259,16 +259,15 @@ These results indicate that HP126 does not produce more oxytetracycline because 
 | **Total** | 27 | 22 |
 
 
-
-
-
 # 5. Transcriptome Analysis: Changes in Gene Activity
 
 ## 5.1 RNA-Seq Data Processing and Differential Expression Analysis
 
-RNA-Seq was used to compare gene expression between HP126 and R7. Raw paired-end Illumina RNA-Seq reads from three HP126 samples and three R7 samples were first checked with FastQC and then trimmed with Trimmomatic (v0.39) to remove adapters and low-quality bases, using the TruSeq3-PE adapter file and settings `ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:36`.
+RNA-Seq was used to compare gene expression between HP126 and R7. Raw paired-end Illumina RNA-Seq reads from three HP126 samples and three R7 samples were first checked with FastQC. Adapters and low-quality bases were then removed with Trimmomatic (v0.39) in paired-end mode, using the TruSeq3-PE adapter file and settings `ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:36`. These parameters were chosen to remove low-quality 3' ends while keeping reads long enough for accurate mapping.
 
-Trimmed reads were mapped to the R7 reference genome, and gene-level read counts were obtained. DESeq2 was then used to identify differentially expressed genes between HP126 and R7. The top 20 differentially expressed genes are listed in Table 6.1.
+Trimmed RNA-Seq reads were mapped to the polished R7 reference genome with BWA (v0.7.18), and the resulting BAM files were sorted and indexed with Samtools. Gene-level read counts were then obtained with HTSeq-count (v2.0.2), using the Prokka R7 GFF annotation and the gene ID (`ID`) attribute so that counts matched the annotated genes. The HTSeq count files for all six RNA-Seq samples were combined into a count matrix.
+
+Differential expression analysis was performed in R (v4.3.1) using DESeq2. A sample table defined the three HP126 samples as one condition and the three R7 samples as the other condition. DESeq2 was run on the HTSeq count matrix to estimate size factors, dispersions and log2 fold changes, and to perform statistical testing. The full DESeq2 result table was saved, and the top 20 differentially expressed genes between HP126 and R7 are summarised in Table 6.1.
 
 **Table 6.1: Top 20 Differentially Expressed Genes between HP126 and R7**
 
@@ -297,13 +296,29 @@ Trimmed reads were mapped to the R7 reference genome, and gene-level read counts
 
 ## 5.2 Visualising Expression Differences
 
-To explore overall expression patterns, three standard plots were generated:
+To explore the overall expression patterns, three plots were generated from the DESeq2 results:
 
 - **PCA plot:** Principal component analysis (PCA) on the normalized counts showed that all HP126 samples cluster together and all R7 samples cluster together. PC1 explained about 95% of the variance, indicating clear global expression differences between the two strains.
 - **Heatmap:** A heatmap of the 50 most variable genes showed two distinct clusters: one containing all HP126 samples and one containing all R7 samples. Some genes were highly expressed in R7 and low in HP126, while others showed the opposite pattern.
 - **MA plot:** The MA plot displayed many genes with large positive or negative log2 fold changes, indicating that numerous genes are upregulated or downregulated in HP126 compared with R7.
 
-(Figures 5–7: PCA plot, heatmap of top 50 DEGs, and MA plot.)
+**Figure 5: PCA plot of RNA-Seq samples**
+
+<img src="https://github.com/user-attachments/assets/57385802-83ff-461d-841d-616898190b07"
+     alt="PCA of HP126 and R7 RNA-Seq samples"
+     width="480">
+
+**Figure 6: Heatmap of the 50 most variable genes**
+
+<img src="https://github.com/user-attachments/assets/d3a4b8c7-307a-4598-8ba1-e2f9e5ee8a61"
+     alt="Heatmap of top 50 differentially expressed genes"
+     width="480">
+
+**Figure 7: MA plot of differential expression (HP126 vs R7)**
+
+<img src="https://github.com/user-attachments/assets/f42da8e4-3266-4358-9e9a-be9349353399"
+     alt="MA plot HP126 vs R7"
+     width="480">
 
 ## 5.3 Interpretation of Gene Expression Changes in HP126
 
@@ -314,6 +329,7 @@ The DESeq2 results show that HP126 and R7 use their genes in different ways.
 - **Other genes down:** Some genes that are not directly related to OTC production show lower expression in HP126. This may help the strain reduce unnecessary energy use and focus resources on antibiotic production.
 
 Overall, the transcriptome data suggest that HP126 has reprogrammed its gene expression: it increases expression of regulatory and metabolic genes that can support high OTC production and decreases expression of genes that are less important under the tested conditions.
+
 # 6. Overall Conclusions and Discussion
 
 The aim of this project was to understand why the mutant strain HP126 produces more oxytetracycline (OTC) than the wild-type strain R7, using both genomic and transcriptomic data. The results are broadly consistent with the findings of Beganovic et al. (2023).
