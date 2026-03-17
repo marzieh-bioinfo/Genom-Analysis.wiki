@@ -14,73 +14,35 @@ I used FastQC to check the quality of the Illumina DNA reads for HP126 and R7. T
 
 To improve the data, I trimmed adapters and low‑quality bases with Trimmomatic (v0.39) in paired‑end mode using the TruSeq3‑PE adapter file. I used the following main settings: `ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:150` for DNA and `MINLEN:36` for RNA. After trimming, the low‑quality bases at the read ends were reduced, and I used the trimmed reads in all downstream analyses.
 
-<table style="border-collapse: collapse; border: 1px solid #000;">
-  <caption><strong>Table 1. FastQC summary for raw Illumina reads</strong></caption>
-  <tr style="background-color:#e0e0e0;">
-    <th style="border:1px solid #000; padding:4px;">Strain</th>
-    <th style="border:1px solid #000; padding:4px;">Filename</th>
-    <th style="border:1px solid #000; padding:4px;">Read type</th>
-    <th style="border:1px solid #000; padding:4px;">Total sequences</th>
-    <th style="border:1px solid #000; padding:4px;">%GC</th>
-    <th style="border:1px solid #000; padding:4px;">Per base seq. quality</th>
-  </tr>
-  <tr>
-    <td style="border:1px solid #000; padding:4px;">HP126</td>
-    <td style="border:1px solid #000; padding:4px;">SRR24413065_1.fastq.gz</td>
-    <td style="border:1px solid #000; padding:4px;">Forward</td>
-    <td style="border:1px solid #000; padding:4px;">1,183,170</td>
-    <td style="border:1px solid #000; padding:4px;">71%</td>
-    <td style="border:1px solid #000; padding:4px;">Pass</td>
-  </tr>
-  <tr style="background-color:#f9f9f9;">
-    <td style="border:1px solid #000; padding:4px;">HP126</td>
-    <td style="border:1px solid #000; padding:4px;">SRR24413065_2.fastq.gz</td>
-    <td style="border:1px solid #000; padding:4px;">Reverse</td>
-    <td style="border:1px solid #000; padding:4px;">1,183,170</td>
-    <td style="border:1px solid #000; padding:4px;">72%</td>
-    <td style="border:1px solid #000; padding:4px; color:#b00000; font-weight:bold;">Fail</td>
-  </tr>
-  <tr>
-    <td style="border:1px solid #000; padding:4px;">R7</td>
-    <td style="border:1px solid #000; padding:4px;">SRR24413071_1.fastq.gz</td>
-    <td style="border:1px solid #000; padding:4px;">Forward</td>
-    <td style="border:1px solid #000; padding:4px;">1,433,028</td>
-    <td style="border:1px solid #000; padding:4px;">71%</td>
-    <td style="border:1px solid #000; padding:4px;">Pass</td>
-  </tr>
-  <tr style="background-color:#f9f9f9;">
-    <td style="border:1px solid #000; padding:4px;">R7</td>
-    <td style="border:1px solid #000; padding:4px;">SRR24413071_2.fastq.gz</td>
-    <td style="border:1px solid #000; padding:4px;">Reverse</td>
-    <td style="border:1px solid #000; padding:4px;">1,433,028</td>
-    <td style="border:1px solid #000; padding:4px;">72%</td>
-    <td style="border:1px solid #000; padding:4px; color:#b00000; font-weight:bold;">Fail</td>
-  </tr>
-</table>
+**Table 1. FastQC summary for raw Illumina reads**
+
+| Strain | Filename               | Read type | Total sequences | %GC | Per base seq. quality |
+|--------|------------------------|-----------|-----------------|-----|------------------------|
+| HP126  | SRR24413065_1.fastq.gz | Forward   | 1,183,170       | 71% | Pass                   |
+| HP126  | SRR24413065_2.fastq.gz | Reverse   | 1,183,170       | 72% | **Fail**               |
+| R7     | SRR24413071_1.fastq.gz | Forward   | 1,433,028       | 71% | Pass                   |
+| R7     | SRR24413071_2.fastq.gz | Reverse   | 1,433,028       | 72% | **Fail**               |
+
 
 
 Figure 1 shows the quality profiles of HP126 reverse reads before and after trimming and how the low‑quality tail was removed.
 
-**Figure 1: FastQC quality plot for HP126 reverse reads (before and after trimming)**
-
-
-
-**Figure 1: FastQC Quality Plot HP126 Reverse Reads (before and after Trimming)**
-
-This image illustrates the low-quality ends that were removed to improve data reliability.
-
-<table>
-  <tr>
-    <td>
-     <img src="https://github.com/user-attachments/assets/9414aa22-75d5-48c2-a87d-2551487fd247" width="480" alt="Screenshot 1" style="border: 1px solid #ccc;"/>
-    </td>
- <td> </td>
-    <td>
-     <img src="https://github.com/user-attachments/assets/d11dca4f-0bc5-4e22-afba-716974a0c9b4" width="480" alt="Screenshot 2" style="border: 1px solid #ccc;"/>
-    </td>
-  </tr>
-</table>
-
+<figure>
+  <table>
+    <tr>
+      <td>
+        <img src="https://github.com/user-attachments/assets/9414aa22-75d5-48c2-a87d-2551487fd247"
+             width="480" alt="FastQC before trimming"/>
+      </td>
+      <td></td>
+      <td>
+        <img src="https://github.com/user-attachments/assets/d11dca4f-0bc5-4e22-afba-716974a0c9b4"
+             width="480" alt="FastQC after trimming"/>
+      </td>
+    </tr>
+  </table>
+  <figcaption><strong>Figure 1.</strong> FastQC quality plots for HP126 reverse reads before (left) and after trimming (right).</figcaption>
+</figure>
 
 ## 2.2 Nanopore long reads
 
