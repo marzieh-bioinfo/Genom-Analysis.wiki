@@ -43,6 +43,17 @@ This image illustrates the low-quality ends that were removed to improve data re
 </table>
 
 
+
+
+
+**Figure 1: FastQC quality plot of HP126 reverse reads before and after trimming**
+
+This figure shows the low-quality 3' ends that were removed during trimming.
+
+![HP126 reverse reads FastQC before and after trimming](https://github.com/user-attachments/assets/9414aa22-75d5-48c2-a87d-2551487fd247)
+
+
+
 ## 2.2 Nanopore long reads
 
 FastQC was also used to inspect Nanopore long reads for both strains. As expected for Nanopore data, base quality scores were lower towards the ends of the reads.
