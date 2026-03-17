@@ -43,17 +43,6 @@ This image illustrates the low-quality ends that were removed to improve data re
 </table>
 
 
-
-
-
-**Figure 1: FastQC quality plot of HP126 reverse reads before and after trimming**
-
-This figure shows the low-quality 3' ends that were removed during trimming.
-
-![HP126 reverse reads FastQC before and after trimming](https://github.com/user-attachments/assets/9414aa22-75d5-48c2-a87d-2551487fd247)
-
-
-
 ## 2.2 Nanopore long reads
 
 FastQC was also used to inspect Nanopore long reads for both strains. As expected for Nanopore data, base quality scores were lower towards the ends of the reads.
@@ -64,11 +53,11 @@ No trimming was applied to the Nanopore reads. Instead, the long reads were used
 
 ## 3.1 De Novo Genome Assembly
 
-Nanopore long reads were used to assemble the genomes of HP126 and R7 without a reference genome, using the Flye assembler.
+Nanopore long reads were assembled with Flye (v2.9) because it is designed for noisy long reads and produces highly contiguous bacterial genomes. Long reads from HP126 and R7 were assembled separately, each using an estimated genome size of 9.7 Mb and 4 threads.
 
 ### Assembly of *S. rimosus* HP126
 
-For HP126, the Flye assembly produced 4 contigs with a total length of about 8.77 Mb (Table 2.1). The largest contig (contig_1) was about 6.99 Mb and represented the N50. A smaller contig of 550,785 bp with very high coverage (340×) matched the plasmid size reported by Beganovic et al. (2023), so contig_3 was interpreted as the plasmid.
+For HP126, the Flye assembly produced 4 contigs with a total length of about 8.77 Mb (Table 2.1). The largest contig (contig_1) was about 6.99 Mb and was the N50. A smaller contig of 550,785 bp with very high coverage (340×) matched the plasmid size reported by Beganovic et al. (2023), so contig_3 was interpreted as the plasmid.
 
 **Table 2.1: Flye Assembly Summary for *S. rimosus* HP126**
 
@@ -81,7 +70,7 @@ For HP126, the Flye assembly produced 4 contigs with a total length of about 8.7
 
 ### Assembly of *S. rimosus* R7
 
-For R7, Flye produced 2 contigs with a total length of about 9.65 Mb (Table 2.2). The largest contig (contig_3) was 9.36 Mb and was the N50. A contig of 292,402 bp with coverage 377× matched the plasmid described in the reference, so contig_1 was considered the plasmid.
+For R7, Flye produced 2 contigs with a total length of about 9.65 Mb (Table 2.2). The largest contig (contig_3) was 9.36 Mb and was the N50. A contig of 292,402 bp with coverage 377× matched the reported plasmid size, so contig_1 was considered the plasmid.
 
 **Table 2.2: Flye Assembly Summary for *S. rimosus* R7**
 
@@ -90,13 +79,19 @@ For R7, Flye produced 2 contigs with a total length of about 9.65 Mb (Table 2.2)
 | contig_3 | 9,355,310   | 227      | N     | N      | 1     |
 | contig_1 |   292,402   | 377      | N     | N      | 2     |
 
-The bubble chart (Figure 2) visualises these assemblies and shows that R7 has a larger main chromosome and plasmid, while HP126 has more contigs and a smaller total genome size.
+**Figure 2: Bubble chart of assembly contigs**
+
+The bubble chart shows contig size and coverage for HP126 and R7 and highlights that R7 has a larger main chromosome and plasmid, while HP126 has more contigs and a smaller total genome size.
+
+<img src="https://github.com/user-attachments/assets/04c01921-6152-4c02-a710-4594d2fabd49" 
+     alt="Bubble chart of HP126 and R7 contigs" 
+     width="400">
 
 ## 3.2 Assembly Polishing (Pilon)
 
-Illumina reads were used with Pilon to correct base-level errors in both assemblies. Pilon improved sequence accuracy but did not change the number of contigs, so the overall genome structures remained the same.
+Assemblies were polished with Pilon (v1.24) using trimmed Illumina paired-end reads because short reads provide accurate base calls and can correct small errors in the long-read assemblies. For each strain, trimmed Illumina reads were mapped back to the Flye assembly with BWA (v0.7.18), alignments were processed with Samtools (v1.20), and the resulting BAM file was used as input to Pilon.
 
-For HP126, Pilon made 5,043 corrections, including 4,972 small insertions, 53 SNPs and 12 small deletions (Table 3.1). For R7, Pilon made 5,978 corrections, including 5,892 small insertions, 66 SNPs and 17 small deletions (Table 3.2). In both strains, small insertions were the most common type of correction.
+Pilon improved the base-level accuracy but did not change the number of contigs, so the genome structures stayed the same. For HP126, Pilon made 5,043 corrections, including 4,972 small insertions, 53 SNPs and 12 small deletions (Table 3.1). For R7, Pilon made 5,978 corrections, including 5,892 small insertions, 66 SNPs and 17 small deletions (Table 3.2). In both strains, small insertions were the most common correction type.
 
 R7 required slightly more corrections than HP126 (5,978 vs 5,043), suggesting more base-level differences from the reference, but both assemblies became more accurate after polishing.
 
