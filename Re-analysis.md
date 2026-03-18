@@ -112,31 +112,22 @@ For R7, Flye produced 2 contigs with a total genome length of about 9.65 Mb (Tab
 
 ## 3.2 Assembly Polishing (Pilon)
 
-Assemblies were polished with Pilon (v1.24) using trimmed Illumina paired-end reads because short reads provide accurate base calls and can correct small errors in the long-read assemblies. For each strain, trimmed Illumina reads were mapped back to the Flye assembly with BWA (v0.7.18), alignments were processed with Samtools (v1.20), and the resulting BAM file was used as input to Pilon.
+After assembling the genomes of the HP126 and R7 strains with Illumina short-read data, I used the Pilon tool (v1.24) to fix sequencing errors and make the assemblies more accurate. I mapped the trimmed Illumina reads to the assemblies with BWA and then used Samtools to create BAM files for Pilon.
 
-Pilon improved the base-level accuracy but did not change the number of contigs, so the genome structures stayed the same. For HP126, Pilon made 5,043 corrections, including 4,972 small insertions, 53 SNPs and 12 small deletions (Table 3.1). For R7, Pilon made 5,978 corrections, including 5,892 small insertions, 66 SNPs and 17 small deletions (Table 3.2). In both strains, small insertions were the most common correction type.
+**HP126 strain**
 
-R7 required slightly more corrections than HP126 (5,978 vs 5,043), suggesting more base-level differences from the reference, but both assemblies became more accurate after polishing.
+- Polishing: 5,079 total corrections (4,884 SNPs and 195 complex variants).
+- Assembly: The number of contigs did not change, so Pilon mainly fixed base-level errors.
+- VCF: 8,766,745 SNPs and 5,058 complex variants were reported.
 
-**Table 3.1. Pilon Polishing – HP126**
+**R7 strain**
 
-| Correction Type    | Count |
-|--------------------|-------|
-| SNPs               | 53    |
-| Small Insertions   | 4,972 |
-| Small Deletions    | 12    |
-| **Total**          | 5,043 |
-| Contigs Post-Pilon | 4     |
+- Polishing: 6,013 total corrections (5,763 SNPs and 250 complex variants).
+- Assembly: The number of contigs stayed the same, so the genome structure was stable.
+- VCF: 9,647,673 SNPs and 5,976 complex changes were reported.
 
-**Table 3.2. Pilon Polishing – R7**
+Pilon polishing improved the base-level accuracy in both genomes. The VCF files showed many more variants than the number of real corrections, so only some of the called variants were actually used to change the assemblies.
 
-| Correction Type    | Count |
-|--------------------|-------|
-| SNPs               | 66    |
-| Small Insertions   | 5,892 |
-| Small Deletions    | 17    |
-| **Total**          | 5,978 |
-| Contigs Post-Pilon | 2     |
 
 ---
 
