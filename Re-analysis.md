@@ -158,8 +158,6 @@ These results indicate that the R7 assembly is larger, more contiguous and more 
 
 ### BUSCO
 
-### BUSCO
-
 To check the quality and completeness of the HP126 and R7 assemblies, I ran BUSCO (Benchmarking Universal Single-Copy Orthologs) on both genomes using the bacteria dataset.
 
 
@@ -227,15 +225,13 @@ Genome annotation was used to identify genes and predict their functions in HP12
 
 ### Structural and Functional Annotation (Prokka)
 
-## Prokka annotation
-
 Prokka (v1.45) was used to annotate the polished genomes of HP126 and R7. It identifies gene locations and provides functional information, using *Streptomyces rimosus* as the reference species.
 
 The results show that R7 has a larger genome and more genes than HP126. HP126 has a genome size of 8.77 Mb with 7,753 genes, while R7 has 9.65 Mb with 8,524 genes. HP126 has fewer genes (about 800 less) and a smaller genome (about 880 kb less) than R7.
 
 Both genomes contain similar numbers of rRNA, tRNA, and tmRNA genes. This suggests that essential functions are still maintained in HP126.
 
-## Table 5.1: Prokka structural annotation
+### Table 5.1: Prokka structural annotation
 
 | Feature              | HP126     | R7        |
 |----------------------|-----------|-----------|
@@ -250,9 +246,9 @@ Both genomes contain similar numbers of rRNA, tRNA, and tmRNA genes. This sugges
 
 ### Functional Annotation and COG Categories (eggNOG-mapper)
 
-eggNOG-mapper (v2.1.9) was used to assign functional annotations, GO terms and COG categories to the proteins predicted by Prokka. eggNOG-mapper was run in DIAMOND mode against the eggNOG database with a bacterial taxonomic scope to obtain orthology-based functional predictions and map COG categories.
+In this study, proteins predicted by Prokka were analyzed using eggNOG-mapper. The proteins were compared to a bacterial database (eggNOG) using DIAMOND. Based on similarity to genes in other bacteria, functions, GO terms, and COG categories were assigned.
 
-R7 has more annotated genes, more seed orthologs and slightly more unique GO terms than HP126 (Table 5.2), which fits with its larger genome size. However, both strains show similar distributions across the main functional categories, suggesting that core biological functions are still present in HP126.
+R7 has a bigger genome and a few more annotated genes and GO terms (Table 5.2), which is expected. Still, the two strains show very similar distributions across the main COG categories — meaning HP126 hasn’t lost the essential functional categories.
 
 **Table 5.2: eggNOG-mapper Summary**
 
@@ -265,7 +261,7 @@ R7 has more annotated genes, more seed orthologs and slightly more unique GO ter
 
 When looking at COG functional categories, R7 has more genes in most categories (Table: Selected COG Categories). For secondary-metabolite biosynthesis (COG category Q), R7 has 455 genes and HP126 has 391. The number of genes whose annotation text contains the word “antibiotic” is also higher in R7 (27 vs 22) (Table: “Antibiotic”-keyword hits).
 
-These results indicate that HP126 does not produce more oxytetracycline because it has more biosynthetic or antibiotic-related genes. Instead, the higher OTC production is more likely related to how existing genes are regulated and expressed.
+These results indicate that HP126 does not produce more oxytetracycline because it has more antibiotic-related genes. Instead, the higher OTC production is more likely related to how existing genes are expressed.
 
 **Table: Selected COG Categories**
 
