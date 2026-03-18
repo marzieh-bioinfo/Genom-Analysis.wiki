@@ -331,7 +331,8 @@ To explore the overall expression patterns, three plots were generated from the 
 
 - **PCA plot:** Principal component analysis (PCA) on the normalized counts showed that all HP126 samples cluster together and all R7 samples cluster together. PC1 explained about 95% of the variance, indicating clear global expression differences between the two strains.
 - **Heatmap:** A heatmap of the 50 most variable genes showed two distinct clusters: one containing all HP126 samples and one containing all R7 samples. Some genes were highly expressed in R7 and low in HP126, while others showed the opposite pattern.
-- **MA plot:** The MA plot displayed many genes with large positive or negative log2 fold changes, indicating that numerous genes are upregulated or downregulated in HP126 compared with R7.
+- **Volcano plot:** The volcano plot shows many genes with large positive or negative log2 fold changes and low p-values. This means that many genes are significantly upregulated or downregulated in HP126 compared with R7.
+
 
 **Figure 5: PCA plot of RNA-Seq samples**
 
@@ -345,7 +346,7 @@ To explore the overall expression patterns, three plots were generated from the 
      alt="Heatmap of top 50 differentially expressed genes"
      width="480">
 
-**Figure 7: MA plot of differential expression (HP126 vs R7)**
+**Figure 7: Volcano plot of differential expression (HP126 vs R7)**
 
 <img src="https://github.com/user-attachments/assets/f42da8e4-3266-4358-9e9a-be9349353399"
      alt="MA plot HP126 vs R7"
