@@ -139,7 +139,7 @@ After polishing, the assemblies were evaluated with QUAST and BUSCO to check the
 
 ### QUAST
 
-QUAST (v5.x) was used to compare the HP126 and R7 assemblies against the same reference genome (Table 4.1). QUAST reports basic statistics such as genome size, number of contigs, N50, reference coverage, and error rates (mismatches and indels per 100 kb).
+QUAST was used to compare the HP126 and R7 assemblies against the same reference genome (Table 4.1). QUAST reports basic statistics such as genome size, number of contigs, N50, reference coverage, and error rates (mismatches and indels per 100 kb).
 
 R7 had a genome size of 9.65 Mb in 2 contigs, while HP126 had 8.77 Mb in 4 contigs. R7 covered 99.99% of the reference genome, but HP126 covered only 90.93%. R7 also had lower mismatch and indel rates per 100 kb than HP126.
 
@@ -158,11 +158,35 @@ These results indicate that the R7 assembly is larger, more contiguous and more 
 
 ### BUSCO
 
-BUSCO (v5.x) was used to assess completeness based on single-copy orthologs from the bacteria lineage dataset. BUSCO counts complete, duplicated, fragmented and missing conserved genes.
+### BUSCO
 
-HP126 showed 98.7% complete BUSCOs, and R7 showed 99.6% complete BUSCOs, with most genes present as single copies in both genomes and very few fragmented or missing genes. This means that, despite its smaller size, the HP126 assembly still contains almost all expected essential genes.
+To check the quality and completeness of the HP126 and R7 assemblies, I ran BUSCO (Benchmarking Universal Single-Copy Orthologs) on both genomes using the bacteria dataset.
 
-Together, the QUAST and BUSCO results show that both assemblies are high quality, but HP126 is smaller and less similar to the reference genome than R7.
+**HP126 assembly**  
+
+- Genome size: 8.77 Mb 
+- Contigs: 4  
+- N50: 6 Mb  
+- Gaps: 0.000%  
+- BUSCO completeness: 99.2% (124 BUSCO groups)  
+  - Single-copy: 96.0%  
+  - Duplicated: 3.2%  
+  - Fragmented: 0.8%  
+  - Missing: 0.0%  
+
+**R7 assembly**  
+
+- Genome size: 9.65 Mb (9,653,977 bp)  
+- Contigs: 2  
+- N50: 9 Mb  
+- Gaps: 0.000%  
+- BUSCO completeness: 99.2% (124 BUSCO groups)  
+  - Single-copy: 95.2%  
+  - Duplicated: 4.0%  
+  - Fragmented: 0.8%  
+  - Missing: 0.0%  
+
+Both assemblies show very high completeness and contiguity, with no assembly gaps and all BUSCO genes detected. Most BUSCO genes are single-copy, and only a few are duplicated, which supports the overall high quality of the HP126 and R7 genomes.
 
 ## 4.2 Whole-Genome Structural Comparison (MUMmer and ACT)
 
