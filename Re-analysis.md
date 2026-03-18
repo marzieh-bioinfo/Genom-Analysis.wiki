@@ -178,9 +178,7 @@ Both assemblies show very high completeness and contiguity, with no assembly gap
 
 ## 4.2 Whole-Genome Structural Comparison (MUMmer and ACT)
 
-Whole-genome alignments against the reference were performed with MUMmer and visualised with ACT to investigate structural differences between the strains. BLASTN was also used to compare HP126 and R7 directly at the nucleotide level.
-
-MUMmer (nucmer from the MUMmer package) was used to align the polished assemblies to the reference genome and generate dot plots. ACT (Artemis Comparison Tool) and BLASTN (NCBI BLAST, nucleotide mode) were used to visualise and confirm structural changes such as inversions, rearrangements and deletions between HP126 and R7.
+Whole‑genome alignments against the reference were generated with MUMmer and visualised with ACT to investigate structural differences between HP126 and R7. BLASTN was also used to compare HP126 and R7 genome at the nucleotide level.
 
 ### MUMmer
 
@@ -207,7 +205,7 @@ For R7, the MUMmer plot showed a single, continuous diagonal line, indicating th
 
 ### BLASTN and ACT
 
-BLASTN was run with HP126 as query and the polished R7 genome as database to identify high-scoring matches between the two strains. The BLASTN output was then used in ACT to visualise synteny and structural differences along the chromosomes.
+BLASTN was run with HP126 as query and R7 genome as database to identify high-scoring matches between the two strains. The BLASTN output was then used in ACT to visualise synteny and structural differences along the chromosomes.
 
 The ACT plot (Figure 4) shows that HP126 contains inverted regions (blue lines), crossing lines (rearrangements) and gaps (deletions) when compared to R7. R7 shows a more continuous pattern of forward matches.
 
