@@ -227,21 +227,26 @@ Genome annotation was used to identify genes and predict their functions in HP12
 
 ### Structural and Functional Annotation (Prokka)
 
-Prokka (v1.45) was used to annotate the polished assemblies with gene coordinates and basic functional information, using reference protein sets and *Streptomyces rimosus* as genus/species. Prokka is well suited for bacterial genomes and provides consistent gene naming and GFF output for downstream analysis.
+## Prokka annotation
 
-Prokka showed that R7 has a larger genome and more genes than HP126 (Table 5.1). HP126 has 8.77 Mb and 7,753 genes, while R7 has 9.65 Mb and 8,524 genes. This difference suggests that HP126 has lost around 800 genes and about 880 kb of DNA compared with R7. Despite this reduction, both genomes contain similar numbers of rRNA and tRNA genes, indicating that essential basic functions are preserved in HP126.
+Prokka (v1.45) was used to annotate the polished genomes of HP126 and R7. It identifies gene locations and provides functional information, using *Streptomyces rimosus* as the reference species.
 
-**Table 5.1: Prokka Structural Annotation**
+The results show that R7 has a larger genome and more genes than HP126. HP126 has a genome size of 8.77 Mb with 7,753 genes, while R7 has 9.65 Mb with 8,524 genes. HP126 has fewer genes (about 800 less) and a smaller genome (about 880 kb less) than R7.
+
+Both genomes contain similar numbers of rRNA, tRNA, and tmRNA genes. This suggests that essential functions are still maintained in HP126.
+
+## Table 5.1: Prokka structural annotation
 
 | Feature              | HP126     | R7        |
 |----------------------|-----------|-----------|
-| Genome Size (bp)     | 8,771,882 | 9,653,795 |
+| Genome size (bp)     | 8,771,882 | 9,653,795 |
 | Contigs              | 4         | 2         |
-| Total Genes          | 7,753     | 8,524     |
-| Protein-Coding (CDS) | 7,641     | 8,408     |
+| Total genes          | 7,753     | 8,524     |
+| Protein-coding (CDS) | 7,641     | 8,408     |
 | rRNA                 | 21        | 21        |
 | tRNA                 | 90        | 94        |
 | tmRNA                | 1         | 1         |
+
 
 ### Functional Annotation and COG Categories (eggNOG-mapper)
 
