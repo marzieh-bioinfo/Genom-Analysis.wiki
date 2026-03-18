@@ -296,7 +296,7 @@ These results indicate that HP126 does not produce more oxytetracycline because 
 
 ## 5.1 RNA-Seq Data Processing and Differential Expression Analysis
 
-RNA-Seq was used to compare gene expression between HP126 and R7. Raw paired-end Illumina RNA-Seq reads from three HP126 samples and three R7 samples were first checked with FastQC. Adapters and low-quality bases were then removed with Trimmomatic (v0.39) in paired-end mode, using the TruSeq3-PE adapter file and settings `ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:20 SLIDINGWINDOW:4:20 MINLEN:36`. These parameters were chosen to remove low-quality 3' ends while keeping reads long enough for accurate mapping.
+RNA-Seq was used to compare gene expression between HP126 and R7. Raw paired-end Illumina RNA-Seq reads from three HP126 samples and three R7 samples were first checked with FastQC. Adapters and low-quality bases were then removed with Trimmomatic (v0.39) in paired-end mode. 
 
 Trimmed RNA-Seq reads were mapped to the polished R7 reference genome with BWA (v0.7.18), and the resulting BAM files were sorted and indexed with Samtools. Gene-level read counts were then obtained with HTSeq-count (v2.0.2), using the Prokka R7 GFF annotation and the gene ID (`ID`) attribute so that counts matched the annotated genes. The HTSeq count files for all six RNA-Seq samples were combined into a count matrix.
 
@@ -355,13 +355,9 @@ To explore the overall expression patterns, three plots were generated from the 
 
 ## 5.3 Interpretation of Gene Expression Changes in HP126
 
-The DESeq2 results show that HP126 and R7 use their genes in different ways.
+The DESeq2 analysis suggests that HP126 and R7 use their genes differently. In HP126, some regulator genes (for example a serine/threonine kinase and a sigma factor) are expressed much more, which can influence many other genes in the cell. Several metabolic genes, such as peptidases and monooxygenases, are also higher in HP126 and could help provide more precursors and cofactors for oxytetracycline. At the same time, some other genes are expressed less, which may help HP126 save energy and focus more on antibiotic production.
 
-- **Regulator genes up:** Regulatory genes, such as the serine/threonine protein kinase (EBONDDJH_00547) and the sigma factor (EBONDDJH_00667), are strongly upregulated in HP126 (more than 12-fold). These regulators may alter transcription of many downstream genes, including those involved in OTC production.
-- **Metabolic genes up:** Several metabolic genes, including peptidases and monooxygenases, are more highly expressed in HP126. These genes may increase the availability of precursors and cofactors needed for OTC biosynthesis.
-- **Other genes down:** Some genes that are not directly related to OTC production show lower expression in HP126. This may help the strain reduce unnecessary energy use and focus resources on antibiotic production.
-
-Overall, the transcriptome data suggest that HP126 has reprogrammed its gene expression: it increases expression of regulatory and metabolic genes that can support high OTC production and decreases expression of genes that are less important under the tested conditions.
+Overall, the results show that HP126 uses its genes differently. It increases genes that help produce OTC and decreases genes that are less important.
 
 ---
 
@@ -369,8 +365,4 @@ Overall, the transcriptome data suggest that HP126 has reprogrammed its gene exp
 
 This project asked why the mutant strain HP126 produces more oxytetracycline (OTC) than the wild-type strain R7, using both genome and RNA-Seq data.
 
-Genomically, HP126 has a smaller and more rearranged genome than R7 (about 8.77 Mb and 7,753 genes versus 9.65 Mb and 8,524 genes). This means HP126 has lost roughly 800 genes and around 880 kb of DNA, with clear inversions, deletions and plasmid changes, but it still keeps almost all essential genes.
-
-Transcriptomically, HP126 shows a very different expression pattern from R7. PCA, heatmap and MA plots all separate the two strains, and many genes change expression. Regulatory and metabolic genes that can support OTC biosynthesis are upregulated in HP126, while some genes not needed for OTC production are downregulated.
-
-Overall, HP126 does not produce more OTC because it has more biosynthetic genes. Instead, it has a smaller, reorganised genome and a shifted gene expression programme that channels more resources into OTC production and less into other functions.
+HP126 has a smaller genome but still keeps essential genes. It produces more OTC not because of more genes, but because it changes gene expression to focus on antibiotic production.
