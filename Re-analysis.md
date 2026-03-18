@@ -162,29 +162,19 @@ These results indicate that the R7 assembly is larger, more contiguous and more 
 
 To check the quality and completeness of the HP126 and R7 assemblies, I ran BUSCO (Benchmarking Universal Single-Copy Orthologs) on both genomes using the bacteria dataset.
 
-**HP126 assembly**  
 
-- Genome size: 8.77 Mb 
-- Contigs: 4  
-- N50: 6 Mb  
-- Gaps: 0.000%  
-- BUSCO completeness: 99.2% (124 BUSCO groups)  
-  - Single-copy: 96.0%  
-  - Duplicated: 3.2%  
-  - Fragmented: 0.8%  
-  - Missing: 0.0%  
+| Metric              | HP126                  | R7                     |
+|---------------------|------------------------|------------------------|
+| Genome size (Mb)    | 8.77                   | 9.65                   |
+| Contigs             | 4                      | 2                      |
+| N50 (Mb)            | 6                      | 9                      |
+| Gaps (%)            | 0.000                  | 0.000                  |
+| BUSCO complete (%)  | 99.2 (124 groups)      | 99.2 (124 groups)      |
+| Single‑copy (%)     | 96.0                   | 95.2                   |
+| Duplicated (%)      | 3.2                    | 4.0                    |
+| Fragmented (%)      | 0.8                    | 0.8                    |
+| Missing (%)         | 0.0                    | 0.0                    |
 
-**R7 assembly**  
-
-- Genome size: 9.65 Mb (9,653,977 bp)  
-- Contigs: 2  
-- N50: 9 Mb  
-- Gaps: 0.000%  
-- BUSCO completeness: 99.2% (124 BUSCO groups)  
-  - Single-copy: 95.2%  
-  - Duplicated: 4.0%  
-  - Fragmented: 0.8%  
-  - Missing: 0.0%  
 
 Both assemblies show very high completeness and contiguity, with no assembly gaps and all BUSCO genes detected. Most BUSCO genes are single-copy, and only a few are duplicated, which supports the overall high quality of the HP126 and R7 genomes.
 
