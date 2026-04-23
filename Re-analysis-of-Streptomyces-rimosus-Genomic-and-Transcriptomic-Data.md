@@ -242,11 +242,11 @@ Both genomes contain similar numbers of rRNA, tRNA, and tmRNA genes. This sugges
 | tmRNA                | 1         | 1         |
 
 
-### Functional Annotation and COG Categories (eggNOG-mapper)
+### Functional Annotation(eggNOG-mapper)
 
 In this study, proteins predicted by Prokka were analyzed using eggNOG-mapper. The proteins were compared to a bacterial database (eggNOG) using DIAMOND. Based on similarity to genes in other bacteria, functions, GO terms, and COG categories were assigned.
 
-R7 has a bigger genome and a few more annotated genes and GO terms (Table 5.2), which is expected. Still, the two strains show very similar distributions across the main COG categories — meaning HP126 hasn’t lost the essential functional categories.
+R7 has a bigger genome and a few more annotated genes and GO terms (Table 5.2), which is expected. eggNOG-mapper assigns genes to functional categories, providing a general overview of gene functions in each genome.
 
 **Table 5.2: eggNOG-mapper Summary**
 
@@ -256,37 +256,6 @@ R7 has a bigger genome and a few more annotated genes and GO terms (Table 5.2), 
 | Seed Orthologs  | 7,362  | 8,073  | Genes similar to those in other species |
 | DB Matches      | 44,258 | 46,953 | Total matches in databases              |
 | Unique GO Terms | 2,433  | 2,481  | Different types of biological functions |
-
-When looking at COG functional categories, R7 has more genes in most categories (Table: Selected COG Categories). For secondary-metabolite biosynthesis (COG category Q), R7 has 455 genes and HP126 has 391. The number of genes whose annotation text contains the word “antibiotic” is also higher in R7 (27 vs 22) (Table: “Antibiotic”-keyword hits).
-
-These results indicate that HP126 does not produce more oxytetracycline because it has more antibiotic-related genes. Instead, the higher OTC production is more likely related to how existing genes are expressed.
-
-**Table: Selected COG Categories**
-
-| COG | Description                          | R7   | HP126 |
-|-----|--------------------------------------|------|-------|
-| S   | Function unknown                     | 1,225| 1,129 |
-| K   | Replication / recombination / repair | 1,008|   914 |
-| E   | Amino-acid transport & metabolism    |   740|   686 |
-| G   | Carbohydrate transport & metabolism  |   550|   510 |
-| T   | Transcription                        |   500|   458 |
-| Q   | Secondary-metabolite biosynthesis    |   455|   391 |
-| C   | Energy production & conversion       |   439|   405 |
-| I   | Lipid transport & metabolism         |   394|   359 |
-| L   | General functional prediction only   |   384|   319 |
-| P   | Inorganic ion transport & metabolism |   382|   370 |
-
-**Table: “Antibiotic”-keyword hits (eggNOG Description)**
-
-| COG | R7 | HP126 |
-|-----|----|-------|
-| S   | 14 | 14    |
-| K   |  8 |  6    |
-| V   |  4 |  2    |
-| T   |  1 |  1    |
-| P   |  1 |  -    |
-| **Total** | 27 | 22 |
-
 
 ---
 
